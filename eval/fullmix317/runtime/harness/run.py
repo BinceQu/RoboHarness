@@ -100,9 +100,7 @@ def model_health(base_url, model):
         route = response.headers.get('x-behavior-model-route', '')
     if model not in {item['id'] for item in data.get('data', [])}:
         raise RuntimeError(f'Requested model is not available: {model}')
-    # The old A gateway tagged responses with x-behavior-model-route; the vLLM endpoints
-    # on A (100.101.73.1:31000) and C (100.85.85.83:31000) do not. Both are approved
-    # for Qwen episodes, so the route is recorded, not required.
+    # Direct vLLM endpoints may not set x-behavior-model-route; record the route when present.
     return {'model': model, 'route': route or base_url, 'checked_at': now()}
 
 
@@ -440,7 +438,7 @@ def main():
     parser.add_argument('--prompt', type=Path, required=True)
     parser.add_argument('--layout', type=int, default=0)
     parser.add_argument('--model', default='Qwen3.8-Flash-Next-NVFP4')
-    parser.add_argument('--base-url', default='http://100.101.73.1:31000')
+    parser.add_argument('--base-url', default='http://127.0.0.1:8000')
     parser.add_argument('--agent-harness', choices=('claude', 'pi'), default='claude',
                         help='pi = the hint-sameinst agent (pi 1.3.0, 64k hint-free segments, llm_trace)')
     parser.add_argument('--hint-dir', type=Path, default=None, help='robodojo_perdemo hint package (pi harness)')

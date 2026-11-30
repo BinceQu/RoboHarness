@@ -371,8 +371,11 @@ def validate_model_endpoint(host: str, port: int, model: str) -> str:
         raise ValueError("禁止 :30000 / Qwen3.8-27B")
     if "27b" in str(model).lower() or "27B" in str(model):
         raise ValueError("禁止 Qwen3.8-27B")
-    if host.strip() in {"10.130.140.45"}:
-        raise ValueError("不要用 10.130.140.45:31000")
+    forbidden_hosts = {
+        h.strip() for h in os.environ.get("ROBOHARNESS_FORBIDDEN_MODEL_HOSTS", "").split(",") if h.strip()
+    }
+    if host.strip() in forbidden_hosts:
+        raise ValueError(f"forbidden model host: {host.strip()}")
     return f"http://{host.strip()}:{int(port)}"
 
 

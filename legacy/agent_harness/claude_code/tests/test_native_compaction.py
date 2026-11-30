@@ -139,8 +139,8 @@ class NativeCompactionTests(unittest.TestCase):
                 # Existing shells must not reactivate the removed override.
                 "EMBODIED_FORCE_TOOL_CHOICE": "1",
                 "PYTHONPATH": str(ROOT / "src"),
-                "NO_PROXY": "127.0.0.1,localhost,100.101.73.1",
-                "no_proxy": "127.0.0.1,localhost,100.101.73.1",
+                "NO_PROXY": "127.0.0.1,localhost",
+                "no_proxy": "127.0.0.1,localhost",
             })
             ready = Path(directory) / "bridge-port"
             with subprocess.Popen([

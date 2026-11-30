@@ -17,7 +17,7 @@ def main():
     parser.add_argument(
         "--base-url",
         default=os.environ.get(
-            "EMBODIED_ANTHROPIC_BASE_URL", "http://100.101.73.1:31000"
+            "EMBODIED_ANTHROPIC_BASE_URL", "http://127.0.0.1:8000"
         ),
     )
     parser.add_argument("claude_arguments", nargs=argparse.REMAINDER)

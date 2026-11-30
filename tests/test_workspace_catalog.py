@@ -116,8 +116,10 @@ def test_r1_pro_statefix_manifest_and_prompts():
 
 def test_open_source_hygiene_no_lab_leaks():
     pat = re.compile(
-        r"/mnt/nas_nfs|/home/bince|/share/project|/var/tmp/(?:q38|fullmix|behavior|robocasa|hexashell)|"
-        r"C:\\Users\\|221\.12\.22\.151|100\.66\.\d+\.\d+|bince@"
+        r"/mnt/[a-z0-9_]*nfs|/home/(?!user\b|ubuntu\b|runner\b)[a-z][a-z0-9_-]{1,24}/|"
+        r"/share/project|/var/tmp/(?:q38|fullmix|robocasa|hexashell)|"
+        r"[A-Za-z]:\\Users\\|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+|"
+        r"10\.\d+\.\d+\.\d+:\d+|192\.168\.\d+\.\d+:\d+"
     )
     skip_dirs = {".git", "runs", "__pycache__", ".pytest_cache", "BEHAVIOR", "RoboDojo", "robocasa", "HexaShell"}
     hits = []
