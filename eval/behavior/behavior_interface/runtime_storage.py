@@ -293,7 +293,7 @@ def _process_may_use_appdata(pid: int) -> bool:
     executable = os.path.basename(cmdline.split(None, 1)[0]).decode(
         "utf-8", "ignore"
     )
-    if executable in {"(sd-pam)", "sd-pam"} or executable.startswith("sshd"):
+    if executable in {"(sd-pam)", "sd-pam", "sftp-server", "ssh-agent"} or executable.startswith("sshd"):
         return False
     if executable in {"codex", "bwrap", "node", "electron"} and b"codex" in cmdline:
         return False
