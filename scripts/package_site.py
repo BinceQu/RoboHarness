@@ -30,8 +30,9 @@ def source_fingerprint():
     paths = {Path(__file__), ROOT / "scripts/build_site.py", ROOT / "scripts/method_video.py",
              ROOT / "scripts/fetch_assets.py", ROOT / fetch_assets.LOCK,
              ROOT / "LICENSE", ROOT / "THIRD_PARTY_NOTICES.md"}
-    for directory in ("website", "tasks", "prompt", "docs/assets", "scripts/offline"):
-        paths.update(path for path in (ROOT / directory).rglob("*") if path.is_file())
+    for directory in ("website", "tasks", "prompt", "docs/assets"):
+        if (ROOT / directory).is_dir():
+            paths.update(path for path in (ROOT / directory).rglob("*") if path.is_file())
     for _, path in method_video.source_candidates(method_video.configuration(ROOT)):
         paths.add(path)
         validation = path.with_suffix(".validation.json")
@@ -61,7 +62,8 @@ def _package(output, archive=None):
     with tempfile.TemporaryDirectory(prefix=".roboharness-package-", dir=output.parent) as temporary:
         staging = Path(temporary) / "site"
         subprocess.run([sys.executable, str(ROOT / "scripts/build_site.py"), "--output", str(staging), "--latest-method", "--media", "local"], check=True)
-        for path in (ROOT / "scripts/offline").iterdir():
+        offline_dir = ROOT / "scripts/offline"
+        for path in (offline_dir.iterdir() if offline_dir.is_dir() else ()):
             if path.is_file():
                 target = staging / path.name
                 text = path.read_text(encoding="utf-8")

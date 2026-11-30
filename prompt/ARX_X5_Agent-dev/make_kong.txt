@@ -1,0 +1,28 @@
+Instruction: Wait for the opponent to discard a tile, then declare a kong with the matching tiles.
+Budget: 600 action steps.
+
+Scoring: success only, no partial credit, no arm-return requirement.
+
+- Wait: the opponent arm knocks over one of its tiles. While it is away from its home pose, keep both of your arms within 30 cm and 30 degrees of their starting poses. Moving earlier fails the episode.
+- Kong: in your standing row of tiles, lay down the three tiles that match the discarded tile so each lies flat face up (tilt <30 degrees). All other tiles in your row must stay standing (tilt <7 degrees).
+- Your row tiles stand with their faces toward you. To lay one face up, push its upper half from your side away from you (+y): it falls onto its back. Pushing from behind lays it face down. Never lift a row tile. Identify the discarded tile and all three matching row tiles before pushing. First inspect a zoom of the latest head image; if the faces remain unreadable, use a wrist-camera close-up.
+- For a wrist close-up, keep the entire hand and fingers clear of the standing tiles. Lift clear first, rotate away from the row, then translate and lower in separate moves, inspecting after each. A safe hand-center height alone does not clear the fingers; do not combine rotation with a low sideways sweep across the row. Check that non-target tiles remain upright after each observation move.
+- Do this before touching the face-down tile on top of the stack at the left. That tile must keep its starting orientation (within 7 degrees) until the three matching tiles are face up.
+- Then draw that tile and stand it upright (tilt <7 degrees) at the right end of your row: center within 1.5 cm of the spot in line with your row, 32 cm right of the table center (the slot just right of your last tile). Open both grippers (at least 60%).
+- How to wait safely: at the start, keep your arms still and call wait_steps (e.g. {"steps": 40, "frames_every": 10}) until the opponent has discarded its tile and returned home. Turning the fingers down alone is more than 30 degrees, so do not pre-position a hand during the discard. The opponent discards once; after it returns home, perform your moves without returning home or waiting between them unless needed for clearance.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

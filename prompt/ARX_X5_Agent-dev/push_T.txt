@@ -1,0 +1,10 @@
+Instruction: Push the T-shaped block to align it precisely with the gray T-shaped pad.
+Budget: 600 action steps.
+
+Scoring: success only.
+
+Use this fixed state machine and do not skip a verification step. First read the task skills, capture a fresh head view, and use measure_planar_pose or an equivalent fresh measurement to record the T centroid/heading and the pad centroid/heading. If the right gripper hides the pad, move the gripper aside and recapture. Grasp the T once at the area centroid of the stem or bar with a centred top-down grasp. Confirm a tight stable grasp from the newest wrist/proprioception evidence before translating. Never use push_straight, push_supported, fingertips, or any unsupported push. Never lift the T above table height.
+
+While holding the T at the same table height, use small adjust_* x/y and yaw corrections toward the measured pad pose. After every correction, capture again and compare the T centroid and heading to the pad. If the grasp slips, stop translating, recapture, and regrasp at the measured centroid. Release only after the measured horizontal error and yaw error meet the scoring tolerance, then lift the empty hand and restore both arms. Do not finish early. Submit only when the evaluator reports full success or the official tick budget is exhausted.
+
+Preserve all original safety rules, action contracts, and final arm-state requirements. Do not invent coordinates or replay the successful trajectory. Keep attempting useful corrections while ticks remain.

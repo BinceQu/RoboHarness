@@ -1,0 +1,332 @@
+{
+  "id": "robodojo-fullmix317-agentdev-pi-256k-finaltest",
+  "version_label": "0.3095",
+  "description": "42 RoboDojo tasks, official seeds 0/1/2, instance 0, Pi 256K Agent-dev Finaltest prompt release",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "instance": 0,
+  "task_count": 42,
+  "tasks": [
+    {
+      "task": "align_blocks",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/align_blocks.txt",
+      "sha256": "e511d6c3013cd0b6b1c540bf9482e7bbfa33924c164f5f6b2756dfe400cd384f",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "cover_blocks",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/cover_blocks.txt",
+      "sha256": "cc16774a84f389016e4f32da35f589fc0ee2ba65a8feec40ff86151076ef5c05",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "stack_blocks",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/stack_blocks.txt",
+      "sha256": "3081fa3f327eced33f9aa9af718ee224eda1fd415d033d03a5dcd88de8336a5d",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "pour_liquid_into_cup",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/pour_liquid_into_cup.txt",
+      "sha256": "830cd8abbec6115aaed8bfd7428be423042ac65a42284e7938febf09a59281b2",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "pour_by_language",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/pour_by_language.txt",
+      "sha256": "03a182c35c98185126068fa5767f17b47fd1b80946f13422b6dbbfdee37e905e",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "pour_balls_into_vase",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/pour_balls_into_vase.txt",
+      "sha256": "0127b074152225d4e24df0e7ecd0b6fd45c4acefea3dc809e61e59993087b226",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "plug_in_charger",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/plug_in_charger.txt",
+      "sha256": "f7a05bf3fff0137892a8ed2b1fc75f0c0bcf28a71a44f8d6e1c68b96d9c51d24",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "store_tools_in_toolbox",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/store_tools_in_toolbox.txt",
+      "sha256": "6725f836d4ca7fbc1de564c33f845c5ec80f659c5f5bf2e9091ef8db299b3932",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "make_toast",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/make_toast.txt",
+      "sha256": "cfed7d62fc038169209ee9fd95c9b437841c2008224b1da1797921902df8ae72",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "make_kong",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/make_kong.txt",
+      "sha256": "445ef882bf40f641b38698b86559575d5c712def7634205a8b04269186d15f1b",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "pick_from_conveyor_by_image",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/pick_from_conveyor_by_image.txt",
+      "sha256": "9540a4636abdf8596e3f9ba3542fe1e4939f221a600b1f722c99ff5da61345b2",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "match_and_pick_from_conveyor",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/match_and_pick_from_conveyor.txt",
+      "sha256": "20c4edb34833026dd81b63066a312b95ce4832c0a535c2df8f5817e5d32a27f8",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "fold_clothes",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/fold_clothes.txt",
+      "sha256": "6098859fd7dc2d4bcbaa36bcc9d6a31ebda22237702c3f9114c94dfbd01bbf07",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "classify_objects_by_language",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/classify_objects_by_language.txt",
+      "sha256": "d359e64692fc4e763c6f34213a79f01fa1a57e7aa92ef8468b5fd2e28ea10ad4",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "classify_objects",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/classify_objects.txt",
+      "sha256": "d9354793f96463b5142da8d3f0a5de449f1d07fb2b19a7c20661c306ba09a0fd",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "insert_key",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/insert_key.txt",
+      "sha256": "6a4d80793870c5f6fe93eb30f572c2769363d5b77c26f8be96655298f0e893c0",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "insert_tubes",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/insert_tubes.txt",
+      "sha256": "31ebcd0f1af0b6e9061ebcc4231ee5399d0bdcea70c71525f68094c2b2ed5eaa",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "fill_pen_holder",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/fill_pen_holder.txt",
+      "sha256": "d132283d5afbe7f0a55601a061efcdf359efdf32b0d98f98633d551e405cd7cd",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "fill_egg_holder",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/fill_egg_holder.txt",
+      "sha256": "5ffef5024072245bfd46f3bcc6448d435f88184ab624c526aea19f32f33aeefc",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "hang_mugs",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/hang_mugs.txt",
+      "sha256": "66d2044c912bbd7192c8641eab2e4de00a5bda05e249ca2cac674e4b956a2cd3",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "build_tower",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/build_tower.txt",
+      "sha256": "ab7b3302ba0be99e221aaa4e9150a70046bbcec06ce0bdf456e4c88f4664c55f",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "organize_table",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/organize_table.txt",
+      "sha256": "d501b528c8caf1768ede8d1b2be28e96aa959662247d216aa26ce7fab212b966",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "play_stacking_toy",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/play_stacking_toy.txt",
+      "sha256": "8f1df2f97ba2d6d7ef241712eccf33903f6aa2249e2fbf954864551b8a3c9d99",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "pack_objects_into_box",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/pack_objects_into_box.txt",
+      "sha256": "4726c9408201e73ff03c90f9c8aa8455a94de5a0b49a7880632a8eb66db8f715",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "store_laptop_and_headphones",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/store_laptop_and_headphones.txt",
+      "sha256": "9aa327b065299b683490313dea945ed261411989de011553d5be33ba149463b0",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "deposit_coin",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/deposit_coin.txt",
+      "sha256": "523d9be6c0288572d0b02c7e080af20ca532780bb885a5d0d98004d71e150c19",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "sweep_blocks",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/sweep_blocks.txt",
+      "sha256": "44b5f608270218883cd1b9ab21f621f7ce268a81492a7f03596516bf47de9872",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "swap_T",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/swap_T.txt",
+      "sha256": "2860609d2aeb8a215ff3be5af5f73b4436e5f5f0c40c4dac3614d74e18d5c2ed",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "fasten_screws",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/fasten_screws.txt",
+      "sha256": "d9072532beb464849c33bbc339bd687edd7567295818df800504721c717547e4",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "put_bottles_into_dustbin",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/put_bottles_into_dustbin.txt",
+      "sha256": "2c614973bf5c76f63dcc0702b5f5eb4bc77284eed5b375d40826d2c27b891f7b",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "play_tic_tac_toe",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/play_tic_tac_toe.txt",
+      "sha256": "e9db3e8cdd0d955b0c8feda6a75dd5a365d34ccb3c71b85bbb56eef80eaad5eb",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "press_by_number",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/press_by_number.txt",
+      "sha256": "4ac24343aafe84e5fb0b663ee04d025f466ee9948955638844c148253d1caa8f",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "general_pickup",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/general_pickup.txt",
+      "sha256": "8671afbdb2f44f50f6dbdc19eea645fc8bdc22ee3db390eeb395dff53513682d",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "solve_equation",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/solve_equation.txt",
+      "sha256": "248184d3fa7bdc20845a656e24982147a497956a52b038cdc860c3e339de139a",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "push_T",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/push_T.txt",
+      "sha256": "92268bf89b1ad5f73265ef02080ed8812c48e61d220750c54d933fb8262828a4",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "stack_blocks_by_language",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/stack_blocks_by_language.txt",
+      "sha256": "3e876a640433401e0e466f9d51663110616e8ccf29b44319fa246d885c60e233",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "stack_bowls",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/stack_bowls.txt",
+      "sha256": "b47fda70e815ee3a613822b4698f9926cd88d7283d191409310b3cf079e36f36",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "sort_nesting_dolls_by_size",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/sort_nesting_dolls_by_size.txt",
+      "sha256": "b3b9705750daac38d75a338b436a9b2ac2a0b781a36eac278f5764e14972f901",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "imitate_sorting_sequence",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/imitate_sorting_sequence.txt",
+      "sha256": "0643ff657598c6b0255b91e17051ec25c2626a2d1a0140f1eda86249a41f6f08",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "arrange_largest_number",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/arrange_largest_number.txt",
+      "sha256": "42d7a2e106d7c53e1381226199e10671d1d1a881e6762554cb34ce7cf2a293a5",
+      "source": "validated_overlay"
+    },
+    {
+      "task": "play_Xylophone",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/play_Xylophone.txt",
+      "sha256": "8d93a5fac8ec75e4f146279dd1cf3e9c7f880c57a25066f4059ed727fc3e7883",
+      "source": "finaltest_base"
+    },
+    {
+      "task": "swap_blocks",
+      "prompt_file": "prompt/ARX_X5_Agent-dev/swap_blocks.txt",
+      "sha256": "0bc5d99f0fd95d35f9d1f805a0764e684b5bd150686e36947d212ae5722d85dc",
+      "source": "finaltest_base"
+    }
+  ],
+  "validated_overlays": {
+    "align_blocks": {
+      "baseline_mean": 0.0,
+      "new_mean": 1.0,
+      "evidence": "URA FlashNext FP8 instance 0, Codex-adapted prompt"
+    },
+    "cover_blocks": {
+      "baseline_mean": 0.35,
+      "new_mean": 1.0,
+      "evidence": "URA FlashNext FP8 instance 0, 2 completed full-score cases"
+    },
+    "press_by_number": {
+      "baseline_mean": 0.0,
+      "new_mean": 1.0,
+      "evidence": "URA FlashNext FP8 instance 0, 2 completed full-score cases"
+    },
+    "general_pickup": {
+      "baseline_mean": 0.3333333333333333,
+      "new_mean": 1.0,
+      "evidence": "Harness V2 validation, 3 seeds"
+    },
+    "put_bottles_into_dustbin": {
+      "baseline_mean": 0.2,
+      "new_mean": 0.25,
+      "evidence": "Harness V2 validation, 3 seeds"
+    },
+    "pour_balls_into_vase": {
+      "baseline_mean": 0.3333333333333333,
+      "new_mean": 0.6666666666666666,
+      "evidence": "Harness V2 validation, 3 seeds"
+    },
+    "stack_blocks_by_language": {
+      "baseline_mean": 0.3333333333333333,
+      "new_mean": 0.4666666666666667,
+      "evidence": "Harness V2 validation, 3 seeds"
+    },
+    "build_tower": {
+      "baseline_mean": 0.03333333333333333,
+      "new_mean": 0.2,
+      "evidence": "Harness V2 validation, 3 seeds"
+    },
+    "arrange_largest_number": {
+      "baseline_mean": 0.43333333333333335,
+      "new_mean": 0.5666666666666667,
+      "evidence": "Harness V2 validation, 3 seeds"
+    },
+    "push_T": {
+      "baseline_mean": 0.0,
+      "new_mean": 0.3333333333333333,
+      "evidence": "Harness V2 validation, 3 seeds"
+    },
+    "fold_clothes": {
+      "baseline_mean": 0.0,
+      "new_mean": 0.06666666666666667,
+      "evidence": "Harness V2 validation, 3 seeds"
+    }
+  },
+  "unvalidated_candidates_not_selected": [
+    "classify_objects",
+    "play_Xylophone",
+    "swap_T"
+  ],
+  "selection_rule": "Use the finaltest prompt as the base and apply only overlays with a completed three-instance or documented canary validation gate. Scores are provenance metadata, not recomputed here.",
+  "reported_score": 0.3095,
+  "score_reference": "user-designated monitor score for this prompt/harness release",
+  "workspace_prompt_link": "harness/ARX_X5_Agent-dev/prompts -> ../../prompt/ARX_X5_Agent-dev"
+}

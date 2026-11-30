@@ -1,0 +1,30 @@
+{
+  "campaign": "robocasa-hexashell-fullmix5-matched-ood-256k",
+  "upstream": {
+    "hexashell_repo": "https://github.com/HexaFuture/HexaShell",
+    "hexashell_commit": "e0190ddb757955131578e9f9071f4ee8e7113f7a",
+    "robocasa_repo": "https://github.com/robocasa/robocasa",
+    "robocasa_commit": "b4684e6ee37d377cc392e98302a6b916d588b415",
+    "robosuite_commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c"
+  },
+  "runtime_policy": {
+    "profile": "robocasa_joint_actuator",
+    "terminal_reasons": [
+      "summary_limit",
+      "official_success",
+      "official_horizon"
+    ],
+    "max_summaries": 5,
+    "context_window": 262144,
+    "max_tokens": 8192,
+    "reserve_tokens": 16384,
+    "keep_recent_tokens": 16000,
+    "wall_seconds": 0,
+    "operating_guidance_sha256": "7ac38cada7db77ad478707c6b1357ab1936bf0947c51d346b353f58650a2e4d3"
+  },
+  "native_pi": {
+    "package": "@earendil-works/pi-coding-agent",
+    "version": "1.3.0",
+    "node_version": "22.20.0"
+  }
+}

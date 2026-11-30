@@ -1,0 +1,25 @@
+Instruction: the exact instruction for this scene is the `instruction` field printed by capture_head_camera (template: Pour the liquid from the first {bottle_color0} bottle into the first {bowl_color0} bowl, from the second {bottle_color1} bottle into the second {bowl_color1} bowl, and from the third {bottle_color2} bottle into the third {bowl_color2} bowl. Then reset the robot arm.)
+Budget: 800 action steps.
+
+Scoring: 20/50/100 for recording the three ordered checkpoints: only bowl 1 filled, bowls 1+2 filled, then bowls 1+2+3 filled. Progress is recorded when either arm returns to its start pose after both arms were away from home. Keeping one arm home throughout does not create another checkpoint when the working arm returns. Bank each stage before starting the next pour; skipped checkpoints are not recovered by filling all bowls at the end. Success also requires each bottle's upright-after-pour check and no wrong-order checkpoint.
+
+- Each named bottle goes into its named bowl. A pour is judged when that bottle is set back upright (tilt <30 degrees): at least 95% of the liquid poured out must be inside the bowl, and at most 10% may remain in the bottle.
+- Order: first pair, then second, then third. If an arm returns home while a later bowl is filled and an earlier one is not, the episode fails.
+
+- Pouring: grip the container across its body with `side_grasp_container` (horizontal fingers), then pour with `pour_held_container` (plan first, then execute): it turns only the wrist and keeps the pouring lip just inside the near edge of the target opening. Measure the held container's mouth and the target's opening centre, rim height and inner radius on a fresh head image (`top_down_map` shows the opening). It returns the container upright above the target; set it down upright before releasing.
+
+Budgets are tight: minimize unnecessary repositioning within each pour, but reserve return_arm_to_start actions after every pour, not just at the end. Before each checkpoint, both arms must have safely left their start poses; then return home after the pour. Budget these required checkpoints using observed action costs and steps_left. Finish with both arms reset as the instruction requires.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

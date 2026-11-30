@@ -153,7 +153,7 @@ def run_case(binary, root, mode):
         from tools.util.stop_check import FEEDBACK
         from tools.util.files import atomic_json
         feedback_text = FEEDBACK
-        template = Path(__file__).resolve().parents[3] / "harness/v2/R1_pro"
+        template = Path(__file__).resolve().parents[3] / "harness/R1_pro"
         # Exercise the actual module and project hook registration using only
         # a local fixture state; no evaluator, physics, or production session.
         for relative in ("tools/__init__.py", "tools/util/__init__.py",

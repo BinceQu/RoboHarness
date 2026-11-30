@@ -1,0 +1,30 @@
+Instruction: Use the set square to push the three blocks into a straight, aligned row, then reset the robot arm.
+Budget: 200 action steps.
+
+Scoring: success only (no partial credit): the three blocks form one straight, square row and both arms are back at their starting poses.
+
+- Row: every block center lies within 0.8 cm of one common straight line on the table, and each block has a side within 8 degrees of the row direction.
+- Push only: if any block is ever lifted more than 0.7 cm above its starting height, the episode fails immediately.
+- Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+- Budget is tight (200 steps): plan at most three short pushes with push_straight using "approach_m": 0.03 (the gripper stays closed between pushes), and keep about 40 steps for return_arm_to_start at the end.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.
+
+--- Policy overlay (adapted from a validated run: same seed/layout, Finaltest 0.0 -> 1.0, 173 of 200 steps) ---
+Read the current task prompt and the workspace contracts first. Before every motion, identify the target from a fresh capture or a fresh derived measurement. After every motion, capture again and compare the intended object, pose, orientation, and height. Preserve every task-specific safety rule already in this prompt. Use the fewest motions that leave enough budget for required final arm poses. If the task is incomplete and ticks remain, continue the same episode with a corrected plan. Submit only when the evaluator reports full success or the official tick budget is exhausted.
+
+Task policy: use `top_down_map` before choosing a contact point. Estimate the common row line and each block centre from the same capture. Keep each push stroke within 8 cm, keep the hand at table contact height, and re-capture after it. Reserve the final arm-return budget. Do not claim alignment from a push receipt. Use the existing `push_straight` contract only when its lift/approach rule is safe for this scene. Never lift a block.

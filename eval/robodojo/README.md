@@ -15,7 +15,7 @@ and policy port (choose a free port and capacity first):
 
 ```bash
 # from the repository root
-harness/v2/ARX_X5/.venv/bin/python eval/robodojo/start.py \
+harness/ARX_X5_Agent-dev/.venv/bin/python eval/robodojo/start.py \
   --gpu 1 --port 19082 --task general_pickup --seed 0
 ```
 
@@ -68,7 +68,7 @@ Run regression tests with the workspace environment:
 
 ```bash
 cd eval/robodojo
-../../harness/v2/ARX_X5/.venv/bin/python -m pytest tests -q --tb=short
+../../harness/ARX_X5_Agent-dev/.venv/bin/python -m pytest tests -q --tb=short
 ```
 
 The upstream algorithm and public-tool tests are retained under `tests/upstream`;

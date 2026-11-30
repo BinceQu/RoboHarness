@@ -72,6 +72,11 @@ def load_task(token: str) -> dict:
     candidates = list((ROOT / 'tasks').glob('*.json'))
     for path in candidates:
         task = read_json(path)
+        # The repository also stores non-BEHAVIOR rosters in tasks/, such as
+        # the 42-case RoboDojo Finaltest manifest. They are consumed by their
+        # own launchers and do not satisfy the archived BEHAVIOR task schema.
+        if not isinstance(task, dict) or 'task' not in task or 'task_name' not in task:
+            continue
         if key in (task['task'], task['task_name']):
             validate_archive_protocol(task)
             for case in task['cases']:
@@ -145,7 +150,7 @@ def read_config(path: Path | None) -> dict:
     defaults = {
         'interface_python': str(ROOT / '.venv-interface/bin/python'),
         'evaluator_python': str(ROOT / '.venv-evaluator/bin/python'),
-        'agent_python': str(ROOT / 'harness/v1/claude_code/.venv/bin/python'),
+        'agent_python': str(ROOT / 'legacy/agent_harness/claude_code/.venv/bin/python'),
         'data_path': str(ROOT / 'data'),
         'model_url': os.environ.get('ROBOHARNESS_MODEL_URL', 'http://127.0.0.1:31000'),
         'model': 'Qwen3.8-Flash-Next-FP8',
@@ -526,7 +531,7 @@ class Run:
             'CLAUDE_PLUGIN_DATA': str(case_dir / 'plugin-data'),
             'BEHAVIOR_RECORD_ROOT': str(case_dir / 'trajectory'),
         })
-        harness = ROOT / 'harness/v1' / self.plan['harness']
+        harness = ROOT / 'legacy/agent_harness' / self.plan['harness']
         if self.plan['harness'] == 'claude_code':
             # Optional longer deadlines for slow remote inference. They apply
             # only to this evaluation's child; unset leaves the CLI defaults.

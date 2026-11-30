@@ -14,8 +14,8 @@ if [[ $# -gt 0 ]]; then shift; fi
 git submodule update --init --recursive
 # Reference results are hosted outside git; the runner verifies their hashes.
 python3 scripts/fetch_assets.py --group reference
-"$PYTHON_BIN" -m venv harness/v1/claude_code/.venv
-harness/v1/claude_code/.venv/bin/python -m pip install -r requirements/agent.txt -e harness/v1/claude_code -e harness/v1/codex
+"$PYTHON_BIN" -m venv legacy/agent_harness/claude_code/.venv
+legacy/agent_harness/claude_code/.venv/bin/python -m pip install -r requirements/agent.txt -e legacy/agent_harness/claude_code -e legacy/agent_harness/codex
 if [[ "$mode" == agent ]]; then exit 0; fi
 "$PYTHON_BIN" -m venv .venv-interface
 .venv-interface/bin/python -m pip install -c requirements/interface.txt torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124

@@ -1,0 +1,24 @@
+Instruction: Sort the objects by category into the three baskets.
+Budget: 1100 action steps.
+
+Scoring: 15/40/100 for 1/2/3 baskets correctly filled. These are score tiers, not additive points. For 15 or 40, the required baskets must be correctly filled at the same time and both grippers must be open (aperture >=0.8, including the unused hand); the arms do NOT need to be home. Reported 100 is gated on full task success, including both arms returned. Home alone earns no points and returning home does not add a bonus to 15 or 40.
+
+- The objects come in three categories. Each basket must contain every object of one category and no object from another category. You choose which category goes in which basket (one category per basket).
+- An object counts as in a basket when its center is inside the basket's outline and above the basket's bottom. Its center must also be no more than 1 cm above the basket rim (do not leave objects piled high or resting on the rim).
+- For full success and reported 100, both arms must end within 15 cm (per axis) and 20 degrees of their starting poses. When only partial credit is feasible, prioritize completing another category and opening both grippers; do not reserve a home-return budget solely to retain 15/40.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

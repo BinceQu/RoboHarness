@@ -1,0 +1,29 @@
+Instruction: Play tic-tac-toe as the first player and fill the board with the opponent.
+Budget: 1100 action steps.
+
+Process score: 10/30/50/75/100 for 1/2/3/4/5 of your pieces placed on board cells, with both grippers at least 80% open when a stage is checked. The attained process-score stage is retained. A score of 100 alone does not prove full success: all 5 of your pieces and all 4 opponent pieces must be on board cells. Winning is not checked; there is no separate arm-return requirement after the final placement, but the opponent-turn safety rule still applies.
+
+- You move first and place all 5 of your pieces. The opponent arm places its 4 pieces in random empty cells.
+- A piece counts when its center is within 1.5 cm horizontally of a cell center and 0-2 cm above the board.
+- The opponent moves only after your piece is on a cell and both your arms are back within 30 cm and 30 degrees of their starting poses.
+- Keep your arms at the start pose while the opponent arm is away from home; moving at the same time fails the episode.
+- After each of your first four placements, call return_arm_to_start and use wait_steps (e.g. {"steps": 40, "frames_every": 10}) repeatedly until the opponent has placed its corresponding piece AND returned home. After your nth placement, wait for n opponent pieces on the board before starting placement n+1. A still image over the supply row, a partially hidden piece, or a short fixed wait is not proof that its turn ended. Compare the opponent's pose with the initial head image. Turning your fingers down alone is more than 30 degrees, so do not pre-position a hand during this wait.
+- Simulation time advances only with actions. Reasoning, planning and repeated captures do not let the opponent finish; wait_steps advances it while keeping your arms still. If a return did not trigger an opponent move, verify your latest placement instead of starting another turn.
+- Write a small script under scratch/ to maintain a turn ledger from your own observations: occupied cells, your piece count, opponent piece count, whether the opponent returned home, and the latest steps_left. Recheck it against new images before the next move. Tool calls are not action steps: use reported action_steps/steps_left for the budget.
+- Rings: open the jaw fully, centre the hand over the whole ring and close across its diameter (edge grasps slip).
+
+Budgets are tight: use whichever arm reaches and avoid unnecessary staging moves, but reserve action steps for all four opponent turns and your required returns between placements. Do not save steps by moving during the opponent's turn.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

@@ -1,0 +1,225 @@
+--- a/env/environment/base_env.py
++++ b/env/environment/base_env.py
+@@ -270,6 +270,9 @@
+         if seed is not None:
+             seed_everywhere(seed)
+ 
++    def get_eval_seed(self, env_id: int):
++        return getattr(self, 'eval_seed', 0)
++
+     # ------------------------------------------------------------------
+     # Seed management helpers
+     # ------------------------------------------------------------------
+--- a/env/reward_manager/reward_manager.py
++++ b/env/reward_manager/reward_manager.py
+@@ -496,8 +496,8 @@
+                 )
+                 i += 1
+ 
+-    def _final_check(self):
+-        for env_idx in range(self.num_envs):
++    def _final_check(self, env_idx_list=None):
++        for env_idx in (range(self.num_envs) if env_idx_list is None else env_idx_list):
+             if len(self.final_check_list[env_idx]) == 0:
+                 continue
+             if not self.func_parser._check_env_success(env_idx):
+@@ -512,8 +512,8 @@
+             if success:
+                 self.final_check_list[env_idx].pop(0)
+ 
+-    def _final_score(self):
+-        for env_idx in range(self.num_envs):
++    def _final_score(self, env_idx_list=None):
++        for env_idx in (range(self.num_envs) if env_idx_list is None else env_idx_list):
+             if len(self.final_score_list[env_idx]) == 0:
+                 continue
+             if not self.func_parser._check_env_success(env_idx):
+@@ -527,11 +527,11 @@
+                 self.final_score_completed_count,
+             )
+ 
+-    def get_reward(self, final_check=True):
++    def get_reward(self, final_check=True, final_env_ids=None):
+         reward_lst = []
+         if final_check:
+-            self._final_check()
+-            self._final_score()
++            self._final_check(final_env_ids)
++            self._final_score(final_env_ids)
+         for env_idx in range(self.num_envs):
+             if not self.func_parser._check_env_success(env_idx):
+                 reward_lst.append(0.0)
+--- a/env/robot_manager/control_manager.py
++++ b/env/robot_manager/control_manager.py
+@@ -96,15 +96,8 @@
+     def get_empty(self, env_idx_list=None):
+         if env_idx_list is None:
+             env_idx_list = list(range(self.num_envs))
+-        result = []
+-        for i in range(self.num_envs):
+-            if i not in env_idx_list:
+-                while not self.control_queue[i].is_empty():
+-                    self.control_queue[i].pop()
+-            else:
+-                if self.control_queue[i].is_empty():
+-                    result.append(i)
+-        return result
++        # Queries must not discard another slot's pending controls.
++        return [i for i in env_idx_list if self.control_queue[i].is_empty()]
+ 
+     def push(self, env_idx_list, control_queue_list):
+         assert len(env_idx_list) == len(control_queue_list), (
+--- a/env/seed_manager/seed_manager.py
++++ b/env/seed_manager/seed_manager.py
+@@ -30,6 +30,16 @@
+         abandoned_layout_ids: Iterable[int] | None = None,
+     ):
+         self.eval_seed = self.config.get("seed", 0)
++        from src.eval_client.case_spec import normalized_cases
++        cases = normalized_cases(self.config)
++        if cases is not None:
++            self.case_specs = cases
++            self.seed_info = cases
++            excluded = set(completed_layout_ids or ()) | set(abandoned_layout_ids or ())
++            self.seed_list = [key for key in cases if key not in excluded]
++            self.st_idx, self.ed_idx = 0, len(self.seed_list)
++            self.type, self.idx, self._current_batch_seeds = 'eval', 0, None
++            return
+         layout_dir = Path(ASSETS_PATH, "Eval_Layout", BENCHMARK, self.config_name, str(self.eval_seed))
+         pattern = re.compile(rf"{re.escape(self.task_name)}_\d+\.json")
+         matching_files = sorted(
+--- a/src/eval_client/eval_env.py
++++ b/src/eval_client/eval_env.py
+@@ -40,7 +40,7 @@
+     websockets.connect = connect_without_proxy
+ 
+ 
+-def create_eval_env(config, app, resume_state=None, **kwargs):
++def create_eval_env(config, app, resume_state=None, model_client=None, **kwargs):
+     task_name = config.eval_cfg.get("task_name", None)
+     if task_name is None:
+         raise ValueError("Task name must be specified in eval_cfg!")
+@@ -193,7 +193,7 @@
+             evaluation_id = self.deploy_cfg.get("evaluation_id", self.run_id)
+             trial_id = self.deploy_cfg.get("trial_id", f"{self.task_name}-{self.run_id}")
+             action_case_id = self.deploy_cfg.get("action_case_id", f"{self.task_name}_case")
+-            self.model_client = WsModelClient(
++            self.model_client = model_client if model_client is not None else WsModelClient(
+                 url=policy_server_url,
+                 evaluation_id=evaluation_id,
+                 trial_id=trial_id,
+@@ -213,6 +213,12 @@
+             super()._post_setup_scene(sim)
+             self.obs_manager.initialize(self)
+ 
++        def get_eval_seed(self, env_id):
++            cases = getattr(self.seed_manager, 'case_specs', None)
++            if cases is None:
++                return self.eval_seed
++            return cases[self.current_env_seed_map[env_id]]['eval_seed']
++
+         def reset(self, seed=None, options=None):
+             seed = list(seed)
+             if len(seed) < self.num_envs:
+@@ -243,7 +249,13 @@
+                 else:
+                     self.current_env_seed_map[idx] = seed[idx]
+ 
+-            super().reset(seed=self.env_seeds, options=options)
++            cases = getattr(self.seed_manager, 'case_specs', None)
++            if cases is not None:
++                from src.eval_client.case_spec import reset_rng_seeds
++                rng_seeds = reset_rng_seeds(cases, self.env_seeds)
++            else:
++                rng_seeds = self.env_seeds
++            super().reset(seed=rng_seeds, options=options)
+             self.obs_manager.reset()  # Reset observation manager for the next episode
+             self.setup_scene()
+             self.robot_manager.set_origin_endpose()
+@@ -857,14 +869,10 @@
+ 
+         def is_episode_end(self):
+             pre_end_flag = deepcopy(self.end_flag)
+-            final_check = False
+-            for env_idx in range(self.num_envs):
+-                if self.take_action_cnt[env_idx] >= self.step_lim or (
+-                    not self.success[env_idx] and not self.end_flag[env_idx]
+-                ):
+-                    final_check = True
+-                    break
+-            reward_list = self.reward_manager.get_reward(final_check=final_check)
++            final_ids = [i for i in range(self.num_envs) if not self.end_flag[i]
++                         and (self.take_action_cnt[i] >= self.step_lim or not self.success[i])]
++            reward_list = self.reward_manager.get_reward(
++                final_check=bool(final_ids), final_env_ids=final_ids)
+             for env_idx in range(self.num_envs):
+                 if self.end_flag[env_idx]:
+                     continue
+--- a/task/RoboDojo/tasks/imitate_sorting_sequence.py
++++ b/task/RoboDojo/tasks/imitate_sorting_sequence.py
+@@ -39,7 +39,7 @@
+         for env_idx in range(self.num_envs):
+             seed = self.get_env_seed(env_idx)
+             traj_path = os.path.join(
+-                ASSETS_PATH, "Traj", f"{BENCHMARK}", "imitate_sorting_sequence", f"{self.eval_seed}", f"{seed}.pkl"
++                ASSETS_PATH, "Traj", f"{BENCHMARK}", "imitate_sorting_sequence", f"{self.get_eval_seed(env_idx)}", f"{seed}.pkl"
+             )
+             data = load_pkl(traj_path)
+             arm_position, arm_velocity = ([], [])
+--- a/utils/save_file.py
++++ b/utils/save_file.py
+@@ -21,6 +21,15 @@
+     )
+ 
+ 
++def _live_stream_scope(out_path: str | os.PathLike) -> bool:
++    """Bound live campaign video encoders when low-buffer policy is enabled."""
++    return _low_buffer_stream_scope(out_path)
++
++
++def _low_buffer_stream_scope(out_path: str | os.PathLike) -> bool:
++    return os.environ.get('RDLIVE_VIDEO_ENCODER_POLICY') == 'low_buffer_v1'
++
++
+ class VideoStreamWriter:
+     """Stream frames to an mp4 through a persistent ffmpeg pipe.
+ 
+@@ -52,6 +61,13 @@
+         self.fps = fps
+         self.n_frames = 0
+         os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
++        bounded_encoder = _live_stream_scope(out_path)
++        low_buffer_encoder = _low_buffer_stream_scope(out_path)
++        ffmpeg_env = None
++        if bounded_encoder:
++            # ffmpeg links numerical libraries that otherwise create 64 idle threads.
++            ffmpeg_env = os.environ.copy()
++            ffmpeg_env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+         self.proc = subprocess.Popen(
+             [
+                 "ffmpeg",
+@@ -66,6 +82,7 @@
+                 f"{width}x{height}",
+                 "-framerate",
+                 str(fps),
++                *(["-threads", "1"] if bounded_encoder else []),
+                 "-i",
+                 "-",
+                 "-pix_fmt",
+@@ -73,10 +90,15 @@
+                 "-vcodec",
+                 "libx264",
+                 "-crf",
+-                "23",
++                "20" if low_buffer_encoder else "23",
++                # Archive-only: do not retain dozens of RGB frames per camera.
++                *(["-tune", "zerolatency"] if low_buffer_encoder else []),
++                *(["-threads", "1", "-filter_threads", "1", "-filter_complex_threads", "1"]
++                  if bounded_encoder else []),
+                 out_path,
+             ],
+             stdin=subprocess.PIPE,
++            env=ffmpeg_env,
+         )
+ 
+     def append(self, frame: np.ndarray) -> None:

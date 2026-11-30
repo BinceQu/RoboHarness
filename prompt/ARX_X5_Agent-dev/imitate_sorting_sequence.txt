@@ -1,0 +1,28 @@
+Instruction: Observe the object placement order, remember it, then place the corresponding objects into the basket in the same order.
+Budget: 1600 action steps.
+
+Scoring: 5/15/30/50/100 for the first 1/2/3/4/5 objects placed in the correct order; 100 also requires both arms returned. Both grippers must be fully open when credit is checked.
+
+- First a helper arm places five objects, one at a time, into its basket. Keep both of your arms within 30 cm and 30 degrees of their starting poses until the helper arm is back home; moving earlier fails the episode.
+- Then put the matching object for each demonstrated one into your basket, in the same order. An object counts when its center is inside your basket's outline and above its bottom.
+- Wrong order fails: releasing an object at rest in your basket while any object that should come before it is still outside fails the episode. Do not disturb the helper's basket; all five demonstrated objects must stay in it.
+- Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+- How to wait safely: during the demonstration do not move at all; call wait_steps (e.g. {"steps": 40, "frames_every": 10}) until the helper arm has placed all five objects and is back at its home pose. Turning the fingers down alone is more than 30 degrees, so do not pre-position a hand while the helper arm moves. After the demonstration there is no more waiting: do not return your arms home between your own picks (it costs ~25 steps each); return both arms only once at the end.
+- wait_steps frames_every gives a contact sheet of frames to see the helper arm's order.
+- Write the helper's order to scratch/order.txt as soon as you see each placement (one object per line, with where it stood), and re-read that file before every pick: your earlier messages get summarized and details such as the order are lost (11-02: an agent forgot the 4th object and picked the 5th, which fails the order rule). Before the first pick run check_reach on all five objects so objects only one arm reaches are planned up front.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

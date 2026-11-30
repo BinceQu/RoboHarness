@@ -1,15 +1,16 @@
-# Evaluation side
+# Evaluation Side
 
 Everything that runs an evaluation and scores it, independent of how the agent
-sees and controls the robot (that is [`../harness`](../harness)).
+sees and controls the robot (which lives under [`../harness/`](../harness/)).
 
 | Directory | Purpose |
 | --- | --- |
-| [`runner/`](runner) | The task runner behind `./run.sh` (Python package `runner`). It loads a task from `tasks/`, starts the BEHAVIOR evaluator stack, launches the selected harness's agent for each instance, waits for the official evaluator result and writes `runs/<id>/summary.json`. `core.py` is the main pipeline; `native_context.py` restores the archived Claude Code context; `workspace*.py` add the V2 workspace harness (`--harness v2`). |
-| [`behavior/`](behavior) | BEHAVIOR evaluator interface: the official evaluator wrapper and custom R1 Pro profile (`behavior_interface_eval_test`), observation/tool/monitor services (`behavior_interface`), the idle-tick gate and task catalog helpers. See its [README](behavior/README.md). |
-| [`robodojo/`](robodojo) | Connects V2 `ARX_X5` workspaces to a RoboDojo evaluator. |
-| [`viewer/`](viewer) | Read-only trajectory viewers for V2 BEHAVIOR and RoboDojo runs. |
+| [`behavior_r1pro/`](behavior_r1pro/) | Self-contained Pi + RoboHarness V2 (`R1_pro`, `statefix`) parity runner for `behavior-v2-statefix-230k-summary` (45 cases, `0.5533`) and `behavior-v2-ckpt317-xhigh-256k-301` (45 cases, `0.4808`). |
+| [`fullmix317/`](fullmix317/) | Self-contained Pi + RoboDojo 42-task × 3-seed Finaltest runner and simulator bridge for `harness/ARX_X5_Agent-dev` (`0.3095`). |
+| [`robocasa_hexashell/`](robocasa_hexashell/) | Self-contained Pi + HexaShell 50-task × 2-instance Target OOD 256K runner for `harness/Panda_HexaShell_port` (`46.94%`). |
+| [`runner/`](runner/) | Legacy BEHAVIOR task runner behind `./run.sh` (`core.py`, `native_context.py`, `workspace*.py`). |
+| [`behavior/`](behavior/) | BEHAVIOR simulator interface: RGB-D observations, robot control (`r1pro_8dof_hf250`), idle-tick gate, and official evaluator wrapper. |
+| [`robodojo/`](robodojo/) | RoboDojo workspace bridge helpers. |
+| [`viewer/`](viewer/) | Read-only trajectory viewers. |
 
-The simulator itself is the pinned [`../BEHAVIOR`](../BEHAVIOR) submodule.
-Task definitions and archived prompts are in [`../tasks`](../tasks) and
-[`../prompt`](../prompt).
+Simulators are pinned as git submodules at the repository root (`BEHAVIOR/`, `RoboDojo/`, `robocasa/`, `HexaShell/`).

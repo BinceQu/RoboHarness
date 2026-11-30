@@ -39,3 +39,22 @@ relay_auth.json
 *.m4v
 /reference_results/
 /validation_results/
+!RoboDojo/
+eval/fullmix317/profile.lab.json
+eval/fullmix317/profile.local.json
+!robocasa/
+!HexaShell/
+eval/robocasa_hexashell/profile.lab*.json
+eval/robocasa_hexashell/profile.local*.json
+
+eval/behavior_r1pro/profile.lab*.json
+
+eval/behavior_r1pro/profile.local*.json
+
+# Large binary assets fetched via scripts/fetch_assets.py (--group v2-r1pro)
+harness/R1_pro/.dependencies/wheels/*.whl
+harness/R1_pro/robot_config/meshes/*.obj
+harness/R1_pro/robot_config/meshes/*.STL
+harness/R1_pro/tools/util/geometry/assets/*.npz
+eval/behavior/behavior_interface_eval_test/robot_profiles/r1pro_8dof_hf250/assets/models/r1pro/usd/*.usda
+eval/behavior/behavior_interface_eval_test/robot_profiles/r1pro_8dof_hf250/assets/models/r1pro/usd/*.usda.lock

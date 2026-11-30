@@ -1,0 +1,23 @@
+Instruction: Hold the pen holder with one hand, place all pens into it with the other hand, then put it back down.
+Budget: 1100 action steps.
+
+Scoring: 10/25/40/90 for 1/2/3/4 pens in the holder (holder tilted less than 45 degrees). Both grippers must be fully open when credit is checked. Full success needs all four pens in, the holder standing upright (tilt <15 degrees) and both arms returned.
+
+- A pen counts when its checked end points down (below the pen's center), and that end is within 3.5 cm horizontally of the holder's center axis. The pen's bottom must be more than 3.5 cm below the holder's rim, with the pen within 45 degrees of vertical.
+- Put the holder back down upright on the table at the end. Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

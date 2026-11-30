@@ -1,0 +1,38 @@
+{
+  "_comment": "Copy to profile.local.json and set local BEHAVIOR v3.9.3, OmniGibson data, R1_pro workspace venv, and OpenAI-compatible model endpoints.",
+  "behavior_root": "/path/to/BEHAVIOR-1K-v3.9.3",
+  "evaluator_python": "/path/to/conda/envs/behavior-v393/bin/python",
+  "evaluator_deps_dir": null,
+  "workspace_env": "../../harness/R1_pro",
+  "omnigibson_data_root": "/path/to/RoboHarness/data",
+  "texture_cache_root": "~/.cache/kit-texturecache",
+  "vk_icd_filenames": "/etc/vulkan/icd.d/nvidia_icd.json",
+  "kit_gpu_map": "0,1,2,3",
+  "pi_root": null,
+  "node_bin": null,
+  "native_tools_dir": null,
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "action_url": "http://127.0.0.1:8000",
+  "action_model": "Qwen3.8-27B-FullMix5-ep1",
+  "summary_url": "http://127.0.0.1:8001",
+  "summary_model": "Qwen3.8-Flash-Next-FP8",
+  "arms": {
+    "statefix-230k-summary": {
+      "action_url": "http://127.0.0.1:8001",
+      "action_model": "Qwen3.8-Flash-Next-FP8",
+      "summary_url": "http://127.0.0.1:8001",
+      "summary_model": "Qwen3.8-Flash-Next-FP8"
+    },
+    "ckpt317-xhigh-256k-301": {
+      "action_url": "http://127.0.0.1:8000",
+      "action_model": "Qwen3.8-27B-FullMix5-ep1",
+      "summary_url": "http://127.0.0.1:8001",
+      "summary_model": "Qwen3.8-Flash-Next-FP8"
+    }
+  }
+}

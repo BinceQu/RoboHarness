@@ -17,7 +17,7 @@ from tools.joint_command import validate_command
 from tools.util.receipt import without_ok
 from tests.upstream.helpers import fake_observation, apply_action
 
-TEMPLATE = Path(__file__).resolve().parents[3]/'harness/v2/ARX_X5'
+TEMPLATE = Path(__file__).resolve().parents[3]/'harness/ARX_X5_Agent-dev'
 
 @pytest.fixture
 def robot(tmp_path):

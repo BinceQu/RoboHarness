@@ -26,7 +26,7 @@ def main():
     from client_server.ws.model_server import PolicyServer, PolicyServerConfig
     import cv2
     # OpenCV otherwise starts a worker for every available host CPU (168 on
-    # 12023), each with private allocator arenas, in every policy process.
+    # shared hosts), each with private allocator arenas, in every policy process.
     cv2.setNumThreads(2)
     from tools.util.runtime import Runtime
     from lifecycle import BenchmarkControl

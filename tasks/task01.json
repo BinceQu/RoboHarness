@@ -21,7 +21,7 @@
     {
       "instance_id": 301,
       "slot": 0,
-      "prompt": "prompt/task01/v4_39be138fa40a.txt",
+      "prompt": "prompt/R1_pro/task01/v4_39be138fa40a.txt",
       "prompt_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
       "prompt_source": "../RoboUI/embodied_claude_code/.claude-home/projects/-mnt-nas-nfs-home-bince-RoboUI-embodied-claude-code/282de2ac-1724-4003-b69e-0060656cbebb.jsonl",
       "prompt_source_sha256": "9bde08ae54db3055b6b72ce5997312d40e0e07ad3777ebd4c53f60196ffbfe31",
@@ -44,7 +44,7 @@
     {
       "instance_id": 304,
       "slot": 3,
-      "prompt": "prompt/task01/v4_39be138fa40a.txt",
+      "prompt": "prompt/R1_pro/task01/v4_39be138fa40a.txt",
       "prompt_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
       "prompt_source": "../RoboUI/embodied_claude_code/.claude-home/projects/-mnt-nas-nfs-home-bince-RoboUI-embodied-claude-code/6a82d31a-8045-4462-8c4c-2acc323dc127.jsonl",
       "prompt_source_sha256": "5281377e5a46c0bf7b436bd66aa8a81f1f3d4d498689c7288b63ca2f0545e84f",
@@ -67,7 +67,7 @@
     {
       "instance_id": 306,
       "slot": 5,
-      "prompt": "prompt/task01/v4_39be138fa40a.txt",
+      "prompt": "prompt/R1_pro/task01/v4_39be138fa40a.txt",
       "prompt_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
       "prompt_source": "../RoboUI/embodied_claude_code/.claude-home/projects/-mnt-nas-nfs-home-bince-RoboUI-embodied-claude-code/4edbee83-f50d-4b8b-9e88-eb0752086c47.jsonl",
       "prompt_source_sha256": "b108a58eb5dbe51fd33a57a7614a70798e513a183f9d185d110a59f6b67ab182",
@@ -90,7 +90,7 @@
     {
       "instance_id": 308,
       "slot": 7,
-      "prompt": "prompt/task01/v4_39be138fa40a.txt",
+      "prompt": "prompt/R1_pro/task01/v4_39be138fa40a.txt",
       "prompt_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
       "prompt_source": "../RoboUI/embodied_claude_code/.claude-home/projects/-mnt-nas-nfs-home-bince-RoboUI-embodied-claude-code/9c151129-9bc7-41f3-99ed-01691c862f23.jsonl",
       "prompt_source_sha256": "341b91498e73b5a349cf5839279c0d2b12061d70a578c08ea037ad8c4e660886",
@@ -113,7 +113,7 @@
     {
       "instance_id": 310,
       "slot": 9,
-      "prompt": "prompt/task01/v4_39be138fa40a.txt",
+      "prompt": "prompt/R1_pro/task01/v4_39be138fa40a.txt",
       "prompt_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
       "prompt_source": "../RoboUI/embodied_claude_code/.claude-home/projects/-mnt-nas-nfs-home-bince-RoboUI-embodied-claude-code/48c73b78-c55b-4a92-a844-5a8040ff34fa.jsonl",
       "prompt_source_sha256": "b3f595cf1778a3f0c4d28470e66d5ff7417289354e5159dffa33e62c35003a91",

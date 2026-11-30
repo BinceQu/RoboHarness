@@ -1,0 +1,24 @@
+Instruction: Place all stacking toy pieces onto the correct pegs.
+Budget: 1200 action steps.
+
+Scoring: 10/30/60/100 for 1/2/3/4 pegs completed simultaneously; reported 100 also requires both arms returned. Partial 10/30/60 does not require returning the arms, and returning alone earns no points. Both grippers must be open (opening >= 0.8) when credit is checked.
+
+- The base has four pegs, which take 4, 3, 2 and 1 pieces. A peg is complete only when its entire assigned group is threaded on it. One anchor piece must be within 1 mm horizontally of its peg axis, the successive assigned pieces must be within 1 mm of one another horizontally, and every piece's bottom must be more than 0.5 cm below the top of the base's bounding box. That bounding box includes the pegs; its top is not the flat board surface. Do not push a piece through the board.
+- Each piece belongs on one specific peg. Match the live groups of 4/3/2/1 pieces to the corresponding tallest-to-shortest pegs by shape, size and count; colors and group assignments can differ from the demonstration. Preserve the live group-to-peg assignment in your scratch checkpoint. A wrong-group piece or a partial group does not complete a peg.
+- Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

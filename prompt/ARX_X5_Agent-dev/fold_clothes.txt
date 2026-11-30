@@ -1,0 +1,40 @@
+Instruction: Fold the clothes neatly.
+Budget: 500 action steps.
+
+Scoring: 20 for both sleeves folded; 100 for sleeves plus the body fold. Credit is checked only when both grippers open (to at least 70%), so release after each fold. Success is checked when both arms come back to their starting poses with grippers open.
+
+- Sleeves: fold each sleeve across the chest so that its cuff lies within about 12.5-14 cm of the opposite chest point, both across and along the garment.
+- Body: then fold the hem up to the shoulders. Each hem corner must be within 12 cm sideways and between 9.5 cm short of and 17 cm past its shoulder along the garment. The hem line must be within 45 degrees of parallel to the shoulder line.
+- Order matters: fold both sleeves first. If an arm returns to its start while the body is folded but a sleeve is not, the episode fails.
+- Finish by opening both grippers and returning both arms to within 15 cm (per axis) and 20 degrees of their start poses.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.
+
+
+--- RoboHarness V2 policy overlay ---
+This campaign uses one immutable ARX_X5 V2 workspace for every RoboDojo task. The complete original tool surface remains available. Three additive tools are available when their contracts fit the scene: `measure_planar_pose` is read-only geometry evidence, `push_supported` is a bounded thick-object table push whose object motion is explicitly unverified, and `press_cycle` presses once then clears the hand. Never invent arguments or infer success from a tool receipt.
+
+Read the current task prompt and the workspace contracts first. Before every motion, identify the target from a fresh capture or a fresh derived measurement. After every motion, capture again and compare the intended object, pose, orientation, and height. Preserve every task-specific safety rule already in this prompt. Use the fewest motions that leave enough budget for required final arm poses. If the task is incomplete and ticks remain, continue the same episode with a corrected plan. Submit only when the evaluator reports full success or the official tick budget is exhausted.
+
+Task policy: identify corners and fold axes from fresh images. Use measured points and small planar motions, re-capturing after each fold. Do not drag across an already folded section without checking the cloth state.
+
+--- Candidate success-evidence prompt: fold_clothes ---
+A same-task score=1 trajectory used four verified top-grasp folds in this order when the current garment supported the same landmarks: right sleeve to left chest, left sleeve to right chest, left hem to left shoulder, then right hem to right shoulder. Identify the current cuff, hem, chest, and shoulder landmarks from a fresh image before each fold. Capture after every release and continue only when the garment geometry matches the intended intermediate state. Preserve the original cloth contact, placement, and arm-return rules and do not copy source coordinates.
+
+
+--- Candidate iteration 5: carry-and-release folds, no dragging ---
+Treat the garment as a deformable object and never drag a gripper across its surface. From a fresh image identify the four corner/cuff landmarks, then perform exactly four top grasps and short carries in this order: right sleeve to left chest, left sleeve to right chest, left hem to left shoulder, right hem to right shoulder. Each grasp must close on cloth, lift clear, carry through free space, lower, fully open, and capture before the next fold. If a fold shifts the garment, correct that fold from the newest image instead of continuing with stale coordinates. Use both arms only when they shorten the carry, keep the body supported, and reserve the final return/open state. While ticks remain, perform a real fold or correction rather than a read-only loop or prose.

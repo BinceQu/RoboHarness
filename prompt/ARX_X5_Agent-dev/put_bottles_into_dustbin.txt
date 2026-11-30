@@ -1,0 +1,37 @@
+Instruction: Pick up the bottles and throw them into the dustbin, using handover when needed.
+Budget: 700 action steps.
+
+Process score: retained stages of 10/25/40/100 for 1/2/3/4 bottles in the dustbin, with both grippers at least 80% open when a stage is checked. These stages do not require the arms to be home and do not establish full task success.
+Full task success: all four bottles in the dustbin AND both arms returned to their starting poses within the tolerances below. The full-success check does not add a gripper-opening condition; release the bottles and leave them settled in the bin.
+
+- A bottle counts when it is entirely inside the dustbin: its footprint is within the bin's footprint, its top is below the bin's rim, and its bottom is between the bin's bottom and 40 cm above it.
+- Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+
+Keep a short object/budget ledger under scratch/ and update it from fresh images and tool results after each transfer. Record which bottles are visibly in the bin, which remain, and the latest steps_used/steps_left; do not infer the score from appearance. Preserve these fields when shortening tool output. Before a carry, inspect the whole held object and nearby objects along its route; after it, check whether any other bottle moved.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.
+
+
+--- RoboHarness V2 policy overlay ---
+This campaign uses one immutable ARX_X5 V2 workspace for every RoboDojo task. The complete original tool surface remains available. Three additive tools are available when their contracts fit the scene: `measure_planar_pose` is read-only geometry evidence, `push_supported` is a bounded thick-object table push whose object motion is explicitly unverified, and `press_cycle` presses once then clears the hand. Never invent arguments or infer success from a tool receipt.
+
+Read the current task prompt and the workspace contracts first. Before every motion, identify the target from a fresh capture or a fresh derived measurement. After every motion, capture again and compare the intended object, pose, orientation, and height. Preserve every task-specific safety rule already in this prompt. Use the fewest motions that leave enough budget for required final arm poses. If the task is incomplete and ticks remain, continue the same episode with a corrected plan. Submit only when the evaluator reports full success or the official tick budget is exhausted.
+
+Task policy: identify each bottle, use a measured side or body grasp, carry above the bin opening, release only after the bottle centre is over the opening, and verify the bin contents.
+
+--- Candidate success-evidence prompt: put_bottles_into_dustbin ---
+A same-task score=1 trajectory built a bottle ledger, selected a stable body or neck grasp according to the measured diameter, carried each bottle over the bin opening, released over the interior, and verified the bin and cleared tabletop from fresh head/wrist views. Re-measure every bottle and the bin before each pickup, keep the gripper contact under control, verify containment after release, and do not infer success from a release receipt. Preserve the original bottle count, collision, and arm-return requirements.

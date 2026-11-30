@@ -1,0 +1,46 @@
+{
+  "_comment": "Copy to profile.local.json and fill in your cluster paths and OpenAI-compatible model endpoint.",
+  "robodojo": "../../RoboDojo",
+  "evaluator_python": "/path/to/miniconda3/envs/RoboDojo/bin/python",
+  "tool_interpreter_workspace": "../../harness/ARX_X5_Agent-dev",
+  "loading_limit": {
+    "local": 4
+  },
+  "gpus": {
+    "local": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "router_urls": {
+    "local": "http://127.0.0.1:8000/v1"
+  },
+  "model_binding": {
+    "model": "Qwen3.8-27B-FullMix5-ep1",
+    "checkpoint": "checkpoint-317",
+    "fingerprint": "7e56fbd5798006f65297d7214d7181565eafba37b6453e73d7f2ad71cbd095f2",
+    "generation_config_sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "do_sample": true,
+      "request_overrides": false,
+      "sampling_seed": null
+    },
+    "context_window": 262144,
+    "summary_trigger": 230000,
+    "summary_count_cap": null,
+    "summary_model": "Qwen3.8-Flash-Next-FP8",
+    "summary_origin": null,
+    "request_max_output_tokens": 32000,
+    "valid_submission_reasons": [
+      "full_score",
+      "max_ticks"
+    ],
+    "wall_time_limit_s": null,
+    "reasoning_effort": "xhigh"
+  }
+}

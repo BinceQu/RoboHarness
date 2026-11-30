@@ -1,0 +1,26 @@
+Instruction: Pick up two slices of bread, place them into the toaster, and press the lever down.
+Budget: 1400 action steps.
+
+Scoring: 25 for one toaster slot filled, 50 for both. Both grippers must have opening >= 0.8 when partial credit is checked. Full success also requires exactly two slices left on the bread shelf, the lever pressed down (more than 85% of its travel) and both arms returned. Lever pressing and returning the arms do not earn separate partial credit without filled slots.
+
+- A slot is filled when a slice's center is inside the slot's functional bounding box and 3-6.5 cm above the slot's functional reference point (inserted vertically). This reference is not the toaster's visible top surface.
+- All four slices, including the two on the shelf, must stand on edge (tilt <30 degrees from vertical) at the moment of the check. Keep the shelf slices standing.
+- Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+
+For the narrow rack and toaster slots, the thin-slab tools are one possible strategy: pick an outer slice, hand it over if needed, and insert it into the farther slot first so it does not obstruct the next slice. After each insertion, inspect the released slice: a completed tool call, closed gripper, or blocked lowering does not establish that it is upright and deep enough. For the lever, `pressed_m` describes estimated fingertip depth relative to the clicked top, not measured lever travel; check the lever itself. Use fresh observations for all decisions and preserve enough steps to open the grippers and return both arms.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

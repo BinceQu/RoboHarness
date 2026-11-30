@@ -43,7 +43,7 @@ class ArchivedCases(unittest.TestCase):
         used = set()
         count = 0
         contexts = runner.read_json(runner.ROOT /
-            'harness/v1/claude_code/tests/fixtures/archive_context.json')['sources']
+            'legacy/agent_harness/claude_code/tests/fixtures/archive_context.json')['sources']
         contexts = {(row['task'], row['instance_id']): row for row in contexts}
         for path in sorted((runner.ROOT / 'tasks').glob('*.json')):
             task = runner.load_task(path.stem)
@@ -60,7 +60,12 @@ class ArchivedCases(unittest.TestCase):
                 count += 1
         self.assertEqual(count, 45)
         self.assertEqual(len(contexts), count)
-        self.assertEqual(used, {str(p.relative_to(runner.ROOT)) for p in (runner.ROOT / 'prompt').rglob('*.txt')})
+        # The archived BEHAVIOR runner owns the R1 Pro prompt tree. RoboDojo
+        # prompt releases live beside it and are validated by their own
+        # manifest and launcher checks.
+        r1_prompts = runner.ROOT / 'prompt/R1_pro'
+        self.assertEqual(used, {str(p.relative_to(runner.ROOT)) for p in r1_prompts.rglob('*.txt')
+                                if p.name != 'best.txt'})
 
     def test_instance_ids_are_not_silently_interpreted_as_slots(self):
         task = runner.load_task('task01')

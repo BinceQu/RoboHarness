@@ -1,0 +1,39 @@
+Instruction: Read this scene's number cards, press the left red button N times, blue once, the middle red button M times, blue once, then return both arms to their starting poses.
+Budget: 700 action steps.
+
+Scoring: success only.
+
+- Each red button has a number card behind it. The left red button must be pressed exactly as many times as its card shows, and the middle red button exactly as many times as its card shows. The blue button (right) must be pressed exactly 2 times in total. Any extra press fails the episode.
+- Strict order: left red button N times, blue once, middle red button M times, blue once.
+- The counter is armed when the button is above 95% of its joint range (released); a subsequent descent below 50% counts immediately, before release. The ordered stage requires a release above 90%, but the counter must see above 95% to arm again. Fully release between presses.
+- A counted press cannot be undone. Any downward hand move over a button can press it, including calibration or a motion that reports an error. A blocked move or script exception does not prove that no press occurred. Inspect consumed steps and the latest button-cap observations; do not repeat an uncertain press as an extra test.
+- Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+
+Before moving, write your own ledger under scratch/ with the full scoring order, this scene's card values and button identities, confirmed and possible presses, release state, and remaining budget. Update it after every motion tool, including calibration, probes, and partially failed scripts, and read it after compaction. Use visible button-cap depression and release to check counts, not flange height alone. Resolve uncertain entries from saved observations and tool results before scheduling more presses; do not silently discard them or batch extra presses based on an incomplete count.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.
+
+## Experience from verified score-1 runs of this task (other agent, same simulator)
+These notes come from completed official score=1 runs of this same task. Numbers are physical facts that held across scenes; positions are examples only. Re-measure the current scene before every motion and keep the task contract above as the authority.
+
+- Read both number cards from the head image first and write the ledger (left card N, middle card M, button identities) under scratch/. The values differ per scene (winning scenes: 8 and 7, 1 and 5), so never reuse numbers from this note.
+- Localize the three button caps (left red, middle red, blue on the right) from one head image plus a wrist view of the same moment; cap tops are at about z=0.79-0.81 m. Use the left arm for the red buttons and the right arm for blue.
+- BOTH hands must be CLOSED (gripper aperture 0, fingers pointing straight down) before every press stroke, including the right hand for blue. In a failed run the right gripper stayed fully open: its open fingers straddled the 4.5 cm blue cap and rode over it, so both blue strokes looked normal (the arm stalled, the tool returned) yet the cap never moved and neither blue press counted. Run close_gripper on the right arm first and confirm right_ee_joint_state is about 0 in read_proprioception before the first blue stroke; do the same for the left arm before the first red stroke.
+- A press is real only if the CAP moved: in the stroke capture the cap rim sits about 10 mm below its rest height (rest about 0.80 m, pressed about 0.79 m) and in the release capture it is back at rest. A tool stall or a 'completed' receipt is not evidence. Check the first blue press this way immediately; if the cap did not move, fix the gripper before any further stroke.
+- One press = a straight vertical stroke until the arm stalls at the mechanical bottom (site z about 0.80 m, cap travel about 14 mm), then lift back to about z 0.85 m and confirm in a fresh capture that the cap has returned to its resting height before the next stroke. Every counted press needs a release above the reset line, so never start the next stroke early.
+- Strict order: left red N times, blue once, middle red M times, blue once. Count each press in the ledger only from a capture that shows the cap down and then back up. No extra test presses: a descent that errors may still have pressed.
+- Return both arms last. The winners had hundreds of steps left, so give the final wrist re-orientation at least 60 steps and start it as soon as the last blue release is verified.

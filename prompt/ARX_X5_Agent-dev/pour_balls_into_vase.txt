@@ -1,0 +1,37 @@
+Instruction: Pour all the balls from the cup into the vase.
+Budget: 600 action steps.
+
+Scoring: success only.
+
+- All 7 balls must be in the vase (each ball's center inside the vase outline and above its base).
+- The cup must be set back upright (tilt <15 degrees).
+- Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+
+- Pouring: grip the container across its body with `side_grasp_container` (horizontal fingers), then pour with `pour_held_container` (plan first, then execute): it turns only the wrist and keeps the pouring lip just inside the near edge of the target opening. Measure the held container's mouth and the target's opening centre, rim height and inner radius on a fresh head image (`top_down_map` shows the opening). It returns the container upright above the target; set it down upright before releasing.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.
+
+
+--- RoboHarness V2 policy overlay ---
+This campaign uses one immutable ARX_X5 V2 workspace for every RoboDojo task. The complete original tool surface remains available. Three additive tools are available when their contracts fit the scene: `measure_planar_pose` is read-only geometry evidence, `push_supported` is a bounded thick-object table push whose object motion is explicitly unverified, and `press_cycle` presses once then clears the hand. Never invent arguments or infer success from a tool receipt.
+
+Read the current task prompt and the workspace contracts first. Before every motion, identify the target from a fresh capture or a fresh derived measurement. After every motion, capture again and compare the intended object, pose, orientation, and height. Preserve every task-specific safety rule already in this prompt. Use the fewest motions that leave enough budget for required final arm poses. If the task is incomplete and ticks remain, continue the same episode with a corrected plan. Submit only when the evaluator reports full success or the official tick budget is exhausted.
+
+Task policy: count visible balls before grasping, side-grasp the source cup, pour over the vase centre, and verify the balls in the vase with a fresh image. Keep the cup above the rim and do not infer success from rotation alone.
+
+--- Candidate success-evidence prompt: pour_balls_into_vase ---
+A same-task score=1 trajectory counted the balls, re-measured the cup and vase rim, chose a feasible wrist-roll/waypoint path that avoided the joint-limit failure, kept the cup rim over the vase axis during the pour, then returned the cup upright and verified the empty cup and filled vase. Recompute all geometry from the current scene, choose a feasible orientation before moving, release only over the opening, and verify the transferred count and restored cup state. Preserve the original containment, gripper, and return requirements.

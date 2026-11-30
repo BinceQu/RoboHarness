@@ -1,0 +1,200 @@
+{
+  "repository": "https://github.com/HexaFuture/HexaShell",
+  "commit": "e0190ddb757955131578e9f9071f4ee8e7113f7a",
+  "files": {
+    "hexashell/vision/rgbd.py": {
+      "upstream_sha256": "5a11f5ebff6c281690a06ee7f6a938736bbf465233fc6abb05bc3145fd9291fd",
+      "vendored_sha256": "5a11f5ebff6c281690a06ee7f6a938736bbf465233fc6abb05bc3145fd9291fd",
+      "modified": false
+    },
+    "hexashell/vision/scene.py": {
+      "upstream_sha256": "43d77d2cdaad1860ae3c4c6c719ac5fa49a0dcddaed888f22274483b51220d1b",
+      "vendored_sha256": "4edbff8e33272909854281d0f9ab14f4f22af661eb46a78ba6171a4678c27e49",
+      "modified": true
+    },
+    "hexashell/robot/results.py": {
+      "upstream_sha256": "22379e90d4e64be224e5585a32760ee23445a2a50429e0af9093c5819a17fc88",
+      "vendored_sha256": "22379e90d4e64be224e5585a32760ee23445a2a50429e0af9093c5819a17fc88",
+      "modified": false
+    },
+    "hexashell/errors.py": {
+      "upstream_sha256": "b6b8c7d3ca050892b368ecbffdc4b19a401ac7cc25045c2b4b1816705c5e1d12",
+      "vendored_sha256": "b6b8c7d3ca050892b368ecbffdc4b19a401ac7cc25045c2b4b1816705c5e1d12",
+      "modified": false
+    },
+    "hexashell/vision/sam3_client.py": {
+      "upstream_sha256": "eb3dee9b45dfd8fe8847eab63375cae91e3a75dc4288d864a2895d0b5f8eb035",
+      "vendored_sha256": "eb3dee9b45dfd8fe8847eab63375cae91e3a75dc4288d864a2895d0b5f8eb035",
+      "modified": false
+    },
+    "hexashell/vision/matching.py": {
+      "upstream_sha256": "d0d4c6999e3fb2e73ff19d90cf50e505f1d47045d050062974792879d0b3a1cb",
+      "vendored_sha256": "d0d4c6999e3fb2e73ff19d90cf50e505f1d47045d050062974792879d0b3a1cb",
+      "modified": false
+    },
+    "hexashell/vision/hull.py": {
+      "upstream_sha256": "68e3af51cff47f451a1443c5f0444d7a98dd499d203a0491e96d57cc650f105a",
+      "vendored_sha256": "68e3af51cff47f451a1443c5f0444d7a98dd499d203a0491e96d57cc650f105a",
+      "modified": false
+    },
+    "hexashell/vision/cameras.py": {
+      "upstream_sha256": "725806ae7f348b7b97b9a7dfbd1f39e7ce7322c827f0cfa586e20db69ef1c4fc",
+      "vendored_sha256": "725806ae7f348b7b97b9a7dfbd1f39e7ce7322c827f0cfa586e20db69ef1c4fc",
+      "modified": false
+    },
+    "hexashell/state.py": {
+      "upstream_sha256": "67151cf9eec8265749a28b1cd389127843bcce0dfc8cc44434315d868c0f657d",
+      "vendored_sha256": "67151cf9eec8265749a28b1cd389127843bcce0dfc8cc44434315d868c0f657d",
+      "modified": false
+    },
+    "hexashell/world.py": {
+      "upstream_sha256": "6d9b61652a32796d1b11a942c65ecaa998aaf88945fdd28979fc40c3c6855a3c",
+      "vendored_sha256": "6d9b61652a32796d1b11a942c65ecaa998aaf88945fdd28979fc40c3c6855a3c",
+      "modified": false
+    },
+    "hexashell/geometry.py": {
+      "upstream_sha256": "f85c5c7f409ba2990547a0cec0e8bd83f25f4ad656dac8a2eb049577ea9dbbc0",
+      "vendored_sha256": "f85c5c7f409ba2990547a0cec0e8bd83f25f4ad656dac8a2eb049577ea9dbbc0",
+      "modified": false
+    },
+    "hexashell/benches/robocasa/proxy.py": {
+      "upstream_sha256": "c91861816763f12ceed0ba5fc90f8c038214155209d578df157ae56e92d5e251",
+      "vendored_sha256": "c91861816763f12ceed0ba5fc90f8c038214155209d578df157ae56e92d5e251",
+      "modified": false
+    },
+    "hexashell/benches/results.py": {
+      "upstream_sha256": "f7de4483f99df58efdcbd27efd32e2217f185c86370cff9d7a99c2943fb6d1f7",
+      "vendored_sha256": "f7de4483f99df58efdcbd27efd32e2217f185c86370cff9d7a99c2943fb6d1f7",
+      "modified": false
+    },
+    "hexashell/robot/proxy.py": {
+      "upstream_sha256": "7d2a0203960dcf11b1fce67d6309b0e7b07d7f65e4aaefd73739bcff60a52ea8",
+      "vendored_sha256": "c3bc8494a628e8a42b85079f00460f09d35dafe2056c773c52906f2b6562f1b0",
+      "modified": true
+    },
+    "hexashell/benches/robocasa/host.py": {
+      "upstream_sha256": "b880b846bc6174463df14e6ddee4c863074e941107447592a8ebdb4163452e7a",
+      "vendored_sha256": "b880b846bc6174463df14e6ddee4c863074e941107447592a8ebdb4163452e7a",
+      "modified": false
+    },
+    "hexashell/benches/robocasa/protocol.py": {
+      "upstream_sha256": "9e581bd2df576115b152bf4d6a59d1dff30281ab3caa34b9c0155f885a34c921",
+      "vendored_sha256": "9e581bd2df576115b152bf4d6a59d1dff30281ab3caa34b9c0155f885a34c921",
+      "modified": false
+    },
+    "hexashell/benches/armhost.py": {
+      "upstream_sha256": "e0d4a23aa8c497548f32407a13e50421ed986fb03871a02823c8ab0e34aa9949",
+      "vendored_sha256": "e0d4a23aa8c497548f32407a13e50421ed986fb03871a02823c8ab0e34aa9949",
+      "modified": false
+    },
+    "hexashell/benches/session.py": {
+      "upstream_sha256": "cd5e00e4877575d922db0beb5cc711ebce215f2e4224ad6f31e122c970a7560c",
+      "vendored_sha256": "c10650a2db3cb5bf0572eaaa8e5a24f844b187ba7fcd3cc2cfbcb8dfe0691496",
+      "modified": true
+    },
+    "hexashell/benches/pose.py": {
+      "upstream_sha256": "391a9bc4d133b58721202670f94fd7d480574d9940108e5eaa2560f30c22ca3d",
+      "vendored_sha256": "391a9bc4d133b58721202670f94fd7d480574d9940108e5eaa2560f30c22ca3d",
+      "modified": false
+    },
+    "hexashell/vision/overlay.py": {
+      "upstream_sha256": "a87db48f08602110868fea8cdd4a0c4b5560ab0dd7fcac49b1246943e04718b3",
+      "vendored_sha256": "a87db48f08602110868fea8cdd4a0c4b5560ab0dd7fcac49b1246943e04718b3",
+      "modified": false
+    },
+    "hexashell/kernel/host.py": {
+      "upstream_sha256": "33ddd56310f1d858bc0ae3e652ca4078dad50cc363c6a7d7630447b3100e30e4",
+      "vendored_sha256": "3273869122b0f26a8412a851c1589994b50ad5c6b648d3486659661200c2474d",
+      "modified": true
+    },
+    "hexashell/benches/arm.py": {
+      "upstream_sha256": "380e7d936cf064953ce16ed45ada64ffd57c81ab3d19d2f1978b449fb59121b7",
+      "vendored_sha256": "202a0660fa573ab552cc600cb15f0d878aae5fbb33d12102c6d0bfa90e2ce41b",
+      "modified": true
+    },
+    "hexashell/vision/rim.py": {
+      "upstream_sha256": "c3af9331a46236e69e0f5922bddf10086e6ed3b65db345b59719042a692a0ca5",
+      "vendored_sha256": "c3af9331a46236e69e0f5922bddf10086e6ed3b65db345b59719042a692a0ca5",
+      "modified": false
+    },
+    "hexashell/benches/robocasa/control.py": {
+      "upstream_sha256": "1b570cea4fa30d42d4f17fdc50115f8cc51154978bf3a7f194c3bd3ef8aec330",
+      "vendored_sha256": "1b570cea4fa30d42d4f17fdc50115f8cc51154978bf3a7f194c3bd3ef8aec330",
+      "modified": false
+    },
+    "hexashell/benches/armserver.py": {
+      "upstream_sha256": "fb0153fed40266c33edec37f0921ebd014d822cc325ace9e6c7c2151ce9b746a",
+      "vendored_sha256": "fb0153fed40266c33edec37f0921ebd014d822cc325ace9e6c7c2151ce9b746a",
+      "modified": false
+    },
+    "hexashell/benches/egl.py": {
+      "upstream_sha256": "ed7b990f1bbb9522f0dad024005a38c0ba7c55e0642615bc62b5be3a5f56f938",
+      "vendored_sha256": "ed7b990f1bbb9522f0dad024005a38c0ba7c55e0642615bc62b5be3a5f56f938",
+      "modified": false
+    },
+    "hexashell/benches/wire.py": {
+      "upstream_sha256": "98e88e9d51e34abb7f0f3fcf1b3b8a6aa6ee522afedd07cf0a08fe1f3f3a6d91",
+      "vendored_sha256": "98e88e9d51e34abb7f0f3fcf1b3b8a6aa6ee522afedd07cf0a08fe1f3f3a6d91",
+      "modified": false
+    }
+  },
+  "skills": {
+    "skills/robocasa/ArrangeBreadBasket.md": "8beb4cf94a75b0ba666bd9d0613d1d8426791318f30df7468961b5ec6ae79a7f",
+    "skills/robocasa/ArrangeTea.md": "76f66e73e4d7aadb35f85a3314ba3d4a857e1ff76ed899cacf57fc1d5b4ebd76",
+    "skills/robocasa/BreadSelection.md": "506d8bed23681ae72dcda161e6cc257cc6474483d7609626404c8db274ce50ed",
+    "skills/robocasa/CategorizeCondiments.md": "bddefd1924e99d169e4531eb418ad4f30bbe3df7a4cffc1dff83c290b7f5c56f",
+    "skills/robocasa/CloseBlenderLid.md": "e9f179ea3dbfc2bf932586dae243ebd58a934efd82ff1d266a127480852b9bda",
+    "skills/robocasa/CloseFridge.md": "4a82292a876131b74cfed34d659ec20f5416fcab8562ee2e7c0bc5d6a22a2ca1",
+    "skills/robocasa/CloseToasterOvenDoor.md": "9665d5155cdf235bd38dd9aa19ab3de5fe84941a610c6e57f3ff025127491667",
+    "skills/robocasa/CoffeeSetupMug.md": "29e72db6d52f7ff9c6447b8e364bae90088d6bcee999123a105619bf09fd2db3",
+    "skills/robocasa/CuttingToolSelection.md": "bd347db20e0ff7cfb0d66269194cf152589d5ceec4cb88800657224a721a2af8",
+    "skills/robocasa/DeliverStraw.md": "3a172371c7a4e9c4f7372df348d8eb8e295324141be5ee0283fab7f19e1f4ada",
+    "skills/robocasa/GarnishPancake.md": "c230d5aafdbc4ca66f1ff05223796c31c153179b38e23135868e6a40102a25b7",
+    "skills/robocasa/GatherTableware.md": "27595ea1956f92663898ca79d06e0e9a18c1868397673d2ec0ff1ae0b3d4d927",
+    "skills/robocasa/GetToastedBread.md": "5ede041cf76fc3fc0ec92fa228af8f6eaa2ae0fe85965d1bd08c0ad580d7da39",
+    "skills/robocasa/HeatKebabSandwich.md": "025abddf1ff167acac8d963eb62a7f6afe615ff73e3aebb7c659dc53cf337865",
+    "skills/robocasa/KettleBoiling.md": "fe0c9d73fc5b8e512efdf57d7f4217719cfb3e22c4e51f7e208b324165a6d4a0",
+    "skills/robocasa/LoadDishwasher.md": "acb0a94c1462abc9a9eee86e2dc4c667a91f9e14e2e3f9ca016b2d3006aa0c80",
+    "skills/robocasa/MakeIceLemonade.md": "16a09ebbeadb059a96965d6adc2a041ffef43e61c4f4e041f01db27a5d27ef70",
+    "skills/robocasa/NavigateKitchen.md": "dae41ba81c8660003c938aad8186c0d19eac87aacd811b01195c301dc52079b7",
+    "skills/robocasa/OpenCabinet.md": "fff704a6c7647ab0a67fb7655861a832161c7eb4f5e14095fadb0928e2c452a5",
+    "skills/robocasa/OpenDrawer.md": "613a53c482e37ec00ac14c96c44963c91d75d755da49703df0a411fd6b73480f",
+    "skills/robocasa/OpenStandMixerHead.md": "16860ef433e9e5298da67f6d2fff50f33a74dd288f842de7ab8fc20e74e3db5d",
+    "skills/robocasa/PackIdenticalLunches.md": "ac7d2475775d5825fdbd8c5fd82babafde2968eedb1de863915d19e1f5ecd9bc",
+    "skills/robocasa/PanTransfer.md": "b3f405a368c8c3573316dccc319dce4f46497942ff8361bc0d9ec513146acb18",
+    "skills/robocasa/PickPlaceCounterToCabinet.md": "4b6a67c06a000cfc3f3bf4ff37920cbb549fb2ceaedc0d0ad90ece4eb0d6f221",
+    "skills/robocasa/PickPlaceCounterToStove.md": "e6165203381bc3e6516c8fdbafc5dd5b6431f8a26894a2f1794be4825667e978",
+    "skills/robocasa/PickPlaceDrawerToCounter.md": "986645a67d74d9cff5de5ca171ad2481a7eec479e979450f6fd27a40d5fee38b",
+    "skills/robocasa/PickPlaceSinkToCounter.md": "8d89ae9310783d1dbbf061eb8e34b0a2c1e09abd20f64e4f322100d6bf239ab4",
+    "skills/robocasa/PickPlaceToasterToCounter.md": "62bc6f6635c73f0188c5f7a779769c73cc9a5f75e29d3ca91cb17e93b46f8e68",
+    "skills/robocasa/PortionHotDogs.md": "fd8cc7db38850f69b29c6762623bbbfa8459aac0b6b90d6fad293ff5148b3112",
+    "skills/robocasa/PreSoakPan.md": "1d53ed64a692fe6419c870bacfcbc63291d59c62090aa0825545e9355583c1dc",
+    "skills/robocasa/PrepareCoffee.md": "e0c1a07db54b5688d0fd78e2788b1f19a2ce5d22406b2f3eac93146aa8b6db81",
+    "skills/robocasa/RecycleBottlesByType.md": "60b60f4bae512c3f16dd4003c16c59a704b6618058a8b9955856dd79a652b45b",
+    "skills/robocasa/RinseSinkBasin.md": "497297269e8dd526aa7be33953e9fb0865c0e07f1827448b80258e3237a2d661",
+    "skills/robocasa/ScrubCuttingBoard.md": "88ba6c7b17fe7b7a1960b475865e38a2451a87cbc46c6850f91c4a0a2b64f3b4",
+    "skills/robocasa/SearingMeat.md": "e3feaf74f6f1dfa7e53648e78754a2e003a60b03005aaa08360f125ca62535ff",
+    "skills/robocasa/SeparateFreezerRack.md": "208ba30733ba1ad16a87401a1ba13b64bb91df1b09116df80999e21ef140064e",
+    "skills/robocasa/SetUpCuttingStation.md": "032a6e62c1adc676fa6fcfd4aa1ac72e96069f0e1d7d9af6f0d31cc713fb451a",
+    "skills/robocasa/SlideDishwasherRack.md": "55b3bbed26aab430635f8f6c1a235760fcd15ff2c41a66531a5dbde7fbfb1981",
+    "skills/robocasa/StackBowlsCabinet.md": "8195f19053bae39879548758b8af0d15e963e39b9dd3fe36143a196ee607d54e",
+    "skills/robocasa/SteamInMicrowave.md": "880e87e5df69d5b8c65ddbd1ab191f90f66cd4dc73bab96de5a613f5bd9c0be7",
+    "skills/robocasa/StirVegetables.md": "0c8e93bc3ede45f69b9b0e4de5cd83e0ea0806ec3e965d4c8578c4f5ebe8fc3b",
+    "skills/robocasa/StoreLeftoversInBowl.md": "32d257d189ab97bc3a98bc276a46b36d2536e7b82fbb0c9d94aa04b853afa253",
+    "skills/robocasa/TurnOffStove.md": "2fd741e3cf0de5a2ddd28a0b9e94763956daec530bb7b3fe1089c6017af7b758",
+    "skills/robocasa/TurnOnElectricKettle.md": "6ddfa06f22c2cffdbc709ba81bfe01c9867d30ebd12c1304193eda2dfaf2682e",
+    "skills/robocasa/TurnOnMicrowave.md": "37d6a0bb940f8672025d1d3583211f1ba86ff90dcc09f6be371c7201939b996e",
+    "skills/robocasa/TurnOnSinkFaucet.md": "eecc361c4b1e1d833ea0f35931fae73ce479e6469f8bd1a7ee73a8164180b7ac",
+    "skills/robocasa/WaffleReheat.md": "d54fd5877a72b435dec110c9c4de0f1fccfcaeb3194c43efef84b4e1a9d096b8",
+    "skills/robocasa/WashFruitColander.md": "5ed70253989f12db3fd5037ac3972dd654272239725e98d90917e69e0f16345c",
+    "skills/robocasa/WashLettuce.md": "7675fa659e2d62dffea808e22fe84f3d61559499cce9e9e7b221e879dff48b4f",
+    "skills/robocasa/WeighIngredients.md": "27b064d3bb0d6e0d05cf2311bb6962ba1d5178439c62c3dedf2fcbcf63063d3e"
+  },
+  "modifications": {
+    "hexashell/benches/arm.py": "Use measured robot-only relative TCP velocity when no full-scene cvel array is exposed; unchanged original formula is the native fallback.",
+    "hexashell/vision/scene.py": "Keep only the unchanged RGB-D prompt/description helpers; exclude unused simulator/session imports.",
+    "hexashell/benches/session.py": "Exception types only, no simulator launcher.",
+    "hexashell/kernel/host.py": "Exception types only, no custom agent runtime.",
+    "hexashell/robot/proxy.py": "Exception types only, no remote kernel proxy."
+  }
+}

@@ -31,7 +31,7 @@ def arguments():
 def launch(args, *, benchmark=False):
     os.umask(0o077)
     here = Path(__file__).resolve().parent
-    template = here.parents[1]/'harness/v2/ARX_X5'
+    template = here.parents[1]/'harness/ARX_X5_Agent-dev'
     stamp = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d-%H%M%S')
     name = args.id or 'x5-'+stamp
     with socket.socket() as sock:

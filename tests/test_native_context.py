@@ -206,7 +206,7 @@ class MCPToolProfileTests(unittest.TestCase):
                      'requires the pinned real CLI and harness test dependencies')
 class NativeContextCLITests(unittest.TestCase):
     def test_both_recorded_listings_with_real_cli_hooks_mcp_and_compaction(self):
-        harness_tests = str(ROOT / 'harness/v1/claude_code/tests')
+        harness_tests = str(ROOT / 'legacy/agent_harness/claude_code/tests')
         sys.path.insert(0, harness_tests)
         try:
             from test_native_skill_lifecycle import NativeSkillLifecycleTests

@@ -1,0 +1,283 @@
+{
+ "header": {
+  "groups": {
+   "clean_sft": {
+    "label": "Agent Dev Pi \u00b7 256K Finaltest",
+    "instance": 0,
+    "total": 126
+   }
+  },
+  "hint": false,
+  "mock_model": false,
+  "instance_count": 3,
+  "finish_policy": {
+   "id": "full_score_or_max_ticks",
+   "text": "The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.",
+   "allowed_reasons": [
+    "full_score",
+    "max_ticks"
+   ],
+   "wall_time_limit_s": null
+  },
+  "context_window": 262144,
+  "max_output_tokens": 32000,
+  "gpu_floor_gib": 3.0,
+  "release_policy": "individual_scene_ready_after_model_binding",
+  "memory_policy": {
+   "ram_floor_gib": 12,
+   "loading_ram_reserve_gib": 3,
+   "MemoryHighGiB": 8,
+   "MemoryMaxGiB": 28,
+   "MemorySwapMaxGiB": 64
+  },
+  "model_binding": {
+   "model": "Qwen3.8-27B-FullMix5-ep1",
+   "ready": true,
+   "fingerprint": "7e56fbd5798006f65297d7214d7181565eafba37b6453e73d7f2ad71cbd095f2",
+   "generation_config_sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "do_sample": true,
+    "request_overrides": false,
+    "sampling_seed": null
+   },
+   "context_window": 262144,
+   "summary_trigger": 230000,
+   "summary_count_cap": null,
+   "summary_model": "Qwen3.8-Flash-Next-FP8",
+   "request_max_output_tokens": 32000,
+   "valid_submission_reasons": [
+    "full_score",
+    "max_ticks"
+   ],
+   "wall_time_limit_s": null,
+   "reasoning_effort": "xhigh"
+  },
+  "summary_policy": {
+   "model": "Qwen3.8-Flash-Next-FP8",
+   "fallback": null
+  },
+  "model": "Qwen3.8-27B-FullMix5-ep1",
+  "parallel_policy": "highest_real_resource_safe_concurrency",
+  "user_paused": false,
+  "summary_trigger": 230000,
+  "reasoning_effort": "xhigh",
+  "reserve_tokens": 32144,
+  "keep_recent_tokens": 20000,
+  "official_instance": 0
+ },
+ "tasks": [
+  {
+   "rank": 1,
+   "task": "align_blocks",
+   "resource_class": "L"
+  },
+  {
+   "rank": 2,
+   "task": "cover_blocks",
+   "resource_class": "L"
+  },
+  {
+   "rank": 3,
+   "task": "stack_blocks",
+   "resource_class": "L"
+  },
+  {
+   "rank": 4,
+   "task": "pour_liquid_into_cup",
+   "resource_class": "P"
+  },
+  {
+   "rank": 5,
+   "task": "pour_by_language",
+   "resource_class": "P"
+  },
+  {
+   "rank": 6,
+   "task": "pour_balls_into_vase",
+   "resource_class": "L"
+  },
+  {
+   "rank": 7,
+   "task": "plug_in_charger",
+   "resource_class": "L"
+  },
+  {
+   "rank": 8,
+   "task": "store_tools_in_toolbox",
+   "resource_class": "L"
+  },
+  {
+   "rank": 9,
+   "task": "make_toast",
+   "resource_class": "L"
+  },
+  {
+   "rank": 10,
+   "task": "make_kong",
+   "resource_class": "H"
+  },
+  {
+   "rank": 11,
+   "task": "pick_from_conveyor_by_image",
+   "resource_class": "C"
+  },
+  {
+   "rank": 12,
+   "task": "match_and_pick_from_conveyor",
+   "resource_class": "C"
+  },
+  {
+   "rank": 13,
+   "task": "fold_clothes",
+   "resource_class": "P"
+  },
+  {
+   "rank": 14,
+   "task": "classify_objects_by_language",
+   "resource_class": "H"
+  },
+  {
+   "rank": 15,
+   "task": "classify_objects",
+   "resource_class": "H"
+  },
+  {
+   "rank": 16,
+   "task": "insert_key",
+   "resource_class": "L"
+  },
+  {
+   "rank": 17,
+   "task": "insert_tubes",
+   "resource_class": "L"
+  },
+  {
+   "rank": 18,
+   "task": "fill_pen_holder",
+   "resource_class": "L"
+  },
+  {
+   "rank": 19,
+   "task": "fill_egg_holder",
+   "resource_class": "L"
+  },
+  {
+   "rank": 20,
+   "task": "hang_mugs",
+   "resource_class": "L"
+  },
+  {
+   "rank": 21,
+   "task": "build_tower",
+   "resource_class": "L"
+  },
+  {
+   "rank": 22,
+   "task": "organize_table",
+   "resource_class": "H"
+  },
+  {
+   "rank": 23,
+   "task": "play_stacking_toy",
+   "resource_class": "L"
+  },
+  {
+   "rank": 24,
+   "task": "pack_objects_into_box",
+   "resource_class": "H"
+  },
+  {
+   "rank": 25,
+   "task": "store_laptop_and_headphones",
+   "resource_class": "L"
+  },
+  {
+   "rank": 26,
+   "task": "deposit_coin",
+   "resource_class": "L"
+  },
+  {
+   "rank": 27,
+   "task": "sweep_blocks",
+   "resource_class": "L"
+  },
+  {
+   "rank": 28,
+   "task": "swap_T",
+   "resource_class": "L"
+  },
+  {
+   "rank": 29,
+   "task": "fasten_screws",
+   "resource_class": "L"
+  },
+  {
+   "rank": 30,
+   "task": "put_bottles_into_dustbin",
+   "resource_class": "L"
+  },
+  {
+   "rank": 31,
+   "task": "play_tic_tac_toe",
+   "resource_class": "L"
+  },
+  {
+   "rank": 32,
+   "task": "press_by_number",
+   "resource_class": "L"
+  },
+  {
+   "rank": 33,
+   "task": "general_pickup",
+   "resource_class": "H"
+  },
+  {
+   "rank": 34,
+   "task": "solve_equation",
+   "resource_class": "H"
+  },
+  {
+   "rank": 35,
+   "task": "push_T",
+   "resource_class": "L"
+  },
+  {
+   "rank": 36,
+   "task": "stack_blocks_by_language",
+   "resource_class": "L"
+  },
+  {
+   "rank": 37,
+   "task": "stack_bowls",
+   "resource_class": "L"
+  },
+  {
+   "rank": 38,
+   "task": "sort_nesting_dolls_by_size",
+   "resource_class": "L"
+  },
+  {
+   "rank": 39,
+   "task": "imitate_sorting_sequence",
+   "resource_class": "H"
+  },
+  {
+   "rank": 40,
+   "task": "arrange_largest_number",
+   "resource_class": "L"
+  },
+  {
+   "rank": 41,
+   "task": "play_Xylophone",
+   "resource_class": "L"
+  },
+  {
+   "rank": 42,
+   "task": "swap_blocks",
+   "resource_class": "L"
+  }
+ ]
+}

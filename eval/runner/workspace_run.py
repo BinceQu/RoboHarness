@@ -18,7 +18,7 @@ from tools.util.receipt import camera_observation_ready
 from runner import core as runner
 
 HERE = Path(__file__).resolve().parent
-TEMPLATE = runner.ROOT / "harness/v2/R1_pro"
+TEMPLATE = runner.ROOT / "harness/R1_pro"
 
 
 def workspace_sources():
@@ -29,7 +29,7 @@ def workspace_sources():
         for filename in sorted(files):
             path = Path(folder) / filename
             sources[str(path.relative_to(runner.ROOT))] = runner.sha(path.read_bytes())
-    for name in ("eval/runner/workspace.py", "eval/runner/workspace_run.py", "harness/v2/R1_pro/requirements.lock"):
+    for name in ("eval/runner/workspace.py", "eval/runner/workspace_run.py", "harness/R1_pro/requirements.lock"):
         sources[name] = runner.sha((runner.ROOT / name).read_bytes())
     return sources
 
@@ -183,8 +183,8 @@ class WorkspaceRun(runner.Run):
         initial = runner.read_json(self.path / "workspace-source.json")
         changed = []
         for name, digest in initial.items():
-            if name.startswith("harness/v2/R1_pro/"):
-                source = case_dir / "workspace" / name.removeprefix("harness/v2/R1_pro/")
+            if name.startswith("harness/R1_pro/"):
+                source = case_dir / "workspace" / name.removeprefix("harness/R1_pro/")
                 if not source.is_file() or runner.sha(source.read_bytes()) != digest:
                     changed.append(name)
         row["workspace_source_changes"] = changed

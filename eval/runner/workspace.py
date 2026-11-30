@@ -19,7 +19,7 @@ import uuid
 
 from . import core as runner
 
-WORKSPACE = runner.ROOT / "harness/v2/R1_pro"
+WORKSPACE = runner.ROOT / "harness/R1_pro"
 V1_ONLY = ("supplemental_instances", "context_instance", "port", "write_video")
 
 
@@ -57,7 +57,7 @@ def main(args, argv):
         raise ValueError(f"Run directory must be new: {path}")
     if Path(sys.prefix).resolve() != python.parent.parent.resolve():
         if not python.exists():
-            raise ValueError(f"Missing workspace environment {python}; run harness/v2/R1_pro/setup.sh")
+            raise ValueError(f"Missing workspace environment {python}; run harness/R1_pro/setup.sh")
         env = dict(os.environ, PYTHONPATH=os.pathsep.join(
             filter(None, [str(runner.ROOT / "eval"), os.environ.get("PYTHONPATH")])))
         os.execve(str(python), [str(python), "-m", "runner", *argv], env)

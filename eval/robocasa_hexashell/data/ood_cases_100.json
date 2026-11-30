@@ -1,0 +1,2809 @@
+{
+  "campaign": "robocasa-hexashell-fullmix5-matched-ood-256k",
+  "split": "target",
+  "task_count": 50,
+  "case_count": 100,
+  "ordered_cases_sha256": "60315d745be73cdc74df66aaebeb0dd6488de7e950a406ed15b2670079f9bfdd",
+  "cases": [
+    {
+      "case_id": "rc-target-ood-CloseBlenderLid-layout1-style1",
+      "task_id": 1,
+      "task": "CloseBlenderLid",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 900,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_blender.py",
+      "native_task_class_line": 45,
+      "rng_seed": 1721537535,
+      "initial_state_sha256": "7ef27530d67618d635bd4b20e6c76d7005d36a01acae9cc1f531404076c7d95b"
+    },
+    {
+      "case_id": "rc-target-ood-CloseFridge-layout1-style1",
+      "task_id": 2,
+      "task": "CloseFridge",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 900,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_doors.py",
+      "native_task_class_line": 251,
+      "rng_seed": 3281936746,
+      "initial_state_sha256": "1f76d1a05a814386ad3cb2c03b0ae8ebc3cb8ee5b3e1df226b7ec10020ae5af9"
+    },
+    {
+      "case_id": "rc-target-ood-CloseToasterOvenDoor-layout1-style1",
+      "task_id": 3,
+      "task": "CloseToasterOvenDoor",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_doors.py",
+      "native_task_class_line": 350,
+      "rng_seed": 1369553223,
+      "initial_state_sha256": "d96d9978f2f5f68a7117eaa6a5d13237ac9ece2c323f2f8937fd1466d9a048cb"
+    },
+    {
+      "case_id": "rc-target-ood-CoffeeSetupMug-layout1-style1",
+      "task_id": 4,
+      "task": "CoffeeSetupMug",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 600,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_coffee.py",
+      "native_task_class_line": 109,
+      "rng_seed": 1466124050,
+      "initial_state_sha256": "d21d77e371f74817af889ac15c716283e4c6b520ba8cedbf1c786b009e85058a"
+    },
+    {
+      "case_id": "rc-target-ood-NavigateKitchen-layout1-style1",
+      "task_id": 5,
+      "task": "NavigateKitchen",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_navigate.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1927573289,
+      "initial_state_sha256": "048fd0b5515ea8170d18404ed4867a6b62551ccf7aa00a2bfe9abf5372a70b79"
+    },
+    {
+      "case_id": "rc-target-ood-OpenCabinet-layout1-style1",
+      "task_id": 6,
+      "task": "OpenCabinet",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1050,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_doors.py",
+      "native_task_class_line": 208,
+      "rng_seed": 1879539523,
+      "initial_state_sha256": "f1b204152b69555108c2611e493579f84f995efce2d3e59d70fb62ab8eb568c2"
+    },
+    {
+      "case_id": "rc-target-ood-OpenDrawer-layout1-style1",
+      "task_id": 7,
+      "task": "OpenDrawer",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 750,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_drawer.py",
+      "native_task_class_line": 195,
+      "rng_seed": 1108090158,
+      "initial_state_sha256": "15d5abd16dbfb359b6d863d4529fbb66780e871dffe1b93c55d0d1aa8b597a1d"
+    },
+    {
+      "case_id": "rc-target-ood-OpenStandMixerHead-layout1-style1",
+      "task_id": 8,
+      "task": "OpenStandMixerHead",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_stand_mixer.py",
+      "native_task_class_line": 4,
+      "rng_seed": 2256406513,
+      "initial_state_sha256": "2fdb044b7e0e072e2bcd0a3260938fd43278d408400692541ce9316b0485c297"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceCounterToCabinet-layout1-style1",
+      "task_id": 9,
+      "task": "PickPlaceCounterToCabinet",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 750,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 24,
+      "rng_seed": 4247948761,
+      "initial_state_sha256": "c21bb5bf29e4fc7727b11366c2ee482dab79ed90326fbea32b1fecb9472aa399"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceCounterToStove-layout1-style1",
+      "task_id": 10,
+      "task": "PickPlaceCounterToStove",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 600,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 811,
+      "rng_seed": 4181427925,
+      "initial_state_sha256": "761898d2d3289756fb70f1688a8506ad9e027b16a06d1a68ddc24968098e5b14"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceDrawerToCounter-layout1-style1",
+      "task_id": 11,
+      "task": "PickPlaceDrawerToCounter",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 750,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 1532,
+      "rng_seed": 2811930860,
+      "initial_state_sha256": "511a21404fb5e05401ceabdf8d4be314a346e2fb7c4536bb1cc313fb1066e25b"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceSinkToCounter-layout1-style1",
+      "task_id": 12,
+      "task": "PickPlaceSinkToCounter",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 900,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 365,
+      "rng_seed": 539915590,
+      "initial_state_sha256": "d96c7677a527b779e24ea33340ac419d7374da5f5ccc887fe3ff8c01d66e9608"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceToasterToCounter-layout1-style1",
+      "task_id": 13,
+      "task": "PickPlaceToasterToCounter",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 600,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 994,
+      "rng_seed": 1501007005,
+      "initial_state_sha256": "ab78fe37be5ab4e109a45dc2851c72b214b68000f10ca14658b8c293ab1c9af1"
+    },
+    {
+      "case_id": "rc-target-ood-SlideDishwasherRack-layout1-style1",
+      "task_id": 14,
+      "task": "SlideDishwasherRack",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_drawer.py",
+      "native_task_class_line": 303,
+      "rng_seed": 2601962920,
+      "initial_state_sha256": "c9b058eff6fd528ee512f00162633e587978beb6146df982e84c754e23e25306"
+    },
+    {
+      "case_id": "rc-target-ood-TurnOffStove-layout1-style1",
+      "task_id": 15,
+      "task": "TurnOffStove",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 750,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_stove.py",
+      "native_task_class_line": 127,
+      "rng_seed": 1965641673,
+      "initial_state_sha256": "49f503175c6acb8153da41c89c6262f38ca7f86f270b163b2617edbb0eb629bd"
+    },
+    {
+      "case_id": "rc-target-ood-TurnOnElectricKettle-layout1-style1",
+      "task_id": 16,
+      "task": "TurnOnElectricKettle",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_electric_kettle.py",
+      "native_task_class_line": 4,
+      "rng_seed": 976304550,
+      "initial_state_sha256": "60b2bc9816fa16157e05ba1669ac8614c1d32dda9c4ab1f7cacb92618ec2bf41"
+    },
+    {
+      "case_id": "rc-target-ood-TurnOnMicrowave-layout1-style1",
+      "task_id": 17,
+      "task": "TurnOnMicrowave",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_microwave.py",
+      "native_task_class_line": 82,
+      "rng_seed": 3181050322,
+      "initial_state_sha256": "f596090e3f7ab2056599915e363aeaf2ff2443da9e6ff751437a70c8fa2ee9e6"
+    },
+    {
+      "case_id": "rc-target-ood-TurnOnSinkFaucet-layout1-style1",
+      "task_id": 18,
+      "task": "TurnOnSinkFaucet",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 600,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_sink.py",
+      "native_task_class_line": 112,
+      "rng_seed": 3084596187,
+      "initial_state_sha256": "ae83d9a4e215da8b94c4f6518374f634730e61133b0355daf2287f00078025ed"
+    },
+    {
+      "case_id": "rc-target-ood-DeliverStraw-layout2-style2",
+      "task_id": 19,
+      "task": "DeliverStraw",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2550,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/serving_beverages/deliver_straw.py",
+      "native_task_class_line": 4,
+      "rng_seed": 2359973200,
+      "initial_state_sha256": "2433ec6fd3881b708f7e7950ade7181258cf8236edf7ad0acd66aa78fc520674"
+    },
+    {
+      "case_id": "rc-target-ood-GetToastedBread-layout2-style2",
+      "task_id": 20,
+      "task": "GetToastedBread",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 3000,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/toasting_bread/get_toasted_bread.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1281065073,
+      "initial_state_sha256": "e5f5d04e5bb67628adb3639fe9ed69e2ab7753c730c09d0bb4432cd2cad7de0a"
+    },
+    {
+      "case_id": "rc-target-ood-KettleBoiling-layout1-style1",
+      "task_id": 21,
+      "task": "KettleBoiling",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1500,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/brewing/kettle_boiling.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1213765407,
+      "initial_state_sha256": "194340965c3048800ae3fb08ba054d7009eaffe4452cb98569aaac9ec993ebc3"
+    },
+    {
+      "case_id": "rc-target-ood-LoadDishwasher-layout1-style1",
+      "task_id": 22,
+      "task": "LoadDishwasher",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1800,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/loading_dishwasher/load_dishwasher.py",
+      "native_task_class_line": 5,
+      "rng_seed": 773567724,
+      "initial_state_sha256": "c8ad8f0412d5974aa6ce8c8f3ac43acadb7f90ce6be271a9973a3cde3d870141"
+    },
+    {
+      "case_id": "rc-target-ood-PackIdenticalLunches-layout2-style2",
+      "task_id": 23,
+      "task": "PackIdenticalLunches",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 3900,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/packing_lunches/pack_identical_lunches.py",
+      "native_task_class_line": 5,
+      "rng_seed": 710243542,
+      "initial_state_sha256": "68949672910588e63fb96ed392f15a8528ab64d49c0a9dd1dec205d4557644f5"
+    },
+    {
+      "case_id": "rc-target-ood-PreSoakPan-layout1-style1",
+      "task_id": 24,
+      "task": "PreSoakPan",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 2400,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/washing_dishes/pre_soak_pan.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3648503568,
+      "initial_state_sha256": "941c55b34be7e0c32425ba39a3af9fed03e464165f82c53957de7f1c71670587"
+    },
+    {
+      "case_id": "rc-target-ood-PrepareCoffee-layout1-style1",
+      "task_id": 25,
+      "task": "PrepareCoffee",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1800,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/brewing/prepare_coffee.py",
+      "native_task_class_line": 4,
+      "rng_seed": 819209280,
+      "initial_state_sha256": "99ae1bb6b9bd78d643589555e2bd78e44a407ae252afd204d848c5384e5a0c8a"
+    },
+    {
+      "case_id": "rc-target-ood-RinseSinkBasin-layout1-style1",
+      "task_id": 26,
+      "task": "RinseSinkBasin",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1350,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/cleaning_sink/rinse_sink_basin.py",
+      "native_task_class_line": 4,
+      "rng_seed": 2695603021,
+      "initial_state_sha256": "481e8dff5a8716383b9f06091becc1b77ede70d076233ce7d9cd70d31abcc2ae"
+    },
+    {
+      "case_id": "rc-target-ood-ScrubCuttingBoard-layout1-style1",
+      "task_id": 27,
+      "task": "ScrubCuttingBoard",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1200,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/sanitizing_cutting_board/scrub_cutting_board.py",
+      "native_task_class_line": 4,
+      "rng_seed": 775713235,
+      "initial_state_sha256": "cc2749daccff9955843208e5613a96db87b3d2201332c4cd77881bebe59925a4"
+    },
+    {
+      "case_id": "rc-target-ood-SearingMeat-layout1-style1",
+      "task_id": 28,
+      "task": "SearingMeat",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 4350,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/frying/searing_meat.py",
+      "native_task_class_line": 4,
+      "rng_seed": 130284811,
+      "initial_state_sha256": "030f391eb648f7d84c6417bd466a30d9ab323f8a91459b36c3c55ae7840ee384"
+    },
+    {
+      "case_id": "rc-target-ood-SetUpCuttingStation-layout1-style1",
+      "task_id": 29,
+      "task": "SetUpCuttingStation",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 2400,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/slicing_meat/set_up_cutting_station.py",
+      "native_task_class_line": 4,
+      "rng_seed": 947419455,
+      "initial_state_sha256": "10dc790681dda090a5a9817c021df8ca168e7ece2474721e2402e9915770942b"
+    },
+    {
+      "case_id": "rc-target-ood-StackBowlsCabinet-layout1-style1",
+      "task_id": 30,
+      "task": "StackBowlsCabinet",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 2100,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/organizing_dishes_and_containers/stack_bowls_cabinet.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1813818921,
+      "initial_state_sha256": "de5bf8886d207e0c5651cd13447189377be635bad3de095cbf99c3e398e75898"
+    },
+    {
+      "case_id": "rc-target-ood-SteamInMicrowave-layout1-style1",
+      "task_id": 31,
+      "task": "SteamInMicrowave",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 2100,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/steaming_food/steam_in_microwave.py",
+      "native_task_class_line": 4,
+      "rng_seed": 2858132727,
+      "initial_state_sha256": "2cbabbaeb116b2251e394289ebd9b2e2bfd68d277cdda441127d62b754f464c3"
+    },
+    {
+      "case_id": "rc-target-ood-StirVegetables-layout1-style1",
+      "task_id": 32,
+      "task": "StirVegetables",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 2400,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/sauteing_vegetables/stir_vegetables.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1214154282,
+      "initial_state_sha256": "da5916044f465d6ef6be9e683a8f801e7ed20c5fc0fc88d117fa430cfd50adb0"
+    },
+    {
+      "case_id": "rc-target-ood-StoreLeftoversInBowl-layout2-style2",
+      "task_id": 33,
+      "task": "StoreLeftoversInBowl",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2550,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/storing_leftovers/store_leftovers_in_bowl.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3796653125,
+      "initial_state_sha256": "9994ba3a2f16d5a00b48a6d5655d0d2d4ae47823d94121129fc614dbeb624196"
+    },
+    {
+      "case_id": "rc-target-ood-WashLettuce-layout1-style1",
+      "task_id": 34,
+      "task": "WashLettuce",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1650,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/making_salads/wash_lettuce.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1826401518,
+      "initial_state_sha256": "f0025e7aaba497c53e35c4e2aaffb9ec991212466415bf4da54fc4d4836b270e"
+    },
+    {
+      "case_id": "rc-target-ood-ArrangeBreadBasket-layout2-style2",
+      "task_id": 35,
+      "task": "ArrangeBreadBasket",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 4350,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/setting_the_table/arrange_bread_basket.py",
+      "native_task_class_line": 4,
+      "rng_seed": 713206704,
+      "initial_state_sha256": "00bfb1f6b1b8f432616036e250ff223cfd4a4b6771dfeb54ed8f3aca1a1e6b67"
+    },
+    {
+      "case_id": "rc-target-ood-ArrangeTea-layout1-style1",
+      "task_id": 36,
+      "task": "ArrangeTea",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 2250,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/brewing/arrange_tea.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3527612577,
+      "initial_state_sha256": "381518b894268b6f9aafd7793196d8355df75507bba313a92d33f0af2e63ce07"
+    },
+    {
+      "case_id": "rc-target-ood-BreadSelection-layout1-style1",
+      "task_id": 37,
+      "task": "BreadSelection",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1950,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/making_toast/bread_selection.py",
+      "native_task_class_line": 4,
+      "rng_seed": 282081223,
+      "initial_state_sha256": "7219047001f0e1e3a326fe04f6d93d7ad99ae1bd83ed238c2dfe27281630c541"
+    },
+    {
+      "case_id": "rc-target-ood-CategorizeCondiments-layout1-style1",
+      "task_id": 38,
+      "task": "CategorizeCondiments",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1650,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/arranging_condiments/categorize_condiments.py",
+      "native_task_class_line": 4,
+      "rng_seed": 2233355788,
+      "initial_state_sha256": "3e68e4735987b53e45c16a4dbb0204a62e374c380db5249c916288e11b3e29f7"
+    },
+    {
+      "case_id": "rc-target-ood-CuttingToolSelection-layout1-style1",
+      "task_id": 39,
+      "task": "CuttingToolSelection",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1200,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/chopping_vegetables/cutting_tool_selection.py",
+      "native_task_class_line": 5,
+      "rng_seed": 3866468549,
+      "initial_state_sha256": "e4624a9314e5519fa0751630ca9e9c8d0f5308b957c65cd0b124e219491357bc"
+    },
+    {
+      "case_id": "rc-target-ood-GarnishPancake-layout2-style2",
+      "task_id": 40,
+      "task": "GarnishPancake",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2700,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/garnishing_dishes/garnish_pancake.py",
+      "native_task_class_line": 4,
+      "rng_seed": 108654173,
+      "initial_state_sha256": "56046700edd8085dd2f8b21b44f9fcfd6d8b084064964b2b4c973820cfd540fb"
+    },
+    {
+      "case_id": "rc-target-ood-GatherTableware-layout1-style1",
+      "task_id": 41,
+      "task": "GatherTableware",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 2250,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/arranging_cabinets/gather_tableware.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3429454275,
+      "initial_state_sha256": "2516a9c5e67c9444c47d7be351789205b1736eb62e335afef607882981238d3b"
+    },
+    {
+      "case_id": "rc-target-ood-HeatKebabSandwich-layout1-style1",
+      "task_id": 42,
+      "task": "HeatKebabSandwich",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 2700,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/preparing_sandwiches/heat_kebab_sandwich.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1414854913,
+      "initial_state_sha256": "90374ccf1b7535f444381efb2937bd9de6747d978afb33cf6299a4ce25b3284f"
+    },
+    {
+      "case_id": "rc-target-ood-MakeIceLemonade-layout1-style1",
+      "task_id": 43,
+      "task": "MakeIceLemonade",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 3000,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/adding_ice_to_beverages/make_ice_lemonade.py",
+      "native_task_class_line": 4,
+      "rng_seed": 975310051,
+      "initial_state_sha256": "c5c5e9417f0764a1e70a7107861275efa76b2834e731b3787c56bb1cda82d85c"
+    },
+    {
+      "case_id": "rc-target-ood-PanTransfer-layout1-style1",
+      "task_id": 44,
+      "task": "PanTransfer",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 1800,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/serving_food/pan_transfer.py",
+      "native_task_class_line": 4,
+      "rng_seed": 4239029105,
+      "initial_state_sha256": "c72753e6c555361bbabfd5aacab6af9f3936b8942467df5441aa371016a6cdd0"
+    },
+    {
+      "case_id": "rc-target-ood-PortionHotDogs-layout2-style2",
+      "task_id": 45,
+      "task": "PortionHotDogs",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2250,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/portioning_meals/portion_hot_dogs.py",
+      "native_task_class_line": 4,
+      "rng_seed": 592838511,
+      "initial_state_sha256": "dd1a9f2d9efe229ac52321a76c10973815c86ff6cf66fa554b7ccc32b817f265"
+    },
+    {
+      "case_id": "rc-target-ood-RecycleBottlesByType-layout2-style2",
+      "task_id": 46,
+      "task": "RecycleBottlesByType",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2850,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/organizing_recycling/recycle_bottles_by_type.py",
+      "native_task_class_line": 4,
+      "rng_seed": 220344163,
+      "initial_state_sha256": "f8d811577176a5f98a9b62a1a81860370d9eae3e295edb9a92b3d3ef64a9e529"
+    },
+    {
+      "case_id": "rc-target-ood-SeparateFreezerRack-layout2-style2",
+      "task_id": 47,
+      "task": "SeparateFreezerRack",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2400,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/managing_freezer_space/separate_freezer_rack.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3589398846,
+      "initial_state_sha256": "5ed7bb4b714b10ace991e5b80370d2cc2eae33ec9f24868ce5f4fa6d4251581e"
+    },
+    {
+      "case_id": "rc-target-ood-WaffleReheat-layout1-style1",
+      "task_id": 48,
+      "task": "WaffleReheat",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 4050,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/reheating_food/waffle_reheat.py",
+      "native_task_class_line": 4,
+      "rng_seed": 749905599,
+      "initial_state_sha256": "0678ecb57f8aa6bf600b02fdd736b7b4ef7d9dad5567bd1d4dd29bece1d3a1a5"
+    },
+    {
+      "case_id": "rc-target-ood-WashFruitColander-layout1-style1",
+      "task_id": 49,
+      "task": "WashFruitColander",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 3150,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/wash_fruit_colander.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1023886188,
+      "initial_state_sha256": "2b40cf0d808d4fbb3779e3878be6e7e3bc05576784d590cd00dca6a37ff90f96"
+    },
+    {
+      "case_id": "rc-target-ood-WeighIngredients-layout1-style1",
+      "task_id": 50,
+      "task": "WeighIngredients",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 1,
+      "style_id": 1,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "official_horizon": 3000,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 1,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/measuring_ingredients/weigh_ingredients.py",
+      "native_task_class_line": 5,
+      "rng_seed": 1654490361,
+      "initial_state_sha256": "d42eaa44b5e3189a3db48da90b1bb5e4b0456d0f127520896f4b5115f35cf2fd"
+    },
+    {
+      "case_id": "rc-target-ood-CloseBlenderLid-layout2-style2",
+      "task_id": 1,
+      "task": "CloseBlenderLid",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 900,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_blender.py",
+      "native_task_class_line": 45,
+      "rng_seed": 2056792926,
+      "initial_state_sha256": "8d0dc7448be15a99c374a8e7097f8270528bf49112c14bebd3b2bde3e80416d7"
+    },
+    {
+      "case_id": "rc-target-ood-CloseFridge-layout2-style2",
+      "task_id": 2,
+      "task": "CloseFridge",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 900,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_doors.py",
+      "native_task_class_line": 251,
+      "rng_seed": 3472783232,
+      "initial_state_sha256": "c87c1ad11ad47bab0a594353c45f61793d40ef2ea4481de8d542cf1543777850"
+    },
+    {
+      "case_id": "rc-target-ood-CloseToasterOvenDoor-layout2-style2",
+      "task_id": 3,
+      "task": "CloseToasterOvenDoor",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_doors.py",
+      "native_task_class_line": 350,
+      "rng_seed": 3982612067,
+      "initial_state_sha256": "a0fc96761f6b5081e417d18b31c8892d579c7b45997e40b9b17c0542c51de4c0"
+    },
+    {
+      "case_id": "rc-target-ood-CoffeeSetupMug-layout2-style2",
+      "task_id": 4,
+      "task": "CoffeeSetupMug",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 600,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_coffee.py",
+      "native_task_class_line": 109,
+      "rng_seed": 2717426631,
+      "initial_state_sha256": "e6df509930552bbb1138c6e66965d39ee8836bba8bd19f4328497745b294e080"
+    },
+    {
+      "case_id": "rc-target-ood-NavigateKitchen-layout2-style2",
+      "task_id": 5,
+      "task": "NavigateKitchen",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_navigate.py",
+      "native_task_class_line": 4,
+      "rng_seed": 2589420607,
+      "initial_state_sha256": "028bb2a3dfad41ddf1f6f2059675fc58ef7cfdb0a34be5dde6cb06b10cbcff54"
+    },
+    {
+      "case_id": "rc-target-ood-OpenCabinet-layout2-style2",
+      "task_id": 6,
+      "task": "OpenCabinet",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1050,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_doors.py",
+      "native_task_class_line": 208,
+      "rng_seed": 1013157677,
+      "initial_state_sha256": "8377e85d8ac33268b6b63a32158f05a0810d7797c47687b6365779c2f35cb336"
+    },
+    {
+      "case_id": "rc-target-ood-OpenDrawer-layout2-style2",
+      "task_id": 7,
+      "task": "OpenDrawer",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 750,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_drawer.py",
+      "native_task_class_line": 195,
+      "rng_seed": 2967989559,
+      "initial_state_sha256": "5e4f8ec68d599fdce69a5fc4137114b68c10a10aedf6a9efb899304bf3aabb4b"
+    },
+    {
+      "case_id": "rc-target-ood-OpenStandMixerHead-layout2-style2",
+      "task_id": 8,
+      "task": "OpenStandMixerHead",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_stand_mixer.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3407906299,
+      "initial_state_sha256": "3475121b5a19624f5b41cd3a112fb49ef022db18014780450c647b95e6a4b189"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceCounterToCabinet-layout2-style2",
+      "task_id": 9,
+      "task": "PickPlaceCounterToCabinet",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 750,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 24,
+      "rng_seed": 3072342148,
+      "initial_state_sha256": "88358a2b6c2a3161788c54d0175755144f2ae855af6f19b29aa3b60de30ca32e"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceCounterToStove-layout2-style2",
+      "task_id": 10,
+      "task": "PickPlaceCounterToStove",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 600,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 811,
+      "rng_seed": 1193578966,
+      "initial_state_sha256": "41384d5962e5139452fb54fac62d748160401c717f190f8646abb3754ae8d0c2"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceDrawerToCounter-layout2-style2",
+      "task_id": 11,
+      "task": "PickPlaceDrawerToCounter",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 750,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 1532,
+      "rng_seed": 1964701957,
+      "initial_state_sha256": "77e31c49f69d2c8ec8d94d6bb3efd1bcab411e1ef61ba6b558b3943365450f89"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceSinkToCounter-layout2-style2",
+      "task_id": 12,
+      "task": "PickPlaceSinkToCounter",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 900,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 365,
+      "rng_seed": 3741514138,
+      "initial_state_sha256": "35d8c03a70bd9d26afce5141896b7d5b2e8c21b1de949c2fab39cc44bce14348"
+    },
+    {
+      "case_id": "rc-target-ood-PickPlaceToasterToCounter-layout2-style2",
+      "task_id": 13,
+      "task": "PickPlaceToasterToCounter",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 600,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_pick_place.py",
+      "native_task_class_line": 994,
+      "rng_seed": 716787994,
+      "initial_state_sha256": "3a01366d810452347b28338b08a78518a9f5d36c70506b55087bdf5d009e7cf2"
+    },
+    {
+      "case_id": "rc-target-ood-SlideDishwasherRack-layout2-style2",
+      "task_id": 14,
+      "task": "SlideDishwasherRack",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_drawer.py",
+      "native_task_class_line": 303,
+      "rng_seed": 1760688753,
+      "initial_state_sha256": "1c39db68e2b891d5e088fe6f66b868f2f8a6f3d28523fae5811d3f9757bfd2f2"
+    },
+    {
+      "case_id": "rc-target-ood-TurnOffStove-layout2-style2",
+      "task_id": 15,
+      "task": "TurnOffStove",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 750,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_stove.py",
+      "native_task_class_line": 127,
+      "rng_seed": 1803032470,
+      "initial_state_sha256": "5ff993728976b7ed89b56dd00f3b6b8129e1f004e753a4a136297d93c59ec880"
+    },
+    {
+      "case_id": "rc-target-ood-TurnOnElectricKettle-layout2-style2",
+      "task_id": 16,
+      "task": "TurnOnElectricKettle",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_electric_kettle.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3292988539,
+      "initial_state_sha256": "f7a03d5f24b575d0682da36f909253f416168a6dad202bfe9c1089504e97ba2f"
+    },
+    {
+      "case_id": "rc-target-ood-TurnOnMicrowave-layout2-style2",
+      "task_id": 17,
+      "task": "TurnOnMicrowave",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 450,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_microwave.py",
+      "native_task_class_line": 82,
+      "rng_seed": 865573152,
+      "initial_state_sha256": "a31a404708851478ddd4607925d2c82dbe767037f47abda6c9c571ac2ec34bd7"
+    },
+    {
+      "case_id": "rc-target-ood-TurnOnSinkFaucet-layout2-style2",
+      "task_id": 18,
+      "task": "TurnOnSinkFaucet",
+      "task_set": "atomic_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 600,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/atomic/kitchen_sink.py",
+      "native_task_class_line": 112,
+      "rng_seed": 1806266624,
+      "initial_state_sha256": "ad23d4d906027dafdda7605c71e3cb5a3d73dd0a4b5224227fa4a509826b6262"
+    },
+    {
+      "case_id": "rc-target-ood-DeliverStraw-layout4-style4",
+      "task_id": 19,
+      "task": "DeliverStraw",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 4,
+      "style_id": 4,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "official_horizon": 2550,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/serving_beverages/deliver_straw.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3821225688,
+      "initial_state_sha256": "5e6eff2bbe6b03238db0637707dac0e8aa1b532ae24b06785ae93331570831ae"
+    },
+    {
+      "case_id": "rc-target-ood-GetToastedBread-layout4-style4",
+      "task_id": 20,
+      "task": "GetToastedBread",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 4,
+      "style_id": 4,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "official_horizon": 3000,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/toasting_bread/get_toasted_bread.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3405310376,
+      "initial_state_sha256": "bb8ed71f824275b119793ddc2fe27477234ca05213afe93bffcd31982ae07bcd"
+    },
+    {
+      "case_id": "rc-target-ood-KettleBoiling-layout2-style2",
+      "task_id": 21,
+      "task": "KettleBoiling",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1500,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/brewing/kettle_boiling.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1158100133,
+      "initial_state_sha256": "51c30a4c480b9af2d157603adb34695bbe94e34b2ba3e18f45269157ac5c1123"
+    },
+    {
+      "case_id": "rc-target-ood-LoadDishwasher-layout2-style2",
+      "task_id": 22,
+      "task": "LoadDishwasher",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1800,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/loading_dishwasher/load_dishwasher.py",
+      "native_task_class_line": 5,
+      "rng_seed": 2389506731,
+      "initial_state_sha256": "cb4e2fdb67a1597d42be494a710feae18632fad536b1b07f82433f781ffed0aa"
+    },
+    {
+      "case_id": "rc-target-ood-PackIdenticalLunches-layout3-style3",
+      "task_id": 23,
+      "task": "PackIdenticalLunches",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 3,
+      "style_id": 3,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "official_horizon": 3900,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/packing_lunches/pack_identical_lunches.py",
+      "native_task_class_line": 5,
+      "rng_seed": 3842217685,
+      "initial_state_sha256": "854f500983e91a3e556ee30a4bd41ddefed1a23b91a45c641585c627c0c978ce"
+    },
+    {
+      "case_id": "rc-target-ood-PreSoakPan-layout2-style2",
+      "task_id": 24,
+      "task": "PreSoakPan",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2400,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/washing_dishes/pre_soak_pan.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1538053646,
+      "initial_state_sha256": "da492073bbde3efb865d073e65bf7590b8eba369b65157fafd9d70fc83e5fc2b"
+    },
+    {
+      "case_id": "rc-target-ood-PrepareCoffee-layout2-style2",
+      "task_id": 25,
+      "task": "PrepareCoffee",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1800,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/brewing/prepare_coffee.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3601445078,
+      "initial_state_sha256": "fe849c5c945188827f838f7b6947a68fdd3761a253285f808e8ab8c217f5ca02"
+    },
+    {
+      "case_id": "rc-target-ood-RinseSinkBasin-layout2-style2",
+      "task_id": 26,
+      "task": "RinseSinkBasin",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1350,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/cleaning_sink/rinse_sink_basin.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1635974257,
+      "initial_state_sha256": "255f7fd97496cc0d9f64618a70468e1e61b792a5d682517c8d8be603516f51d9"
+    },
+    {
+      "case_id": "rc-target-ood-ScrubCuttingBoard-layout2-style2",
+      "task_id": 27,
+      "task": "ScrubCuttingBoard",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1200,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/sanitizing_cutting_board/scrub_cutting_board.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3090144036,
+      "initial_state_sha256": "623ff8227b88103c1e90254563125f78d7efcf0e70b88ab4fe2025c412eb862a"
+    },
+    {
+      "case_id": "rc-target-ood-SearingMeat-layout2-style2",
+      "task_id": 28,
+      "task": "SearingMeat",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 4350,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/frying/searing_meat.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3196752269,
+      "initial_state_sha256": "6d4507d9196c9d938a4570b89f2641ea306dc929a3591912f8891ab28a769ff3"
+    },
+    {
+      "case_id": "rc-target-ood-SetUpCuttingStation-layout2-style2",
+      "task_id": 29,
+      "task": "SetUpCuttingStation",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2400,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/slicing_meat/set_up_cutting_station.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1591354463,
+      "initial_state_sha256": "cde7454b8992fbb48150af4076bca4eb65afb601c0080621ff11e6575eb8b010"
+    },
+    {
+      "case_id": "rc-target-ood-StackBowlsCabinet-layout2-style2",
+      "task_id": 30,
+      "task": "StackBowlsCabinet",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2100,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/organizing_dishes_and_containers/stack_bowls_cabinet.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1537760654,
+      "initial_state_sha256": "dce94acb46c4342b1e92a93b3372785e5522ef6b08fb07720a7c17448d1032a5"
+    },
+    {
+      "case_id": "rc-target-ood-SteamInMicrowave-layout2-style2",
+      "task_id": 31,
+      "task": "SteamInMicrowave",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2100,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/steaming_food/steam_in_microwave.py",
+      "native_task_class_line": 4,
+      "rng_seed": 665566037,
+      "initial_state_sha256": "c1af377a565890e62321f279968807094e490d4660cf326940acf3f4dccb9c1f"
+    },
+    {
+      "case_id": "rc-target-ood-StirVegetables-layout2-style2",
+      "task_id": 32,
+      "task": "StirVegetables",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2400,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/sauteing_vegetables/stir_vegetables.py",
+      "native_task_class_line": 4,
+      "rng_seed": 2237665835,
+      "initial_state_sha256": "3bc2acb042b34ad319d14d50571fc9796bf390b97eaa25c614cd2e0586ae97ba"
+    },
+    {
+      "case_id": "rc-target-ood-StoreLeftoversInBowl-layout4-style4",
+      "task_id": 33,
+      "task": "StoreLeftoversInBowl",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 4,
+      "style_id": 4,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "official_horizon": 2550,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/storing_leftovers/store_leftovers_in_bowl.py",
+      "native_task_class_line": 4,
+      "rng_seed": 943332196,
+      "initial_state_sha256": "1d49ec08dc70c18d78635f43f8a7dee0138ad5f6a05f07d349a67fe5b7f82447"
+    },
+    {
+      "case_id": "rc-target-ood-WashLettuce-layout2-style2",
+      "task_id": 34,
+      "task": "WashLettuce",
+      "task_set": "composite_seen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1650,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/making_salads/wash_lettuce.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1914782118,
+      "initial_state_sha256": "31e4c87ad705b64a6317dd5b702ee211ab7857253742eaa13c828ee055cc5d56"
+    },
+    {
+      "case_id": "rc-target-ood-ArrangeBreadBasket-layout4-style4",
+      "task_id": 35,
+      "task": "ArrangeBreadBasket",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 4,
+      "style_id": 4,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "official_horizon": 4350,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/setting_the_table/arrange_bread_basket.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3725487982,
+      "initial_state_sha256": "8ab190fbfb229c5498ab8e3d57861f68f59c581279207ea3d67bdbba9ad3b583"
+    },
+    {
+      "case_id": "rc-target-ood-ArrangeTea-layout2-style2",
+      "task_id": 36,
+      "task": "ArrangeTea",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2250,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/brewing/arrange_tea.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3808520921,
+      "initial_state_sha256": "9004a784be1881deb4d53c1c6f42ea50badc4624a0448b0d70588f7048842606"
+    },
+    {
+      "case_id": "rc-target-ood-BreadSelection-layout2-style2",
+      "task_id": 37,
+      "task": "BreadSelection",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1950,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/making_toast/bread_selection.py",
+      "native_task_class_line": 4,
+      "rng_seed": 2083876159,
+      "initial_state_sha256": "a1f8e0656e9f044d651fef6d210f4eab5c25376663a71f051dd15fe8a0ec0bde"
+    },
+    {
+      "case_id": "rc-target-ood-CategorizeCondiments-layout2-style2",
+      "task_id": 38,
+      "task": "CategorizeCondiments",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1650,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/arranging_condiments/categorize_condiments.py",
+      "native_task_class_line": 4,
+      "rng_seed": 585000702,
+      "initial_state_sha256": "e871607b3d9c414f2320653c3a9a31a3d12faf6d91e9ff7bb37cd2f1d15611c9"
+    },
+    {
+      "case_id": "rc-target-ood-CuttingToolSelection-layout2-style2",
+      "task_id": 39,
+      "task": "CuttingToolSelection",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1200,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/chopping_vegetables/cutting_tool_selection.py",
+      "native_task_class_line": 5,
+      "rng_seed": 2261151143,
+      "initial_state_sha256": "0bad79da76c04001c1be4bd0f61bd522fef226fdca0f8ad2980fd391d9d704aa"
+    },
+    {
+      "case_id": "rc-target-ood-GarnishPancake-layout4-style4",
+      "task_id": 40,
+      "task": "GarnishPancake",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 4,
+      "style_id": 4,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "official_horizon": 2700,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/garnishing_dishes/garnish_pancake.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1550886291,
+      "initial_state_sha256": "47bf3b73ee7212630b1f596c3044e46b435654ae24760ecdd85f00fd76edcef5"
+    },
+    {
+      "case_id": "rc-target-ood-GatherTableware-layout2-style2",
+      "task_id": 41,
+      "task": "GatherTableware",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2250,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/arranging_cabinets/gather_tableware.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3590086012,
+      "initial_state_sha256": "0b331f6e9032a67c8d8f43f02c8bf05a00086b6fe73a34964bc7866b24bfc249"
+    },
+    {
+      "case_id": "rc-target-ood-HeatKebabSandwich-layout2-style2",
+      "task_id": 42,
+      "task": "HeatKebabSandwich",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 2700,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/preparing_sandwiches/heat_kebab_sandwich.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1787884905,
+      "initial_state_sha256": "bf25f382d414630dd136e0e2e94d406f3247ab97777be09fe602dc564adc5921"
+    },
+    {
+      "case_id": "rc-target-ood-MakeIceLemonade-layout2-style2",
+      "task_id": 43,
+      "task": "MakeIceLemonade",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 3000,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/adding_ice_to_beverages/make_ice_lemonade.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1063565372,
+      "initial_state_sha256": "5bc09a440b9c770221cd843c9f2f1ea24314a6c51fcf74647330b62f774b8760"
+    },
+    {
+      "case_id": "rc-target-ood-PanTransfer-layout2-style2",
+      "task_id": 44,
+      "task": "PanTransfer",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 1800,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/serving_food/pan_transfer.py",
+      "native_task_class_line": 4,
+      "rng_seed": 1173825812,
+      "initial_state_sha256": "ddc43ec5bcab22092197940e487f93a79f3c257ac58175fdb1bb7d2d72d4acdf"
+    },
+    {
+      "case_id": "rc-target-ood-PortionHotDogs-layout4-style4",
+      "task_id": 45,
+      "task": "PortionHotDogs",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 4,
+      "style_id": 4,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "official_horizon": 2250,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/portioning_meals/portion_hot_dogs.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3994470915,
+      "initial_state_sha256": "a5ea21632c5a45a8483e9730f8547745b251954fbc603f1e0c3c7439dd25787e"
+    },
+    {
+      "case_id": "rc-target-ood-RecycleBottlesByType-layout4-style4",
+      "task_id": 46,
+      "task": "RecycleBottlesByType",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 4,
+      "style_id": 4,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "official_horizon": 2850,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/organizing_recycling/recycle_bottles_by_type.py",
+      "native_task_class_line": 4,
+      "rng_seed": 782721015,
+      "initial_state_sha256": "f20aabb6dc1ae77bcf0b6fe64d2884a3abd5fc37a7c2774e47e8fa428a0a17b0"
+    },
+    {
+      "case_id": "rc-target-ood-SeparateFreezerRack-layout7-style7",
+      "task_id": 47,
+      "task": "SeparateFreezerRack",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 7,
+      "style_id": 7,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            7,
+            7
+          ]
+        ]
+      },
+      "official_horizon": 2400,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/managing_freezer_space/separate_freezer_rack.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3929286490,
+      "initial_state_sha256": "f51b8258f72c05c5c3660159ac13041b0ba58e179daca021a82b4961a467a402"
+    },
+    {
+      "case_id": "rc-target-ood-WaffleReheat-layout2-style2",
+      "task_id": 48,
+      "task": "WaffleReheat",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 4050,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/reheating_food/waffle_reheat.py",
+      "native_task_class_line": 4,
+      "rng_seed": 3655155228,
+      "initial_state_sha256": "60be2ba37bc3f2408057bc8caa0664a9f143b6674ac8ce96bc448c5328130b8f"
+    },
+    {
+      "case_id": "rc-target-ood-WashFruitColander-layout2-style2",
+      "task_id": 49,
+      "task": "WashFruitColander",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 3150,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/wash_fruit_colander.py",
+      "native_task_class_line": 4,
+      "rng_seed": 265503673,
+      "initial_state_sha256": "660dc8b790ec5e311ca1bd0872037fda043e887ddbb3ff670834ef8f60a29f47"
+    },
+    {
+      "case_id": "rc-target-ood-WeighIngredients-layout2-style2",
+      "task_id": 50,
+      "task": "WeighIngredients",
+      "task_set": "composite_unseen",
+      "split": "target",
+      "layout_id": 2,
+      "style_id": 2,
+      "selection_kwargs": {
+        "obj_instance_split": "target",
+        "layout_ids": null,
+        "style_ids": null,
+        "layout_and_style_ids": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "official_horizon": 3000,
+      "post_constructor_reset_calls": 2,
+      "selection_order": 2,
+      "status": "eligible",
+      "native_task_source": "robocasa/environments/kitchen/composite/measuring_ingredients/weigh_ingredients.py",
+      "native_task_class_line": 5,
+      "rng_seed": 78809545,
+      "initial_state_sha256": "103eed179333c09ad20e51cbc457c155b46955f2e6632cfd35ad26c354ddfd7e"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 
-TEMPLATE = Path(__file__).resolve().parents[3]/'harness/v2/ARX_X5'
+TEMPLATE = Path(__file__).resolve().parents[3]/'harness/ARX_X5_Agent-dev'
 
 
 def test_copied_session_is_independent_and_runs_without_source_paths():

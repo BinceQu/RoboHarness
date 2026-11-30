@@ -20,7 +20,7 @@
   "Coding agent": "Codex CLI 0.161.0, codex exec (native, unmodified)",
   "Agent tools": "Codex native shell + view_image; no MCP, web search off, multi-agent off",
   "Approval / sandbox": "never / danger-full-access (needed for the workspace GPU planner)",
-  "Harness": "RoboHarness V2 workspace (harness/v2/R1_pro): readable Python tools over the 27-value joint/controller API",
+  "Harness": "RoboHarness V2 workspace (harness/R1_pro): readable Python tools over the 27-value joint/controller API",
   "Skills": "behavior-v2-baseline, pick-up-object, place-object-in-container, open-doors-and-drawers",
   "Prompt": "baseline_v3 task instructions, one per task",
   "Robot": "Galaxea R1 Pro (dual 7-DoF arms, torso, holonomic base)",

@@ -1,0 +1,38 @@
+Instruction: Build a tower using the wooden blocks and wooden boards.
+Budget: 1050 action steps.
+
+Scoring: 10 for the first level, 30 for the second level, 100 for the complete tower with both arms returned. Both grippers must be open (opening >= 0.8) when credit is checked, and the board you just placed must be at rest.
+
+- Pieces: long board (~37 cm), short board (~24 cm), four cubes (~4x6x4 cm; two start on the left side of the table, two on the right), a thin plank (~10x5x1.4 cm) and a small block (~6x4.6x3.75 cm).
+- Level 1: one left-group cube and one right-group cube stand upright on the table. The long board lies flat on them, with its center at least 2.5 cm higher than both cube centers.
+- Level 2: the other two cubes (again one left-group, one right-group) stand upright on the long board, at least 2.5 cm above its center. The short board lies on them, at least 2.5 cm above both, with its center within 4.3 cm horizontally of the long board's center.
+- Top: the plank lies flat on the short board, at least 1.2 cm higher and within 2.3 cm of its center, parallel to it within 20 degrees. The small block sits on the plank, at least 1.5 cm higher and within 2.3 cm of the plank's center, on its side (3.75 cm edge vertical), with its long edge parallel to the plank within 20 degrees.
+- Every piece must tilt less than 5 degrees from its intended flat/upright pose. Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+- For the four cubes, upright means their local Z axis points up (the approximately 4 cm height, not the 6 cm edge). There is no required horizontal angle between the four cubes and either board. The 20-degree parallelism requirements apply to the top plank and small block, not the four cubes.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.
+
+
+--- RoboHarness V2 policy overlay ---
+This campaign uses one immutable ARX_X5 V2 workspace for every RoboDojo task. The complete original tool surface remains available. Three additive tools are available when their contracts fit the scene: `measure_planar_pose` is read-only geometry evidence, `push_supported` is a bounded thick-object table push whose object motion is explicitly unverified, and `press_cycle` presses once then clears the hand. Never invent arguments or infer success from a tool receipt.
+
+Read the current task prompt and the workspace contracts first. Before every motion, identify the target from a fresh capture or a fresh derived measurement. After every motion, capture again and compare the intended object, pose, orientation, and height. Preserve every task-specific safety rule already in this prompt. Use the fewest motions that leave enough budget for required final arm poses. If the task is incomplete and ticks remain, continue the same episode with a corrected plan. Submit only when the evaluator reports full success or the official tick budget is exhausted.
+
+Task policy: choose a stable base and explicit bottom-to-top order. Measure block centres and dimensions, carry with clearance, lower vertically, and re-capture stability after every release. A partial stack is not completion.
+
+--- Candidate success-evidence prompt: build_tower ---
+A same-task score=1 trajectory succeeded by identifying structural roles from a fresh view, placing a stable base first, then building bottom-to-top with two supports, an intermediate board, the upper board, and the top piece, checking stability after each release. Re-identify the current pieces and support surfaces before every placement, lower vertically, and re-capture before the next layer. Keep the stack centered and collision-free, and reserve enough ticks for both arms to return home. Preserve all original height, stability, gripper, and finish rules. Do not copy source coordinates or object colors when the current scene differs.

@@ -14,7 +14,7 @@ from pathlib import Path
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-PROFILE = 'harness/v1/claude_code/profiles/archived-native-context.json'
+PROFILE = 'legacy/agent_harness/claude_code/profiles/archived-native-context.json'
 
 
 def contract(task: str, instance_id: int, *, root: Path = ROOT) -> dict:

@@ -1,0 +1,25 @@
+Instruction: Remember the first object on the conveyor, then pick the matching object when it appears again.
+Budget: 700 action steps.
+
+Scoring: success only: lift the matching object (the later copy of the first object shown) more than 10 cm above its starting height.
+
+- Lifting other objects neither scores nor fails. There is no placement or arm-return requirement.
+- The wooden tabletop in front of you is the conveyor: objects ride on it toward +x (about 5 mm per action step; nothing moves while you only look, measure or plan). A motion of N steps carries every object N x 5 mm, so a grasp planned on an image misses a moving object unless you lead it.
+- Write the first object's description in scratch/notes.txt right away (long sessions are summarized and lose details).
+- To catch the match: measure its x on two head captures a known number of steps apart (wait_steps), predict where it will be when your hand gets there, wait with the open jaws across its path at least 3 cm above its top (top_z), lower and close when it is centred under them. Write a small scratch script for this prediction and reuse it.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.

@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/HexaFuture/HexaShell",
+  "commit": "e0190ddb757955131578e9f9071f4ee8e7113f7a",
+  "robosuite_commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+  "robocasa_commit": "b4684e6ee37d377cc392e98302a6b916d588b415",
+  "files": {
+    "hexashell/benches/robocasa/sim.py": "0893724778fd9270bbf2f86f281efc1135c2edcab40ca2f175dcbaeb68ba8e3e",
+    "hexashell/benches/robocasa/protocol.py": "9e581bd2df576115b152bf4d6a59d1dff30281ab3caa34b9c0155f885a34c921",
+    "hexashell/benches/robocasa/server.py": "b902f296be872169746f22e90107192c0d9dba9275ab7a45cf22b73eea71b159",
+    "hexashell/benches/robocasa/control.py": "1b570cea4fa30d42d4f17fdc50115f8cc51154978bf3a7f194c3bd3ef8aec330",
+    "hexashell/benches/arm.py": "380e7d936cf064953ce16ed45ada64ffd57c81ab3d19d2f1978b449fb59121b7",
+    "hexashell/benches/armserver.py": "fb0153fed40266c33edec37f0921ebd014d822cc325ace9e6c7c2151ce9b746a",
+    "third_party/robosuite/robosuite/environments/base.py": "5a8265704f91c4f7ac1a9cf07f8f532ba9df28b8d13eb5c08255acd2c9ca1c40",
+    "third_party/robosuite/robosuite/robots/wheeled_robot.py": "768f90273ddd9a3f98fbed680daa1a23072c3159b87b91f7cb74929a58220fb4",
+    "third_party/robosuite/robosuite/controllers/composite/composite_controller.py": "28e1bd7d1f48d6f6d9799dd6ef748040fe2833d384f905bcdc6369a67cfab6d0",
+    "third_party/robosuite/robosuite/controllers/config/robots/default_pandaomron.json": "4f91b12b904e8907005393e45dbb5576af470f7f3d16da017de3826fa22e8dcb",
+    "third_party/robosuite/robosuite/controllers/parts/controller.py": "dabc92411886895be495ca920459c00433f17be7240510872a6fd5c005545e20",
+    "third_party/robosuite/robosuite/controllers/parts/arm/osc.py": "e406c0620b039156e4643fae68983a6ca19234632897b8a87bd6062b98869796",
+    "third_party/robosuite/robosuite/controllers/parts/generic/joint_pos.py": "744ee0d0a793a0bb3acb1822a20c8960b25689001fddb1f343a1ea7d4f2788aa",
+    "third_party/robosuite/robosuite/controllers/parts/mobile_base/joint_vel.py": "cc64ca5683bb023cec731d0fa7a61bdfd1db2e97d3423f576d5bbba9f3e6e660",
+    "third_party/robosuite/robosuite/controllers/parts/mobile_base/mobile_base_controller.py": "755c201ae0dbbb0a5008858558d73ed902f27684488755e7e1d8e0cb317a0d89",
+    "third_party/robosuite/robosuite/controllers/parts/gripper/gripper_controller.py": "8cd31a8683f9e6da11623f0aa83eab8a3678c165d4f1b86a1b47f17e9798f460",
+    "third_party/robosuite/robosuite/controllers/parts/gripper/simple_grip.py": "2207911877d3416ae7dd247c948eeae9c684c511e92cb9dc5410668b40a90c4c",
+    "third_party/robosuite/robosuite/utils/transform_utils.py": "bd96a08eab2c7dc2dde6f9363ed3595b41105e70cde2dca6a6c2fed27160c445",
+    "third_party/robosuite/robosuite/utils/control_utils.py": "c599f39eaae07b581155ec42c498cb3888cd3e50f72062bd1d2ff13b69e164b5",
+    "third_party/robosuite/robosuite/utils/numba.py": "2d25a8466d175e46e910e40447e7f40aabea7b2e2177a4294a3d7bcb1026e45b",
+    "third_party/robosuite/robosuite/macros.py": "7954fb6cfbdf16fc55eeea1a29454bcc4ed787afd319f9a17a8d9e72cef1535b"
+  },
+  "packages": {
+    "mujoco": "3.3.1",
+    "numpy": "2.2.5",
+    "scipy": "1.15.3",
+    "numba": "0.61.2"
+  }
+}

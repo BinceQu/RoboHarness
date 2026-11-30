@@ -182,26 +182,3 @@ to browse without a connection, Python installation or local web server. Externa
 GitHub and official-task links still require a connection. Legal documents are
 included locally. The package includes a SHA-256 manifest and Windows sync tools;
 passwords, private keys and separate agent-trace exports are excluded.
-
-The configured laptop location is
-`C:\Users\16593\Desktop\robotics\roboharness_homepage`. `sync.cmd` pulls changed
-files from `/home/bince/roboharness_homepage` on 12023 using
-`bince@221.12.22.151` and SSH port `12023` with the laptop's existing credentials.
-`enable-sync.cmd` enables a background check every minute and starts it again at
-Windows sign-in; `disable-sync.cmd` stops it. Transfers
-are checked before replacing files. Network failures preserve the offline copy.
-The laptop does not upload edits or delete personal files.
-
-Use `--watch` on the server to refresh the package after website source changes.
-The package's `README-offline.md` describes the SSH alias and port options.
-The 12023 user service `roboharness-homepage-publisher.service` checks every
-30 seconds and refreshes the folder and ZIP. It also watches the Method export
-directory and publishes new completed versions to Pages. Publication uses a
-dedicated generated checkout under `.local/method-publisher/`; it fetches current
-`main`, uploads the Method video to the asset dataset, commits only the poster,
-snapshot manifest and `assets.lock.json`, and pushes that commit. The offline
-package fetches the locked videos before building with `--media local`.
-The unit reads `HF_TOKEN` and any HTTPS proxy from
-`~/.config/roboharness/publisher.env`. It never stages files from the working repository. Failed publication
-retries on the next check while the updated offline package remains available.
-Its unit is included in `scripts/` and enables `package_site.py --publish-method`.

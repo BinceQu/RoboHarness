@@ -1,6 +1,6 @@
 """Measure real software-renderer retention across short-lived request threads.
 
-Run with harness/v2/ARX_X5/.venv/bin/python. --source-file can select an archived render.py
+Run with harness/ARX_X5_Agent-dev/.venv/bin/python. --source-file can select an archived render.py
 to reproduce the pre-fix behavior with --mode fresh. No simulator is started.
 """
 import argparse
@@ -39,7 +39,7 @@ def main():
         spec = importlib.util.spec_from_file_location("tools.util.render_audit", args.source_file)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-    root = Path(__file__).resolve().parents[3] / "harness/v2/ARX_X5/robot_config"
+    root = Path(__file__).resolve().parents[3] / "harness/ARX_X5_Agent-dev/robot_config"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     image_path = args.output.with_suffix(".png")
     rows = [memory("before")]

@@ -15,7 +15,7 @@
 ## 动态
 
 - **2026-11-05** · 发布 GPT-6 Astra 在 RoboHarness V2 中对 100 个 BEHAVIOR 任务的 [zero-shot 结果](https://roboharness-lab.github.io/astra/)，全部轨迹、提示词和 agent 设置已在 [Hugging Face 开源](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)。
-- **2026-10-25** · RoboHarness V2 开源：以工作空间作为机器人 harness（[`harness/v2`](harness/v2)）。
+- **2026-10-25** · RoboHarness V2 开源：以工作空间作为机器人 harness（[`harness`](harness)）。
 - **2026-10-07** · 代码在 GitHub 开源。
 - **2026-09-29** · 论文发布于 arXiv：[RoboHarness: A Simple Harness Outperforms VLA and World Action Models](https://arxiv.org/abs/2610.14018)。
 
@@ -30,18 +30,20 @@ LLM 在二维图像中标记感兴趣的点，并通过光流跟踪与深度反�
 BEHAVIOR 实验使用 Claude Code 2.1.259、`Qwen3.8-Flash-Next-FP8` 和 R1 Pro 机器人。
 仓库同时提供 Codex harness。
 
-RoboHarness V2 用 agent 直接工作其中的机器人工作空间取代工具插件：工作空间里有机器人模型、
-关节说明、可读的 Python 工具和技能。它在相同的任务和评测器上运行，通过 `--harness v2` 选择，
-详见 [`harness/v2`](harness/v2/README.md)。下文命令使用 V1，可复现论文成绩。
+RoboHarness 工作空间把机器人模型、关节说明、可读的 Python 工具和技能放入 agent 的工作目录。
+三个评测工作空间见 [`harness`](harness/README.md)。论文运行器需要的旧插件实现移到
+[`legacy/agent_harness`](legacy/agent_harness)，方便复查历史结果。
 
 ## 仓库结构
 
 ```text
 RoboHarness/
-├── run.sh              入口：./run.sh --task task01 [--harness claude_code|codex|v2]
-├── harness/            agent 侧：agent 如何看到和控制机器人
-│   ├── v1/             论文版本：claude_code/ 与 codex/ 插件
-│   └── v2/             工作空间式 harness：R1_pro/ 与 ARX_X5/ 工作空间
+├── run.sh              旧版 BEHAVIOR 入口
+├── harness/            三个评测工作空间，不含旧版本分层
+│   ├── R1_pro/
+│   ├── ARX_X5_Agent-dev/
+│   └── Panda_HexaShell_port/
+├── legacy/             归档的 Claude Code 与 Codex 插件
 ├── eval/               评测侧
 │   ├── runner/         ./run.sh 背后的任务运行器：启动评测器与 agent，收集官方成绩
 │   ├── behavior/       BEHAVIOR 接口：RGB-D 观测、机器人控制、官方评测器封装
@@ -54,6 +56,7 @@ RoboHarness/
 └── scripts/            安装、检查、资产下载与项目主页构建
 ```
 
+`prompt/` 下按工作空间保存 `R1_pro/`（BEHAVIOR 9x5）、`ARX_X5_Agent-dev/`（RoboDojo 42 任务）与 `Panda_HexaShell_port/`（RoboCasa 50 OOD 任务）的冻结提示与哈希清单；配套评测器位于 `eval/behavior_r1pro/`、`eval/fullmix317/`、`eval/robocasa_hexashell/`。
 参考成绩 `reference_results/` 与评测报告 `validation_results/` 托管于 Hugging Face，
 `setup.sh` 会自动下载参考成绩。评测侧的详细说明见 [`eval/README.md`](eval/README.md)。
 

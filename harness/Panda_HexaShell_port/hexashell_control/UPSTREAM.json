@@ -1,0 +1,50 @@
+{
+  "repository": "https://github.com/ARISE-Initiative/robosuite",
+  "commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+  "files": {
+    "controllers/parts/controller.py": {
+      "upstream_sha256": "dabc92411886895be495ca920459c00433f17be7240510872a6fd5c005545e20",
+      "vendored_sha256": "0ab241bd1810beecb3bdaa5503b36f3cefb8f0b65cd8e0834973cf8e8069aa8d"
+    },
+    "controllers/parts/arm/osc.py": {
+      "upstream_sha256": "e406c0620b039156e4643fae68983a6ca19234632897b8a87bd6062b98869796",
+      "vendored_sha256": "7d6e59cc14d863e81eb8631e43a0fd57dfcfb1758022e2284ab68ee173284fff"
+    },
+    "controllers/parts/generic/joint_pos.py": {
+      "upstream_sha256": "744ee0d0a793a0bb3acb1822a20c8960b25689001fddb1f343a1ea7d4f2788aa",
+      "vendored_sha256": "78d671582a89a3e8171e18a01e6c90c77394b4695c18294a6b74bff6ac6f0cfa"
+    },
+    "controllers/parts/mobile_base/joint_vel.py": {
+      "upstream_sha256": "cc64ca5683bb023cec731d0fa7a61bdfd1db2e97d3423f576d5bbba9f3e6e660",
+      "vendored_sha256": "d5d85e3b5ddd16766a8a590af1ae6616171568018413101764e948ae72fb7138"
+    },
+    "controllers/parts/mobile_base/mobile_base_controller.py": {
+      "upstream_sha256": "755c201ae0dbbb0a5008858558d73ed902f27684488755e7e1d8e0cb317a0d89",
+      "vendored_sha256": "8308dd939123d52ececccaed92e3a278a6b4e9c1007bf8f92635e222fc6eba08"
+    },
+    "controllers/parts/gripper/gripper_controller.py": {
+      "upstream_sha256": "8cd31a8683f9e6da11623f0aa83eab8a3678c165d4f1b86a1b47f17e9798f460",
+      "vendored_sha256": "4d1eeb06c247dad82a3bdd5af34993abc41b500001d9b4bfa92e2b2aa76bccad"
+    },
+    "controllers/parts/gripper/simple_grip.py": {
+      "upstream_sha256": "2207911877d3416ae7dd247c948eeae9c684c511e92cb9dc5410668b40a90c4c",
+      "vendored_sha256": "b5a45d18d2b064fa3905ce8f3a44d752618436e889ea1b600efd2822bdec2fcf"
+    },
+    "utils/transform_utils.py": {
+      "upstream_sha256": "bd96a08eab2c7dc2dde6f9363ed3595b41105e70cde2dca6a6c2fed27160c445",
+      "vendored_sha256": "470bc6f941877a2a99e37c43c8ea86a09f74153550ed712559bb79d9aef68ccb"
+    },
+    "utils/control_utils.py": {
+      "upstream_sha256": "c599f39eaae07b581155ec42c498cb3888cd3e50f72062bd1d2ff13b69e164b5",
+      "vendored_sha256": "f193e0c587b70738a3664652c5028f50df21c105b78dfa8e0549cc9d43f28e30"
+    },
+    "utils/numba.py": {
+      "upstream_sha256": "2d25a8466d175e46e910e40447e7f40aabea7b2e2177a4294a3d7bcb1026e45b",
+      "vendored_sha256": "de7617d50a01ce0502229b840fd8a1e8252358d030f2f75642daa946bb2c4969"
+    },
+    "macros.py": {
+      "upstream_sha256": "7954fb6cfbdf16fc55eeea1a29454bcc4ed787afd319f9a17a8d9e72cef1535b",
+      "vendored_sha256": "372506e261901aa4144fab549411ab7977ea3f34ac0040cc37dd1e3000a330c6"
+    }
+  }
+}

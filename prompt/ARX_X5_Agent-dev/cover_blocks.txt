@@ -1,0 +1,34 @@
+Instruction: Cover the blocks from left to right, remember their colors, then uncover them in the order: red, green, and blue.
+Budget: 800 action steps.
+
+Scoring: 5 when all three blocks are covered, 15 after red is uncovered, 30 after green is uncovered, 100 after blue is uncovered and both arms are returned. Steps must happen in this order.
+
+- Cups stay upside down (opening down, tilt <10 degrees) throughout. A block counts as covered when an inverted cup's footprint fully contains it, the cup top is above the block top, and the cup rim is no more than 3 cm above the block's bottom.
+- Cover in left-to-right order (left/right as seen from the robot): first only the leftmost block, then the leftmost and middle blocks, then all three.
+- Then uncover in color order: red only (green and blue still covered), then red and green (blue still covered), then all three uncovered.
+- Never push a block: if any block moves more than 5 cm from its starting position, the episode fails. Both arms must end within 15 cm (per axis) and 20 degrees of their starting poses.
+
+Budgets are tight: before moving, plan the fewest robot moves (e.g. build a stack on an object where it already stands instead of first moving it to the centre; use whichever arm already reaches; do not return an arm home between moves unless it blocks the view or the other arm), and keep about 40 steps for the final return_arm_to_start when the scoring requires it.
+
+Perform this live task using the ARX_X5 V2 workspace. The evaluator enforces the action
+budget above; every tool result reports `steps_left`. Reading observations, measuring,
+planning and viewing images cost no action steps.
+
+Start by reading AGENTS.md and tools/README.md (the tool contracts). Images saved by a
+tool call are attached to its result automatically; look at them before every visual
+decision. After every motion, re-identify the target in the newest image. Clicks use the
+normalized 0..1000 contract on the returned image_id. Poses, 3D points and x/y/z
+arguments share one world frame (see AGENTS.md). Use whichever tools fit (macros such as
+carry_held_object, push_straight, or low-level adjust_* moves). When no tool does what the
+task needs, write your own script under scratch/ (see AGENTS.md) and reuse it. Keep attempting until the evaluator reports `episode_ended`.
+
+The evaluator submits this episode only when it confirms full task success or the official tick budget is exhausted. A final message, partial credit or a tool error cannot submit. If the evaluator reports the task is incomplete and ticks remain, keep trying the same episode. Use the latest observations to adjust your strategy and take useful robot actions within the verified remaining ticks. Do not reset the scene or waste ticks in idle loops.
+
+## Experience from verified score-1 runs of this task (other agent, same simulator)
+These notes come from completed official score=1 runs of this same task. Numbers are physical facts that held across scenes; positions are examples only. Re-measure the current scene before every motion and keep the task contract above as the authority.
+
+- Layout in the winning scenes: three 23 mm cubes in one row (x about -0.20 / 0.00 / +0.20, y about -0.13) and the three inverted cups in a front row directly below them (y about -0.23). Colours seen: red, blue, green left to right. Read the colours from the first head image and write the left-to-right list down before covering anything.
+- Cover left to right. The left arm takes the left cup, the right arm takes the middle and right cups. Grip each cup from above on its narrow base end, carry it above the block row, and lower it straight down rim-first (grasp site about 0.826 m) so the rim ends below the 23 mm block top; the block vanishing from the head view confirms the cover. Never touch a block. A cup held at its wide end slipped and fell once.
+- To uncover, grasp the covering cup from above while it still sits on its block (pad closure stalls at about 55-57 mm = cup wall; a closure far narrower than that means you closed on air), lift it straight up, carry it forward and set it back inverted on its own front-row spot or another free spot, never on a block and never tilted. Order: red, then green, then blue.
+- After every cover and uncover capture again and compare each block's pixels with its start pixels: all three must be where they began. Two winning runs also noted that a long transit truncated by max_steps left the next descent short and the next closure grabbed air: after any truncated transit, settle, re-measure, then descend.
+- Return both arms last with at least 60 steps reserved: the native episode ended during the final wrist re-orientation in both runs.

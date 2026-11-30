@@ -1,0 +1,31 @@
+{
+  "_comment": "Copy to profile.local.json and set your RoboCasa/HexaShell simulator env, SAM3, and OpenAI-compatible model endpoints.",
+  "native_source": "../../HexaShell",
+  "simulator_python": "/path/to/robocasa-venv/bin/python",
+  "tool_python": "/path/to/python3.12",
+  "wheelhouse": null,
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "sam3_url": "http://127.0.0.1:18300",
+  "model_url": "http://127.0.0.1:8000/v1",
+  "model": "Qwen3.8-27B-FullMix5-ep1",
+  "summary_url": null,
+  "summary_model": "Qwen3.8-Flash-Next-FP8",
+  "summary_allowed_models": [
+    "Qwen3.8-Flash-Next-FP8",
+    "Qwen3.8-Flash-Next-NVFP4"
+  ],
+  "wall_seconds": 0,
+  "max_summaries": 5,
+  "context_window": 262144,
+  "max_tokens": 8192,
+  "reserve_tokens": 16384,
+  "keep_recent_tokens": 16000,
+  "robocasa_assets_dir": "/path/to/robocasa/models/assets",
+  "pi_root": null,
+  "node_bin": null
+}

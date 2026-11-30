@@ -1,8 +1,8 @@
 {
   "interface_python": "/path/to/behavior/bin/python",
   "evaluator_python": "/path/to/behavior-eval-test-v391/bin/python",
-  "agent_python": "harness/v1/claude_code/.venv/bin/python",
-  "workspace_python": "harness/v2/R1_pro/.venv/bin/python",
+  "agent_python": "legacy/agent_harness/claude_code/.venv/bin/python",
+  "workspace_python": "harness/R1_pro/.venv/bin/python",
   "data_path": "/path/to/behavior-data",
   "model_url": "http://127.0.0.1:31000",
   "model": "Qwen3.8-Flash-Next-FP8",
