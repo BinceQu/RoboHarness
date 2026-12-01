@@ -1,0 +1,122 @@
+name: Publish GitHub Releases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
+      - scripts/build_release_assets.py
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-releases
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.repository == 'BinceQu/RoboHarness' && github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out full repository history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Publish V1 Technical Report & Plugin Release (v1.0-paper)
+        run: |
+          TAG="v1.0-paper"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+            exit 0
+          fi
+          OUT="/tmp/release-$TAG"
+          python3 scripts/build_release_assets.py --profile v1 --ref "$TAG" --out "$OUT"
+          cat > "$OUT/NOTES.md" <<'EOF'
+          ## RoboHarness V1 Technical Report & Agent Plugins
+
+          Archived release corresponding to the **V1 Technical Report** ([arXiv:2610.14018](https://arxiv.org/abs/2610.14018)) and [project page (/v1/)](https://roboharness-lab.github.io/v1/).
+
+          ### Included Release Packages
+          - **`roboharness-v1-claude-code-plugin.{tar.gz,zip}`** — Standalone Claude Code 2.1.259 plugin (`skills/`, `hooks/`, `.mcp.json`, `.claude-plugin/`) used for the BEHAVIOR Challenge 2025 evaluation.
+          - **`roboharness-v1-codex-plugin.{tar.gz,zip}`** — Standalone Codex plugin (`skills/`, `hooks/`, `.codex-plugin/`).
+          - **`roboharness-v1-prompts-and-configs.tar.gz`** — Frozen BEHAVIOR task prompts, instance definitions, and example configs.
+          - **`SHA256SUMS.txt`** — SHA-256 checksums for every packaged archive.
+          EOF
+          gh release create "$TAG" "$OUT"/*.tar.gz "$OUT"/*.zip "$OUT/SHA256SUMS.txt" \
+            --title "v1.0-paper — V1 Technical Report & Claude Code / Codex Plugins" \
+            --notes-file "$OUT/NOTES.md" \
+            --latest=false
+
+      - name: Publish V2 Workspaces & GPT-6 Astra Release (v2.0.0)
+        run: |
+          TAG="v2.0.0"
+          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "Tag $TAG not found; skipping."
+            exit 0
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+            exit 0
+          fi
+          OUT="/tmp/release-$TAG"
+          python3 scripts/build_release_assets.py --profile v2.0 --ref "$TAG" --out "$OUT"
+          cat > "$OUT/NOTES.md" <<'EOF'
+          ## RoboHarness V2: Workspaces as Robot Harness & GPT-6 Astra 100-Task Release
+
+          Milestone release introducing workspace-based robot harnesses ([/v2/](https://roboharness-lab.github.io/v2/)) and the [GPT-6 Astra zero-shot evaluation across all 100 BEHAVIOR tasks](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q).
+
+          ### Included Release Packages
+          - **`roboharness-v2-workspace-R1_pro.tar.gz`** — V2 R1 Pro workspace (`skills/`, `tools/`, `robot_config/`, `perception/`).
+          - **`roboharness-v2-workspace-ARX_X5.tar.gz`** — V2 dual-arm ARX X5 workspace.
+          - **`roboharness-v1-claude-code-plugin.tar.gz` / `roboharness-v1-codex-plugin.tar.gz`** — Archived V1 agent plugins.
+          - **`SHA256SUMS.txt`** — SHA-256 checksums for every packaged archive.
+          EOF
+          gh release create "$TAG" "$OUT"/*.tar.gz "$OUT/SHA256SUMS.txt" \
+            --title "v2.0.0 — Workspaces as Robot Harness & Astra 100-Task Release" \
+            --notes-file "$OUT/NOTES.md" \
+            --latest=false
+
+      - name: Publish Full Paper & Reproducible Benchmarks Release (v2.1.0)
+        run: |
+          TAG="v2.1.0"
+          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "Tag $TAG not found; skipping."
+            exit 0
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+            exit 0
+          fi
+          OUT="/tmp/release-$TAG"
+          python3 scripts/build_release_assets.py --profile v2.1 --ref "$TAG" --out "$OUT"
+          cat > "$OUT/NOTES.md" <<'EOF'
+          ## RoboHarness: Minimal Coding Harness, General Robot Agents (Full Paper Release)
+
+          Complete reproducible release accompanying the full paper ([Paper Summary](https://roboharness-lab.github.io/paper/)).
+
+          ### Highlights
+          - **Three flat agent workspaces** under `harness/`: `R1_pro` (BEHAVIOR-1K `statefix`), `ARX_X5_Agent-dev` (RoboDojo), and `Panda_HexaShell_port` (RoboCasa365 Target OOD).
+          - **Unified `3rd_party/` simulator submodules**: `3rd_party/BEHAVIOR`, `3rd_party/RoboDojo`, `3rd_party/robocasa` (with the minimal RoboCasa MuJoCo bridge bundled self-contained inside `eval/robocasa_hexashell`).
+          - **Self-contained paper benchmark evaluators**: `eval/behavior_r1pro`, `eval/fullmix317`, and `eval/robocasa_hexashell` with frozen SHA-256 prompt/case manifests and verified live rollouts.
+          - **RoboCoder-27B strict held-out scores**: BEHAVIOR `43.27%`, RoboDojo `31.64%`, RoboCasa365 `46.0%`.
+
+          ### Included Release Packages
+          - **`roboharness-workspace-R1_pro.{tar.gz,zip}`** — R1 Pro workspace + frozen BEHAVIOR prompts.
+          - **`roboharness-workspace-ARX_X5_Agent-dev.{tar.gz,zip}`** — ARX X5 workspace + 42 RoboDojo Finaltest prompts.
+          - **`roboharness-workspace-Panda_HexaShell_port.{tar.gz,zip}`** — Panda workspace + 50 RoboCasa task skills & operating guidance.
+          - **`roboharness-v1-claude-code-plugin.{tar.gz,zip}`** & **`roboharness-v1-codex-plugin.{tar.gz,zip}`** — Archived V1 plugins.
+          - **`roboharness-paper-evaluators-and-configs.tar.gz`** — Self-contained evaluators, benchmark manifests, and launcher scripts.
+          - **`SHA256SUMS.txt`** — SHA-256 checksums for every packaged archive.
+          EOF
+          gh release create "$TAG" "$OUT"/*.tar.gz "$OUT"/*.zip "$OUT/SHA256SUMS.txt" \
+            --title "v2.1.0 — Minimal Coding Harness, General Robot Agents (Full Paper Release)" \
+            --notes-file "$OUT/NOTES.md" \
+            --latest=true
