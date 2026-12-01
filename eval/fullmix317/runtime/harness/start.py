@@ -14,7 +14,7 @@ from assets import prepare, prepare_joint_config
 
 def arguments():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--robodojo', type=Path, default=Path(os.environ.get('ROBODOJO_DIR', 'RoboDojo')))
+    parser.add_argument('--robodojo', type=Path, default=Path(os.environ.get('ROBODOJO_DIR', '3rd_party/RoboDojo')))
     parser.add_argument('--evaluator-env', type=Path, default=Path(os.environ.get('ROBODOJO_ENV', sys.prefix)))
     parser.add_argument('--gpu', type=int, required=True)
     parser.add_argument('--port', type=int, required=True)

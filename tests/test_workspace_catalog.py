@@ -121,7 +121,7 @@ def test_open_source_hygiene_no_lab_leaks():
         r"[A-Za-z]:\\Users\\|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+|"
         r"10\.\d+\.\d+\.\d+:\d+|192\.168\.\d+\.\d+:\d+"
     )
-    skip_dirs = {".git", "runs", "__pycache__", ".pytest_cache", "BEHAVIOR", "RoboDojo", "robocasa", "HexaShell"}
+    skip_dirs = {".git", "runs", "__pycache__", ".pytest_cache", "3rd_party"}
     hits = []
     for root, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in skip_dirs and not (Path(root) / d).is_symlink()]
@@ -143,3 +143,24 @@ def test_open_source_hygiene_no_lab_leaks():
             if pat.search(txt):
                 hits.append(rel)
     assert not hits, f"Found lab/machine path leaks in: {hits}"
+
+
+def test_third_party_submodules_layout_and_no_hexashell_submodule():
+    third_party = ROOT / "3rd_party"
+    expected_submodules = {"BEHAVIOR", "RoboDojo", "robocasa"}
+    actual = {p.name for p in third_party.iterdir() if p.is_dir()}
+    assert actual == expected_submodules
+    for legacy_root in ("BEHAVIOR", "RoboDojo", "robocasa", "HexaShell"):
+        assert not (ROOT / legacy_root).exists(), f"unexpected top-level submodule dir: {legacy_root}"
+    gitmodules = (ROOT / ".gitmodules").read_text()
+    assert "HexaShell" not in gitmodules
+    for name in expected_submodules:
+        assert f"path = 3rd_party/{name}" in gitmodules
+    # Bundled minimal RoboCasa simulator bridge matches pinned native_sources.json
+    ns = json.loads((ROOT / "eval/robocasa_hexashell/hexashell_evaluator/native_sources.json").read_text())
+    vendor = ROOT / "eval/robocasa_hexashell/hexashell_evaluator/native_vendor"
+    for rel, expected_sha in ns["files"].items():
+        if rel.startswith("hexashell/"):
+            f = vendor / rel
+            assert f.is_file() and not f.is_symlink(), f"missing vendored file {f}"
+            assert hashlib.sha256(f.read_bytes()).hexdigest() == expected_sha

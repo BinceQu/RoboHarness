@@ -111,7 +111,7 @@ def main():
     elif profile.get('robodojo'):
         sim_path = materialize_simulator(Path(profile['robodojo']), out / 'simulator')
     else:
-        default_rd = REPO / 'RoboDojo'
+        default_rd = REPO / '3rd_party/RoboDojo'
         if not (default_rd / 'env').is_dir():
             raise SystemExit('profile must specify "robodojo" (checkout path) or "simulator" (prebuilt overlay)')
         sim_path = materialize_simulator(default_rd, out / 'simulator')

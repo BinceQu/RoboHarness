@@ -19,7 +19,7 @@ from .terminal_score import terminal_result
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--native-source", type=Path, required=True)
+    p.add_argument("--native-source", type=Path, default=None)
     p.add_argument("--run-dir", type=Path, required=True)
     p.add_argument("--task", required=True)
     p.add_argument("--seed", type=int, required=True)
@@ -85,7 +85,7 @@ def main():
     try:
         start_cmd = [
             sys.executable, "-m", "hexashell_evaluator.start",
-            "--native-source", str(args.native_source),
+            *(["--native-source", str(args.native_source)] if args.native_source else []),
             "--run-dir", str(private),
             "--workspace", str(workspace),
             "--socket", str(sock),

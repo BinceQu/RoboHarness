@@ -13,4 +13,4 @@ sees and controls the robot (which lives under [`../harness/`](../harness/)).
 | [`robodojo/`](robodojo/) | RoboDojo workspace bridge helpers. |
 | [`viewer/`](viewer/) | Read-only trajectory viewers. |
 
-Simulators are pinned as git submodules at the repository root (`BEHAVIOR/`, `RoboDojo/`, `robocasa/`, `HexaShell/`).
+External simulators are pinned as git submodules under [`../3rd_party/`](../3rd_party/) (`3rd_party/BEHAVIOR`, `3rd_party/RoboDojo`, `3rd_party/robocasa`).

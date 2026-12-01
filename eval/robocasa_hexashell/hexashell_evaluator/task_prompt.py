@@ -4,11 +4,13 @@ Notes are model input, never backend actions. Keep their source and hash so
 results made before the missing-inline-notes fix remain distinguishable.
 """
 import hashlib
+import json
 from pathlib import Path
 import re
 
 
 INPUT_PROTOCOL = "native-task-notes-v1"
+HERE = Path(__file__).resolve().parent
 
 
 def task_prompt(workspace, native_source, task, instruction, horizon):
@@ -17,18 +19,25 @@ def task_prompt(workspace, native_source, task, instruction, horizon):
     if type(horizon) is not int or horizon <= 0:
         raise ValueError("Invalid official control horizon")
     relative = Path("skills/robocasa") / (task + ".md")
-    source = Path(native_source) / relative
     local = Path(workspace) / relative
-    # Only missing files are optional, as in upstream CasaSession.card().
-    # Present but changed/unreadable notes must not silently change an input.
-    source_bytes = source.read_bytes() if source.exists() else None
     local_bytes = local.read_bytes() if local.exists() else None
-    if source_bytes != local_bytes:
-        raise ValueError("Workspace task notes differ from sealed native source")
-    notes = source_bytes.decode("utf-8").strip() if source_bytes is not None else ""
+    if native_source is not None:
+        source = Path(native_source) / relative
+        source_bytes = source.read_bytes() if source.exists() else None
+        if source_bytes != local_bytes:
+            raise ValueError("Workspace task notes differ from sealed native source")
+        notes_bytes = source_bytes
+    else:
+        pins = json.loads((HERE / "native_sources.json").read_text())
+        expected = (pins.get("skill_hashes") or {}).get(task)
+        actual = hashlib.sha256(local_bytes).hexdigest() if local_bytes is not None else None
+        if expected is not None and actual != expected:
+            raise ValueError(f"Workspace task notes hash mismatch for {task}: {actual} != {expected}")
+        notes_bytes = local_bytes
+    notes = notes_bytes.decode("utf-8").strip() if notes_bytes is not None else ""
     receipt = {"input_protocol": INPUT_PROTOCOL, "task": task, "skill": bool(notes),
                "relative_path": relative.as_posix(),
-               "sha256": hashlib.sha256(source_bytes).hexdigest() if source_bytes is not None else None,
+               "sha256": hashlib.sha256(notes_bytes).hexdigest() if notes_bytes is not None else None,
                "placement": "initial user task card"}
     text = (f"# Task\n\nInstruction (from the benchmark; it is authoritative): {instruction!r}\n"
             f"Task: {task} (RoboCasa)\n\n"

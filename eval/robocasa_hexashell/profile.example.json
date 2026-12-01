@@ -1,6 +1,6 @@
 {
-  "_comment": "Copy to profile.local.json and set your RoboCasa/HexaShell simulator env, SAM3, and OpenAI-compatible model endpoints.",
-  "native_source": "../../HexaShell",
+  "_comment": "Copy to profile.local.json and set your RoboCasa/MuJoCo 3.3.1 simulator env, RoboCasa assets, SAM3, and OpenAI-compatible model endpoints. The minimal CasaSim bridge is bundled inside eval/robocasa_hexashell (no external HexaShell checkout required).",
+  "native_source": null,
   "simulator_python": "/path/to/robocasa-venv/bin/python",
   "tool_python": "/path/to/python3.12",
   "wheelhouse": null,
@@ -25,7 +25,7 @@
   "max_tokens": 8192,
   "reserve_tokens": 16384,
   "keep_recent_tokens": 16000,
-  "robocasa_assets_dir": "/path/to/robocasa/models/assets",
+  "robocasa_assets_dir": "../../3rd_party/robocasa/robocasa/models/assets",
   "pi_root": null,
   "node_bin": null
 }

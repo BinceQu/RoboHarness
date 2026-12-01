@@ -23,3 +23,8 @@
   `sources.json` records their
   provenance and checksums. Depicted scene assets and third-party model or
   product marks retain their respective terms and ownership.
+- `harness/Panda_HexaShell_port/` and `eval/robocasa_hexashell/hexashell_evaluator/native_vendor/`
+  bundle Apache-2.0 licensed components derived from
+  [HexaFuture/HexaShell](https://github.com/HexaFuture/HexaShell) (commit `e0190ddb`) so RoboCasa
+  Target OOD evaluation runs self-contained with only `3rd_party/robocasa` and `robosuite`.
+  The full Apache-2.0 license text is preserved at `harness/Panda_HexaShell_port/LICENSE.hexashell`.

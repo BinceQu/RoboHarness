@@ -48,20 +48,11 @@ def make_hex_casa_sim(task,native_source,frozen_code,size=512):
     from pathlib import Path
     import sys
     import numpy as np
-    source=Path(native_source).resolve();frozen=Path(frozen_code).resolve()
-    sys.path.insert(0,str(frozen))
-    from hexashell_evaluator.provenance import verify_native
-    verify_native(source)
-    if (source/'hexashell/benches/robocasa/sim.py').is_symlink():
-        raise ValueError('native simulator source must remain pinned')
-    package=sys.modules.get('hexashell')
-    if package is not None:
-        package.__path__.append(str(source/'hexashell'))
-        import hexashell.benches.robocasa as casa
-        import hexashell.benches as benches
-        casa.__path__.append(str(source/'hexashell/benches/robocasa'))
-        benches.__path__.append(str(source/'hexashell/benches'))
-    else:sys.path.insert(0,str(source))
+    frozen=Path(frozen_code).resolve()
+    if str(frozen) not in sys.path:
+        sys.path.insert(0,str(frozen))
+    from hexashell_evaluator.provenance import attach_native_hexashell
+    attach_native_hexashell(native_source)
     from hexashell.benches.armserver import prepare
     prepare()
     native=importlib.import_module('hexashell.benches.robocasa.sim')

@@ -1,12 +1,9 @@
-[submodule "BEHAVIOR"]
-	path = BEHAVIOR
+[submodule "3rd_party/BEHAVIOR"]
+	path = 3rd_party/BEHAVIOR
 	url = https://github.com/StanfordVL/BEHAVIOR-1K.git
-[submodule "RoboDojo"]
-	path = RoboDojo
+[submodule "3rd_party/RoboDojo"]
+	path = 3rd_party/RoboDojo
 	url = https://github.com/RoboDojo-Benchmark/RoboDojo.git
-[submodule "robocasa"]
-	path = robocasa
+[submodule "3rd_party/robocasa"]
+	path = 3rd_party/robocasa
 	url = https://github.com/robocasa/robocasa.git
-[submodule "HexaShell"]
-	path = HexaShell
-	url = https://github.com/HexaFuture/HexaShell.git

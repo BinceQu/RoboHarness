@@ -17,10 +17,10 @@ simulator-terminated).
 
 ## Setup
 
-1. Initialize submodules (`robocasa` and `HexaShell`) and install the pinned RoboCasa/MuJoCo 3.3.1 simulator environment + RoboCasa assets:
+1. Initialize the `3rd_party/robocasa` submodule and install the pinned RoboCasa/robosuite (`5ce6643f`) + MuJoCo 3.3.1 simulator environment and RoboCasa assets (no external `HexaShell` submodule is needed; the minimal Apache-2.0 simulator bridge is bundled in `hexashell_evaluator/native_vendor/`):
 
 ```bash
-git submodule update --init --recursive robocasa HexaShell
+git submodule update --init --recursive 3rd_party/robocasa
 ```
 
 2. Start a local SAM3 segmentation server (default `http://127.0.0.1:18300`) and an OpenAI-compatible model server (plus optional FlashNext summary server).
@@ -37,7 +37,7 @@ scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh run --tasks CloseBlenderLid 
 scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh run     --profile eval/robocasa_hexashell/profile.local.json     --label sample     --tasks CloseBlenderLid CloseFridge OpenDrawer NavigateKitchen     --gpus 0 1 2 3 --workers 4
 ```
 
-Every episode verifies all 21 upstream simulator source hashes (`native_sources.json`),
+Every episode verifies all 22 pinned simulator/robosuite source hashes (`native_sources.json`),
 verifies bit-for-bit MuJoCo physics initialization (`initial_state_sha256`), freezes a
 private workspace copy, runs Pi inside a bubblewrap allowlist sandbox, and records
 official scores under `<run-dir>/episodes/<case_id>/result.json`.

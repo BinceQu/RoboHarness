@@ -31,7 +31,7 @@ PATH="$ROOT/.venv-interface/bin:$PATH" GIT_LFS_SKIP_SMUDGE=1 \
   # Upstream uses CONDA_PREFIX for package cleanup. A venv must not inherit
   # the caller's conda prefix and accidentally edit that separate environment.
   unset CONDA_PREFIX CONDA_DEFAULT_ENV CONDA_PROMPT_MODIFIER
-  cd BEHAVIOR
+  cd 3rd_party/BEHAVIOR
   python "$ROOT/scripts/with_evaluator_sources.py" -- \
     bash setup.sh --bddl --omnigibson --joylo --eval --confirm-no-conda "$@"
 )

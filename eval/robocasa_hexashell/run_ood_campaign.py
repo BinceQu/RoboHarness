@@ -67,7 +67,7 @@ def run_one(case, gpu, out_dir: Path, profile: dict):
     cmd = [
         str(profile['simulator_python']),
         '-u', '-m', 'hexashell_evaluator.episode',
-        '--native-source', str(profile['native_source']),
+        *(['--native-source', str(profile['native_source'])] if profile.get('native_source') else []),
         '--run-dir', str(run_dir),
         '--task', case['task'],
         '--seed', str(case['rng_seed']),

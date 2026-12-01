@@ -8,6 +8,7 @@ import shutil
 import sys
 
 HERE = Path(__file__).resolve().parent
+VENDOR = HERE / "native_vendor"
 
 
 def resolve_template() -> Path:
@@ -30,16 +31,50 @@ def resolve_pi_agent() -> Path:
     raise FileNotFoundError("Cannot locate pi_agent runtime directory")
 
 
-def verify_native(source):
+def _resolve_pinned_file(name: str, source: Path | None) -> Path:
+    if source is not None:
+        candidate = source / name
+        if candidate.exists():
+            return candidate
+    if name.startswith("third_party/robosuite/robosuite/"):
+        import robosuite
+        rel = name[len("third_party/robosuite/robosuite/"):]
+        return Path(robosuite.__file__).resolve().parent / rel
+    if (VENDOR / name).exists():
+        return VENDOR / name
+    return resolve_template() / name
+
+
+def verify_native(source=None):
+    src = Path(source).resolve() if source is not None else None
     pins = json.loads((HERE / "native_sources.json").read_text())
     for name, expected in pins["files"].items():
-        path = Path(source) / name
-        if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError(f"native source changed: {name}")
+        path = _resolve_pinned_file(name, src)
+        if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"native source changed: {name} ({path})")
     for name, expected in pins["packages"].items():
         if metadata.version(name) != expected:
             raise ValueError(f"native package changed: {name}, expected {expected}")
     return pins
+
+
+def attach_native_hexashell(source=None):
+    """Verify pinned sources and expose hexashell.benches.robocasa.sim without an external submodule."""
+    src = Path(source).resolve() if source is not None else None
+    verify_native(src)
+    roots = [src] if src is not None else [VENDOR, resolve_template()]
+    for root in reversed(roots):
+        if str(root) not in sys.path:
+            sys.path.insert(0, str(root))
+    package = sys.modules.get("hexashell")
+    if package is not None:
+        import hexashell.benches as benches
+        import hexashell.benches.robocasa as casa
+        for root in roots:
+            for mod, sub in ((package, "hexashell"), (benches, "hexashell/benches"), (casa, "hexashell/benches/robocasa")):
+                d = root / sub
+                if d.is_dir() and str(d) not in mod.__path__:
+                    mod.__path__.append(str(d))
 
 
 def freeze_code(run):

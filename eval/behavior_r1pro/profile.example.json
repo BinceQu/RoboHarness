@@ -1,6 +1,6 @@
 {
   "_comment": "Copy to profile.local.json and set local BEHAVIOR v3.9.3, OmniGibson data, R1_pro workspace venv, and OpenAI-compatible model endpoints.",
-  "behavior_root": "/path/to/BEHAVIOR-1K-v3.9.3",
+  "behavior_root": "../../3rd_party/BEHAVIOR",
   "evaluator_python": "/path/to/conda/envs/behavior-v393/bin/python",
   "evaluator_deps_dir": null,
   "workspace_env": "../../harness/R1_pro",

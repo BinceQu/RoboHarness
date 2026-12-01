@@ -1,6 +1,6 @@
 {
   "_comment": "Copy to profile.local.json and fill in your cluster paths and OpenAI-compatible model endpoint.",
-  "robodojo": "../../RoboDojo",
+  "robodojo": "../../3rd_party/RoboDojo",
   "evaluator_python": "/path/to/miniconda3/envs/RoboDojo/bin/python",
   "tool_interpreter_workspace": "../../harness/ARX_X5_Agent-dev",
   "loading_limit": {

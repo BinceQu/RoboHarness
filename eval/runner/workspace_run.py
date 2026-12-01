@@ -65,8 +65,8 @@ class WorkspaceRun(runner.Run):
                    # Sequential instances may follow a task that deleted objects.
                    BEHAVIOR_EVAL_TEST_RESTORE_TASK_OBJECTS="1")
         env["PYTHONPATH"] = os.pathsep.join(filter(None, [
-            str(runner.ROOT / "BEHAVIOR/OmniGibson"), str(runner.ROOT / "BEHAVIOR/bddl3"),
-            str(runner.ROOT / "BEHAVIOR/joylo"), self.config["evaluator_dependencies"], self.env["PYTHONPATH"]]))
+            str(runner.ROOT / "3rd_party/BEHAVIOR/OmniGibson"), str(runner.ROOT / "3rd_party/BEHAVIOR/bddl3"),
+            str(runner.ROOT / "3rd_party/BEHAVIOR/joylo"), self.config["evaluator_dependencies"], self.env["PYTHONPATH"]]))
         self.spawn("evaluator", [self.config["evaluator_python"], "-m", "behavior_interface_eval_test.official_evaluator_entrypoint",
             "--task-name", self.task["task_name"], "--robot-config", str(runner.PROFILE / "evaluator_robot.yaml"),
             "--host", "127.0.0.1", "--port", str(self.policy_port), "--mode", "public_test",

@@ -19,7 +19,7 @@ relay_auth.json
 *.pid
 *.log
 *.usda
-!BEHAVIOR/
+!3rd_party/BEHAVIOR/
 
 *.lock
 !eval/behavior/behavior_interface/rtabmap_slam/upstream.lock
@@ -39,11 +39,10 @@ relay_auth.json
 *.m4v
 /reference_results/
 /validation_results/
-!RoboDojo/
+!3rd_party/RoboDojo/
 eval/fullmix317/profile.lab.json
 eval/fullmix317/profile.local.json
-!robocasa/
-!HexaShell/
+!3rd_party/robocasa/
 eval/robocasa_hexashell/profile.lab*.json
 eval/robocasa_hexashell/profile.local*.json
 

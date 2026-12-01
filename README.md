@@ -69,7 +69,7 @@ RoboHarness/
 | [`eval/runner/`](eval/runner) | Task runner behind `./run.sh`: starts the evaluator stack and agent, collects official scores |
 | [`eval/behavior/`](eval/behavior) | BEHAVIOR interface: RGB-D observations, robot control and the official evaluator wrapper |
 | [`eval/robodojo/`](eval/robodojo) | RoboDojo bridge for V2 |
-| [`BEHAVIOR/`](BEHAVIOR) | BEHAVIOR simulator and evaluator, pinned to v3.9.1 |
+| [`3rd_party/`](3rd_party) | Pinned external simulator submodules (`3rd_party/BEHAVIOR`, `3rd_party/RoboDojo`, `3rd_party/robocasa`) |
 | [`tasks/`](tasks) | Task definitions, evaluation instances and step budgets |
 | [`prompt/`](prompt) | Task-specific instructions for household manipulation |
 | [`reference_results/`](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/v1/reference_results) | Reference evaluator scores (hosted on Hugging Face; `setup.sh` fetches them) |

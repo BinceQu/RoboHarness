@@ -49,7 +49,7 @@ RoboHarness/
 │   ├── behavior/       BEHAVIOR 接口：RGB-D 观测、机器人控制、官方评测器封装
 │   ├── robodojo/       V2 的 RoboDojo 桥接
 │   └── viewer/         只读轨迹查看器
-├── BEHAVIOR/           BEHAVIOR 仿真器与评测器（子模块），固定为 v3.9.1
+├── 3rd_party/          外部仿真器子模块（BEHAVIOR、RoboDojo、robocasa）
 ├── tasks/              任务定义、评测实例和步数预算
 ├── prompt/             各项家居操作任务的专用提示词
 ├── configs/            示例配置

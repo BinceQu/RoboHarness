@@ -56,20 +56,8 @@ def create_workspace(destination):
 
 
 def native_sim(source, task, seed, split="pretrain50", size=512):
-    source = Path(source).resolve()
-    from .provenance import verify_native
-    verify_native(source)
-    if (source / "hexashell/benches/robocasa/sim.py").is_symlink():
-        raise ValueError("native simulator must be a pinned source file")
-    package = sys.modules.get("hexashell")
-    if package is not None:
-        package.__path__.append(str(source / "hexashell"))
-        import hexashell.benches.robocasa as casa
-        import hexashell.benches as benches
-        casa.__path__.append(str(source / "hexashell/benches/robocasa"))
-        benches.__path__.append(str(source / "hexashell/benches"))
-    else:
-        sys.path.insert(0, str(source))
+    from .provenance import attach_native_hexashell
+    attach_native_hexashell(source)
     from hexashell.benches.armserver import prepare
     prepare()
     from hexashell.benches.robocasa.sim import CasaSim
@@ -80,7 +68,7 @@ def native_sim(source, task, seed, split="pretrain50", size=512):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--native-source", type=Path, required=True)
+    p.add_argument("--native-source", type=Path, default=None)
     p.add_argument("--run-dir", type=Path, required=True)
     p.add_argument("--workspace", type=Path, required=True)
     p.add_argument("--socket", type=Path, required=True)

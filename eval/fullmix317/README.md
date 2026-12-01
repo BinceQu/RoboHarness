@@ -18,10 +18,10 @@ matches the evaluated Harness-V2 snapshot (`7e22ee72...`), verified by `build_ca
 
 ## Setup
 
-1. Initialize the `RoboDojo` submodule (and download official RoboDojo assets + install its Isaac Sim conda environment per upstream RoboDojo docs):
+1. Initialize the `3rd_party/RoboDojo` submodule (and download official RoboDojo assets + install its Isaac Sim conda environment per upstream RoboDojo docs):
 
 ```bash
-git submodule update --init --recursive RoboDojo
+git submodule update --init --recursive 3rd_party/RoboDojo
 ```
 
 2. Build the ARX X5 workspace Python environment:

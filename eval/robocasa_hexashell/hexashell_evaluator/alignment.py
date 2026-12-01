@@ -132,9 +132,8 @@ class Attachments:
 
 
 def native(args):
-    from .provenance import verify_native
-    verify_native(args.native_source)
-    sys.path.insert(0, str(args.native_source))
+    from .provenance import attach_native_hexashell
+    attach_native_hexashell(args.native_source)
     from hexashell.benches.robocasa.server import Server, prepare
     from hexashell.benches.robocasa.host import CasaHost
     from hexashell.kernel.host import Stop
@@ -385,7 +384,8 @@ def compare(root, output="alignment.json"):
 
 def command(args, phase, directory, **extra):
     parts = [sys.executable, "-m", "hexashell_evaluator.alignment", phase,
-             "--native-source", str(args.native_source), "--run-dir", str(directory),
+             *(["--native-source", str(args.native_source)] if args.native_source else []),
+             "--run-dir", str(directory),
              "--program", str(args.program), "--task", args.task, "--seed", str(args.seed), "--split", args.split,
              "--profile", args.profile]
     if args.sam3_url:
@@ -458,7 +458,7 @@ def recheck(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("phase", choices=("paired", "native", "backend", "client", "recheck"))
-    p.add_argument("--native-source", type=Path, required=True)
+    p.add_argument("--native-source", type=Path, default=None)
     p.add_argument("--run-dir", type=Path, required=True)
     p.add_argument("--program", type=Path, required=True)
     p.add_argument("--task", required=True)

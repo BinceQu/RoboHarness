@@ -457,7 +457,7 @@ class Run:
             evaluator_env['BEHAVIOR_EVAL_TEST_UNMASK_CUDA'] = '1'
             evaluator_env['OMNIGIBSON_GPU_ID'] = str(self.plan['gpu'])
         evaluator_env['PYTHONPATH'] = os.pathsep.join(filter(None, [
-            str(ROOT / 'BEHAVIOR/OmniGibson'), str(ROOT / 'BEHAVIOR/bddl3'), str(ROOT / 'BEHAVIOR/joylo'),
+            str(ROOT / '3rd_party/BEHAVIOR/OmniGibson'), str(ROOT / '3rd_party/BEHAVIOR/bddl3'), str(ROOT / '3rd_party/BEHAVIOR/joylo'),
             self.config['evaluator_dependencies'], self.env['PYTHONPATH'],
         ]))
         self.spawn('evaluator', [self.config['evaluator_python'], '-m', 'behavior_interface_eval_test.official_evaluator_entrypoint',
@@ -707,7 +707,7 @@ def preflight(config, harness):
     for key in ('interface_python', 'evaluator_python', 'agent_python'):
         if not Path(config[key]).is_file():
             raise ValueError(f'{key} does not exist: {config[key]}; run scripts/setup.sh or configure configs/local.json.')
-    code = subprocess.check_output(['git', '-C', str(ROOT / 'BEHAVIOR'), 'rev-parse', 'HEAD'], text=True).strip()
+    code = subprocess.check_output(['git', '-C', str(ROOT / '3rd_party/BEHAVIOR'), 'rev-parse', 'HEAD'], text=True).strip()
     if code != COMMIT:
         raise ValueError(f'BEHAVIOR must be the archived v3.9.1 commit {COMMIT}; found {code}')
     for entry in ('behavior-1k-assets', 'omnigibson-robot-assets', '2026-challenge-task-instances', 'omnigibson.key'):

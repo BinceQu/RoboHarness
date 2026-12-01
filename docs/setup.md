@@ -64,7 +64,7 @@ for the exact remaining declarations and the checks performed.
 The pinned upstream installer asks for its license agreements. Its flags can
 be supplied after `all`, for example `./scripts/setup.sh all --accept-nvidia-eula`.
 Dataset installation is separate: follow the pinned
-[BEHAVIOR installation guide](../BEHAVIOR/docs/getting_started/installation.md).
+[BEHAVIOR installation guide](../3rd_party/BEHAVIOR/docs/getting_started/installation.md).
 The downloaded data root must contain:
 
 ```

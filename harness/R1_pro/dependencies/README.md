@@ -1,14 +1,7 @@
-# R1 Pro Workspace Dependencies
+# R1_pro dependency links
 
-All links in this directory are strictly relative to the repository root:
+Relative links used by `harness/R1_pro`:
 
-- `behavior` -> `../../../BEHAVIOR` (BEHAVIOR-1K simulator submodule; v3.9.3 `6cbf70b0` recommended for parity runs)
-- `behavior-r1pro-runner` -> `../../../eval/behavior_r1pro` (self-contained Pi + RoboHarness V2 256K xhigh parity runner)
-- `robodojo` -> `../../../RoboDojo` (shared repository dependency link)
-- `robodojo-evaluator` -> `../../../eval/robodojo` (shared repository dependency link)
-
-Binary robot meshes and CuRobo wheel (`v2-r1pro`, 45 SHA-256-pinned files) are excluded from git and fetched with:
-
-```bash
-python3 scripts/fetch_assets.py --group v2-r1pro
-```
+- `behavior` -> repository BEHAVIOR submodule (`../../../3rd_party/BEHAVIOR`)
+- `behavior-r1pro-runner` -> repository BEHAVIOR-V2 R1 Pro parity runner (`../../../eval/behavior_r1pro`)
+- `prompts` -> frozen R1 Pro prompt set (`../../../prompt/R1_pro`)
