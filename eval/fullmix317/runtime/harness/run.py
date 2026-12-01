@@ -64,14 +64,12 @@ def adopt_running(run, args):
         state = read_json(run/'status.json')
         if state['phase'] not in ('running', 'waiting_for_model'):
             raise RuntimeError('Handoff is only supported while the original agent is running')
-        # The model id may change with the server (11-03 user: move everything to Qwen D, which serves the
-        # FP8 build of the same model); the scene parameters may not.
+        # The served model id may change across endpoints; scene parameters remain fixed.
         for key in ('task', 'gpu', 'port', 'seed', 'layout'):
             if state[key] != getattr(args, key):
                 raise RuntimeError(f'Handoff changes experiment parameter {key}')
         children = [ExistingProcess(state[k]) for k in ('policy', 'evaluator', 'agent')]
-        # A run waiting for its model server (agent exited on server errors) may move to another server:
-        # the new supervisor resumes the agent there (11-03: Qwen C went down mid-episode for 7 runs).
+        # A run waiting for its model server after upstream errors can be resumed against a healthy endpoint.
         waiting = state['phase'] == 'waiting_for_model'
         if any(child.poll() is not None for child in (children[:2] if waiting else children)):
             raise RuntimeError('A child has exited; refusing a live handoff')
@@ -305,7 +303,7 @@ def serve(args):
             state.update(workspace=str(workspace), phase='loading',
                          supervisor=identity(os.getpid()), evaluator=identity(evaluator.pid),
                          policy=identity(server.pid))
-            deadline = time.monotonic()+9000  # slow first renders: insert_tubes sat ~36-75 min on its first capture (11-02)
+            deadline = time.monotonic()+9000  # allow generous startup budget for cold Kit shader compilation
         plan = read_json(run/'plan.json')
         write_json(run/'status.json', state)
         write_json(run/'summary.json', state)

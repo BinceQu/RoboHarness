@@ -131,7 +131,7 @@ def apply_estimates(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--card-recording", type=Path, help="Selected browser recording; crop its video area at the original playback timing")
-    parser.add_argument("run", type=Path, help="codex-astra-b19-gpu5-20261016/run")
+    parser.add_argument("run", type=Path, help="Path to the Astra rollout run directory")
     parser.add_argument("--out", type=Path, required=True, help="media staging directory (not in git)")
     parser.add_argument("--jobs", type=int, default=6)
     args = parser.parse_args()

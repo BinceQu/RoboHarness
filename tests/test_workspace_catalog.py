@@ -20,6 +20,22 @@ def test_flat_workspace_catalog_and_dependency_links():
     assert not (harness / "v2").exists()
     assert not (ROOT / "reproduction").exists()
     assert not (ROOT / "legacy").exists()
+    for removed_doc in (
+        "docs/validation.md",
+        "docs/validation-history.md",
+        "docs/runtime_postmortem.md",
+        "docs/http-transport.md",
+        "docs/native-asset-reload.md",
+        "docs/provenance.md",
+        "docs/case-prompts.md",
+        "docs/assets/sources.json",
+        "harness/ARX_X5_Agent-dev/CHANGES.md",
+        "eval/behavior/behavior_interface/challenge_robot_config.py.current-20260913",
+        "eval/behavior/behavior_interface/coordinate_contract.py.admin600.current-20260913",
+        "eval/behavior/behavior_interface/robot_variant.py.current-20260913",
+        "eval/robodojo/robodojo_evaluator/validation/trajectory-viewer/all-tools.png",
+    ):
+        assert not (ROOT / removed_doc).exists(), f"stale audit/log file present: {removed_doc}"
 
     for name in expected:
         dep_dir = harness / name / "dependencies"
@@ -117,8 +133,11 @@ def test_r1_pro_statefix_manifest_and_prompts():
 
 def test_open_source_hygiene_no_lab_leaks():
     pat = re.compile(
-        r"/mnt/[a-z0-9_]*nfs|/home/(?!user\b|ubuntu\b|runner\b)[a-z][a-z0-9_-]{1,24}/|"
-        r"/share/project|/var/tmp/(?:q38|fullmix|robocasa|hexashell)|"
+        r"/mnt/[a-z0-9_]*nfs|nas[_-]nfs|/home/(?!user\b|ubuntu\b|runner\b)[a-z][a-z0-9_-]{1,24}/|"
+        r"/share/project|/var/tmp/(?:q38|fullmix|robocasa|hexashell)|user-1002|gpu5-2026|"
+        r"11-0[1-9] user|11-0[1-9] incident|robogeo/|RoboUI|experimental_gpu|"
+        r"admin ?600|admin-only|robodojo_demo_align|validation_results/gpu5|"
+        r"""\bor\s+['"]bince['"]|"""
         r"[A-Za-z]:\\Users\\|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+|"
         r"10\.\d+\.\d+\.\d+:\d+|192\.168\.\d+\.\d+:\d+"
     )
@@ -144,6 +163,10 @@ def test_open_source_hygiene_no_lab_leaks():
             if pat.search(txt):
                 hits.append(rel)
     assert not hits, f"Found lab/machine path leaks in: {hits}"
+
+    lock = json.loads((ROOT / "assets.lock.json").read_text())
+    lock_groups = {row["group"] for row in lock["files"]}
+    assert "validation" not in lock_groups and "reference" not in lock_groups, f"Legacy lock groups present: {lock_groups}"
 
 
 def test_third_party_submodules_layout_and_no_hexashell_submodule():

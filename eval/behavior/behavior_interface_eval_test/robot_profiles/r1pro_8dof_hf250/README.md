@@ -52,7 +52,7 @@ path. Include `official_rgbd_wrapper.py` for manual challenge inspection.
 The installer never modifies the shared evaluator data root. Live Kit
 processes keep inotify watchers on every loaded asset directory, and rewriting
 `models/r1pro` underneath them made nine official evaluators abort in the same
-second on 2026-09-14 (`unlock() called by non-owning thread`). Instead
+second (`unlock() called by non-owning thread`). Instead
 `install.py --data-root <root>` prints an immutable sibling root
 `<root>__r1pro-<content digest>` whose entries are symlinks into `<root>`
 except for a private copy of this profile at `models/r1pro`; the launcher

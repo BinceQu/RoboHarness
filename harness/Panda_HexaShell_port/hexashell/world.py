@@ -18,7 +18,7 @@ TABLE_X = (-0.70, 0.70)
 TABLE_Y = (-0.60, 0.50)
 
 #: Each arm's base on the table: position and heading (rotation about world z, radians).
-#: Checked with bench/fit_bases.py on 169 recorded readings (2026-10-23): the chain then matches
+#: Fitted against recorded simulator readings so the kinematic chain matches
 #: the reported link6 poses within 0.01 mm and 0.001 degrees.
 ARM_BASES = {
     "left": ((-0.30, -0.45, 0.765), 1.5710982518),

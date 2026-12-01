@@ -139,14 +139,14 @@ def their_recent_start(window_s: float = STARTING_S) -> list:
     return recent
 
 
-# 11-01 user: "squeeze" GPUs that are not loading and have room. Squeeze mode keeps the
+# Squeeze mode shares GPUs that are not currently loading and have headroom, keeping the
 # 15-minute no-start window (worlds may still be loading) and the 3 GiB floor + watchdog, but
 # reserves SQUEEZE_GIB instead of a whole BEHAVIOR world on top of our need.
 SQUEEZE_GIB = 3.0
 
 
-# 11-02 incident: three launchers checked GPU 0 in the same second, each saw the same 9.2 GiB headroom and
-# all three started there. Launches now hold a host-wide lock while checking, and each launch reserves its
+# Hold a host-wide lock during GPU admission and reserve memory per launch so concurrent launchers
+# cannot over-subscribe the same GPU before Kit finishes allocating:
 # need until its unit has allocated it (Kit texture compression can stall GPU growth for minutes, so the
 # growth check alone does not see a loading run).
 LOCK = Path('/dev/shm/rdhint_launch.lock')
@@ -184,7 +184,7 @@ def reserve(unit: str, gpu: int, need_gib: float) -> None:
 def loading_count(window_s: float = 30 * 60) -> int:
     """My launches from the last 30 min: their RAM is still growing (checked against MemAvailable)."""
     now = time.time()
-    # Ended runs (stopped for low RAM, failed loads) no longer grow (11-03 05:48: a stopped run kept 5 launches waiting).
+    # Ended runs (stopped for low RAM or failed loads) no longer grow memory.
     return sum(now - r['at'] < window_s and (now - r['at'] < 300 or _still_loading(r['unit'])) for r in _reservations())
 
 
@@ -217,8 +217,7 @@ def pending_gib(state: dict) -> dict:
         if now - r['at'] >= RESERVE_S:
             continue
         if now - r['at'] > 300 and not _unit_active(r['unit']):
-            # The run ended (failed load, unstable scene): it allocates nothing more. Its 6 GiB kept
-            # GPU 4 closed for 90 min (11-02 19:44, fastenscrews-0 and playstackingtoy-0 gone).
+            # The run has already exited (failed load or unstable scene), so release its reservation.
             continue
         units = state.get(r['gpu'], {}).get('units', {})
         used = sum(mib for u, mib in units.items() if u in _unit_names(r['unit'])) / 1024
@@ -271,8 +270,7 @@ def best_gpu(need_gib: float, gpus=(0, 1, 2, 3, 4), squeeze: bool = True) -> tup
     state = gpu_state()
     reasons = []
     growing = set()
-    # Handed-over GPUs need no growth sample: try them first, so a launch there does not wait behind
-    # 90 s samples of the shared GPUs under the host lock (11-02: GPU 3 sat empty for 10 min).
+    # Dedicated GPUs need no growth sample: try them first before sampling shared GPUs under the host lock.
     for gpu in sorted((g for g in gpus if g in dedicated()), key=lambda g: -state.get(g, {}).get('free_gib', 0)):
         ok, why = can_launch(gpu, need_gib, state, squeeze)
         if ok:
@@ -281,7 +279,7 @@ def best_gpu(need_gib: float, gpus=(0, 1, 2, 3, 4), squeeze: bool = True) -> tup
     gpus = tuple(g for g in gpus if g not in dedicated()) or ()
     if not gpus:
         return None, '; '.join(reasons[:3])
-    if squeeze:  # 11-01 user: check that no BEHAVIOR simulation is starting on a free GPU
+    if squeeze:  # verify no other simulation is starting on a shared GPU
         shared = [g for g in gpus if g not in dedicated()]
         if shared:
             time.sleep(GROWTH_SAMPLE_S)

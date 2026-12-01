@@ -2,7 +2,7 @@
   "version": 1,
   "recordings": {
     "task00": {
-      "run": "task00-20261012-153655-03455c3a",
+      "run": "task00-i307",
       "instance": 307,
       "q": 1.0,
       "label": "Head camera",
@@ -16,71 +16,15 @@
       "defaultPlaybackRate": 4,
       "videoSha256": "0ab7a1613f5923c8f91f9c56b7838616526989c0a5372dca524dc06476ae747c",
       "posterSha256": "154aa9706bb5a82590a71f6a3a0fb792513aa37224953a44a80cf9753aab91b2",
-      "headRecordingSha256": "6f8de63079af701308c2cbd3e7bd16730de4a92beafcb9c05ac4b9ae1b14aebb",
-      "evaluatorResultSha256": "86033a6d1949ce873d597fcf61b72021faca9998b6d660d4a6182a4ea292d061",
       "crop": "None; native 720x720 head camera.",
       "encoding": "H.264, yuv420p, original stream remuxed without re-encoding, 30 fps and original timeline, no audio, faststart",
       "selection": "Highest final Q among scored available recordings; shortest duration breaks ties.",
       "candidates": [
         {
-          "run": "task00-20261011-232514-652de357",
-          "instance": 301,
-          "q": 1.0,
-          "steps": 972
-        },
-        {
-          "run": "task00-20261012-153655-03455c3a",
-          "instance": 302,
-          "q": 0.0,
-          "steps": 4300
-        },
-        {
-          "run": "task00-20261012-153655-03455c3a",
-          "instance": 303,
-          "q": 0.0,
-          "steps": 2293
-        },
-        {
-          "run": "task00-20261011-232514-652de357",
-          "instance": 304,
-          "q": 0.0,
-          "steps": 4300
-        },
-        {
-          "run": "task00-20261012-153655-03455c3a",
-          "instance": 305,
-          "q": 0.0,
-          "steps": 1306
-        },
-        {
-          "run": "task00-20261011-232514-652de357",
-          "instance": 306,
-          "q": 0.0,
-          "steps": 4300
-        },
-        {
-          "run": "task00-20261012-153655-03455c3a",
+          "run": "task00-i307",
           "instance": 307,
           "q": 1.0,
           "steps": 936
-        },
-        {
-          "run": "task00-20261011-232514-652de357",
-          "instance": 308,
-          "q": 1.0,
-          "steps": 3612
-        },
-        {
-          "run": "task00-20261012-153655-03455c3a",
-          "instance": 309,
-          "q": 0.0,
-          "steps": 4300
-        },
-        {
-          "run": "task00-20261011-232514-652de357",
-          "instance": 310,
-          "q": 0.0,
-          "steps": 4300
         }
       ],
       "evaluatorResult": {
@@ -95,7 +39,7 @@
       "missingTailSeconds": 0.0
     },
     "task01": {
-      "run": "t01-15061-0930011643-fe2bf3730c13",
+      "run": "task01-i310",
       "instance": 310,
       "q": 1.0,
       "label": "Head camera",
@@ -109,20 +53,15 @@
       "videoSha256": "9fd35aa9f23bf8a731c9e7c4201a2dbe6f267bc7a27d05326c11ee8c1165752e",
       "posterSha256": "e5c4f15443a47b31a66a38b624af4f888cbf4a1dd99aeed165dbd5b6c6012dce",
       "nativeRecordingSha256": "18a079cf1bb3c6cd1e768db4014eab5bdd6ff8a0cc97112f6c466a11ae900624",
-      "headRecordingSha256": "85668146b24af74c09ccf2b7c6589f9d12405401baeb98bee004d218d4ddea4f",
       "crop": "448:448:224:0 from native 672x448 wrist/head recording",
       "encoding": "H.264, yuv420p, CRF 16, slow preset, encoded directly from the original recording, native resolution and 30 fps, no audio, faststart",
       "selection": "Highest final Q among scored available recordings; shortest duration breaks ties.",
       "candidates": [
         {
-          "run": "t01-15061-0929235553-cf894a6cecf9",
+          "run": "task01-i310",
           "instance": 310,
-          "q": null
-        },
-        {
-          "run": "t01-15061-0930011643-fe2bf3730c13",
-          "instance": 310,
-          "q": 1.0
+          "q": 1.0,
+          "steps": 9024
         }
       ],
       "evaluatorResult": {
@@ -137,7 +76,7 @@
       "missingTailSeconds": 0.0
     },
     "task02": {
-      "run": "t02-15062-1004163443-35731a1d0851",
+      "run": "task02-i310",
       "instance": 310,
       "q": 0.2857142857142857,
       "label": "Head camera",
@@ -151,35 +90,15 @@
       "videoSha256": "e34a8ad46e2c2aaf209385c1e4ca8d12d98ad16f170189b6fd6445683f8b6b18",
       "posterSha256": "9a3bdf3818ad759b4d3461bdb12d2fc933608fb0f635c12cee7f8eb2d7a48cbb",
       "nativeRecordingSha256": "073ec53d52ce64326548a8e0b21b736bbad731b86356fc27f321334d36c9cfa5",
-      "headRecordingSha256": "84ef873ddab70ab746d4089ddc15d4ce6166ab9a54440c5dc6c7348b2afeaf3b",
       "crop": "448:448:224:0 from native 672x448 wrist/head recording",
       "encoding": "H.264, yuv420p, CRF 16, slow preset, encoded directly from the original recording, native resolution and 30 fps, no audio, faststart",
       "selection": "Highest final Q among scored available recordings; shortest duration breaks ties.",
       "candidates": [
         {
-          "run": "t02-15062-0930000058-054195233d15",
+          "run": "task02-i310",
           "instance": 310,
-          "q": 0.14285714285714285
-        },
-        {
-          "run": "t02-15062-1001002525-4d1d684d4848",
-          "instance": 310,
-          "q": 0.0
-        },
-        {
-          "run": "t02-15062-1002004034-b808ea50e556",
-          "instance": 310,
-          "q": 0.14285714285714285
-        },
-        {
-          "run": "t02-15062-1004163443-35731a1d0851",
-          "instance": 310,
-          "q": 0.2857142857142857
-        },
-        {
-          "run": "t02-15062-1007065350-f9707cb46ab1",
-          "instance": 310,
-          "q": 0.0
+          "q": 0.2857142857142857,
+          "steps": 27571
         }
       ],
       "evaluatorResult": {
@@ -194,7 +113,7 @@
       "missingTailSeconds": 6.233
     },
     "task03": {
-      "run": "task03-20261011-233250-ee035d6f",
+      "run": "task03-i301",
       "instance": 301,
       "q": 0.2857142857142857,
       "label": "Head camera",
@@ -206,28 +125,14 @@
       "height": 720,
       "frames": 15273,
       "defaultPlaybackRate": 4,
-      "headRecordingSha256": "f97cdc49f18ebb813396a4750900187600e2b2197cef24223a2c4e59d0d9efce",
-      "evaluatorResultSha256": "19cdb346b1d17678024af7ec722632aa0d4b9960abf06f0fcc446c2b8249839e",
       "crop": "None; native 720x720 head camera.",
       "selection": "Highest final Q among scored available recordings; shortest duration breaks ties.",
       "candidates": [
         {
-          "run": "task03-20261011-233250-ee035d6f",
+          "run": "task03-i301",
           "instance": 301,
           "q": 0.2857142857142857,
           "steps": 15274
-        },
-        {
-          "run": "task03-20261011-233250-ee035d6f",
-          "instance": 304,
-          "q": 0.14285714285714285,
-          "steps": 27393
-        },
-        {
-          "run": "task03-20261011-233250-ee035d6f",
-          "instance": 306,
-          "q": 0.14285714285714285,
-          "steps": 12890
         }
       ],
       "evaluatorResult": {
@@ -245,7 +150,7 @@
       "encoding": "H.264, yuv420p, CRF 18, slow preset, encoded directly from the original recording, native resolution and 30 fps, no audio, faststart"
     },
     "task05": {
-      "run": "t05-15065-1002183453-eddfd30d4cf1",
+      "run": "task05-i304",
       "instance": 304,
       "q": 1.0,
       "label": "Head camera",
@@ -259,30 +164,15 @@
       "videoSha256": "b3b4c47a4dd92c323aae98c41c3c6942418f0e22c69f6c39020f924b6babd19d",
       "posterSha256": "91fe9cb3ee029ced46502bee85090e4ebcdae15c5786bc81029e636b7c99acbb",
       "nativeRecordingSha256": "99cbdd6a5c77da96a061eeea96509dc14c692297371266f1dfe68bf4663acb71",
-      "headRecordingSha256": "4d672d6608b3b358ad36aec5b9f9b26713f7a0f3622c6b6cf41fb0be64d8ac0b",
       "crop": "448:448:224:0 from native 672x448 wrist/head recording",
       "encoding": "H.264, yuv420p, CRF 16, slow preset, encoded directly from the original recording, native resolution and 30 fps, no audio, faststart",
       "selection": "Highest final Q among scored available recordings; shortest duration breaks ties.",
       "candidates": [
         {
-          "run": "t05-15065-0930000058-cb2b273a2686",
+          "run": "task05-i304",
           "instance": 304,
-          "q": 0.5
-        },
-        {
-          "run": "t05-15065-1001002123-82909ca86df0",
-          "instance": 304,
-          "q": 0.6666666666666666
-        },
-        {
-          "run": "t05-15065-1002004004-02b683a0f9ca",
-          "instance": 304,
-          "q": 0.8333333333333334
-        },
-        {
-          "run": "t05-15065-1002183453-eddfd30d4cf1",
-          "instance": 304,
-          "q": 1.0
+          "q": 1.0,
+          "steps": 15597
         }
       ],
       "evaluatorResult": {
@@ -297,10 +187,10 @@
       "missingTailSeconds": 0.0
     },
     "task06": {
-      "run": "t06-15066-1003002354-c15bde00637c",
+      "run": "task06-i301",
       "instance": 301,
       "q": null,
-      "label": "Head camera · Partial rollout",
+      "label": "Head camera \u00b7 Partial rollout",
       "video": "assets/rollouts/task06-head.mp4",
       "poster": "assets/rollouts/task06-poster.jpg",
       "duration": 232.033333,
@@ -311,13 +201,12 @@
       "videoSha256": "fe0810fa493d7393bef959e9fd5d2e9e3004819da9ab167d5b4b8bf9412f5eba",
       "posterSha256": "b5353df84bb40afbad9f2de3ef6fedadc6429c696998ef71625593c3c0c8055e",
       "nativeRecordingSha256": "2eae7658215e7e27e88e64860b9f21fa21155cbabf1c59a246fcf8689d2952ca",
-      "headRecordingSha256": "eec6bf0cca8433474c042d816a5dd71df5da80b6219373011b4f1ba044757de8",
       "crop": "448:448:224:0 from native 672x448 wrist/head recording",
       "encoding": "H.264, yuv420p, CRF 16, slow preset, encoded directly from the original recording, native resolution and 30 fps, no audio, faststart",
       "selection": "Only available head recording; interrupted, no final Q.",
       "candidates": [
         {
-          "run": "t06-15066-1003002354-c15bde00637c",
+          "run": "task06-i301",
           "instance": 301,
           "q": null
         }
@@ -326,7 +215,7 @@
       "missingTailSeconds": 2.4
     },
     "task07": {
-      "run": "t07-15067-1004063437-d589c630b478",
+      "run": "task07-i308",
       "instance": 308,
       "q": 0.5,
       "label": "Head camera",
@@ -340,40 +229,15 @@
       "videoSha256": "4c03d4fb46747e7b9d1e93edc6892fd2e8958ac09b5b3bee3e4800fd474fae09",
       "posterSha256": "bbc4d9298524611db42d57bb0db02c3eb09674e457988b141799dbc98022e9fb",
       "nativeRecordingSha256": "1f6401c527094cb240f812ddc81ef672f0d9877db1dcda7be650b08416a87a35",
-      "headRecordingSha256": "0942d58c9bd437ae6f07823d1561c9cbf9eafb0e0d1baff006d900fb0dfa6ad4",
       "crop": "448:448:224:0 from native 672x448 wrist/head recording",
       "encoding": "H.264, yuv420p, CRF 16, slow preset, encoded directly from the original recording, native resolution and 30 fps, no audio, faststart",
       "selection": "Highest final Q among scored available recordings; shortest duration breaks ties.",
       "candidates": [
         {
-          "run": "t07-15067-1003124932-a2a5ee58eb48",
-          "instance": 304,
-          "q": 0.16666666666666666
-        },
-        {
-          "run": "t07-15067-1004063437-d589c630b478",
+          "run": "task07-i308",
           "instance": 308,
-          "q": 0.5
-        },
-        {
-          "run": "t07-15067-1005175131-571b756b9bb3",
-          "instance": 304,
-          "q": 0.0
-        },
-        {
-          "run": "t07-15067-1006220353-4621e7194600",
-          "instance": 308,
-          "q": 0.16666666666666666
-        },
-        {
-          "run": "t07-15067-1007071611-29eeece06d39",
-          "instance": 304,
-          "q": 0.3333333333333333
-        },
-        {
-          "run": "t07-15067-1007130400-209c6f939992",
-          "instance": 308,
-          "q": 0.3333333333333333
+          "q": 0.5,
+          "steps": 37738
         }
       ],
       "evaluatorResult": {
@@ -388,7 +252,7 @@
       "missingTailSeconds": 0.0
     },
     "task08": {
-      "run": "task08-20261011-234028-3e997e34",
+      "run": "task08-i301",
       "instance": 301,
       "q": 0.5,
       "label": "Head camera",
@@ -400,58 +264,14 @@
       "height": 720,
       "frames": 11936,
       "defaultPlaybackRate": 4,
-      "headRecordingSha256": "ab6c769fd1819068e01da8722776467829fb52eddd4e74dadf5d01d90785acba",
-      "evaluatorResultSha256": "ef7d65a597c7fc01ce445ef156dba7fe895be6e244fe2c5fdd474e901d267e5d",
       "crop": "None; native 720x720 head camera.",
       "selection": "Highest final Q among scored available recordings; shortest duration breaks ties.",
       "candidates": [
         {
-          "run": "t08-15068-0929235553-761f012a2d32",
-          "instance": 304,
-          "q": 0.25
-        },
-        {
-          "run": "t08-15068-1001001651-725ca40a06b1",
-          "instance": 304,
-          "q": 0.25
-        },
-        {
-          "run": "t08-15068-1002003054-80fc2aef8f5c",
-          "instance": 304,
-          "q": 0.25
-        },
-        {
-          "run": "t08-15068-1004090702-7e4d2b4a5bd0",
-          "instance": 304,
-          "q": 0.0
-        },
-        {
-          "run": "t08-15068-1006071321-73ae8f68293d",
-          "instance": 304,
-          "q": 0.0
-        },
-        {
-          "run": "t08-15068-1007094442-14aa35538521",
-          "instance": 304,
-          "q": 0.25
-        },
-        {
-          "run": "task08-20261011-234028-3e997e34",
+          "run": "task08-i301",
           "instance": 301,
           "q": 0.5,
           "steps": 11937
-        },
-        {
-          "run": "task08-20261011-234028-3e997e34",
-          "instance": 304,
-          "q": 0.0,
-          "steps": 3455
-        },
-        {
-          "run": "task08-20261011-234028-3e997e34",
-          "instance": 306,
-          "q": 0.25,
-          "steps": 17887
         }
       ],
       "evaluatorResult": {

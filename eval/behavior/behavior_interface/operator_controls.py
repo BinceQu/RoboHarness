@@ -16,7 +16,7 @@ from official_eval_harness.reuse import read_live_marker, read_proc_cmdline, rea
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-EVAL_RUNS_ROOT = REPO_ROOT / "experimental_gpu3_interface" / "eval_runs"
+EVAL_RUNS_ROOT = REPO_ROOT / "runs" / "eval_runs"
 
 _AGENT_CMDLINE = (
     "embodied_claude_code",

@@ -52,14 +52,14 @@ _CROSS_THICKNESS_PX = 1
 def default_monitor_root() -> str:
     """监视记录根目录。默认放本机 /tmp。
 
-    仓库在 NFS 上。九路同时 session_begin 时，把 session.json fsync 到
-    那块盘会超过控制器的 5 秒超时，会话时钟建不起来，Claude 也就不会开工。
-    BEHAVIOR_AGENT_MONITOR_ROOT 仍可把目录指回别处。
+    Store session state on local /tmp rather than a shared filesystem so concurrent
+    session_begin fsync calls do not exceed controller timeouts.
+    BEHAVIOR_AGENT_MONITOR_ROOT can still override the directory.
     """
     env = os.environ.get("BEHAVIOR_AGENT_MONITOR_ROOT", "").strip()
     if env:
         return os.path.abspath(os.path.expanduser(env))
-    user = os.environ.get("USER") or "bince"
+    user = os.environ.get("USER") or "user"
     port = os.environ.get("BEHAVIOR_EVAL_TEST_PORT") or os.environ.get("PORT") or "shared"
     return f"/tmp/behavior_agent_monitor_{user}_p{port}"
 

@@ -32,7 +32,7 @@ _SYNCHRONOUS_RENDER_ARGS = (
     "--/plugins/carb.tasking.plugin/stuckCheckSeconds=0",
     # These settings disable extension and MDL reload only. OmniClient still
     # installs texture watches: a byte-identical JPEG mtime change reproduced
-    # the carb.assets mutex abort on 2026-09-30. main() additionally applies
+    # the carb.assets mutex abort. main() additionally applies
     # the exact-binary native subscription workaround before Kit startup.
     "--/app/extensions/fsWatcherEnabled=false",
     "--/app/material/disableMdlReload=true",

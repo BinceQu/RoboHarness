@@ -5736,7 +5736,7 @@ def _task_switch_appdata_base(base_env: Dict[str, str], port: int) -> str:
     base = (
         base_env.get("INTERFACE_TASK_SWITCH_APPDATA_BASE")
         or base_env.get("OMNIGIBSON_APPDATA_PATH")
-        or f"/tmp/og_appdata_{base_env.get('USER') or 'bince'}_interface_{port}"
+        or f"/tmp/og_appdata_{base_env.get('USER') or 'user'}_interface_{port}"
     )
     marker = f"{os.sep}task_switch_retries{os.sep}"
     if marker in base:
@@ -5818,7 +5818,7 @@ def _enforce_fixed_gpu_for_port(port: int) -> None:
         enforce_fixed_gpu_environment(port)
     except ValueError as exc:
         raise SystemExit(f"[server] GPU ownership validation failed: {exc}") from exc
-    user = os.environ.get("USER") or "bince"
+    user = os.environ.get("USER") or "user"
     os.environ.setdefault("OMNIGIBSON_APPDATA_PATH", f"/var/tmp/og_appdata_{user}_interface_{port}_gpu{gpu}")
 
 

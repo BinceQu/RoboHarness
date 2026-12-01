@@ -55,7 +55,7 @@ try:
     # 下面函数内的 from ... import 会继续拿到旧的限速/净空实现。必须手动刷新。
     _forward_guard_mod = importlib.reload(_forward_guard_mod)
 except (PermissionError, OSError):
-    _forward_guard_mod = None  # admin-only file in NFS; ignore at startup time
+    _forward_guard_mod = None  # optional guard module unavailable at startup
 
 from behavior_interface.skills import register_skill
 

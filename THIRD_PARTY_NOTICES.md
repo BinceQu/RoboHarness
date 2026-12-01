@@ -18,11 +18,9 @@
   Optional RTAB-Map is fetched from the commit and archive hash in
   `eval/behavior/behavior_interface/rtabmap_slam/upstream.lock` under BSD-3-Clause;
   the archived task runner disables the spatial map.
-- The project page and READMEs include the figures and wordmark from the supplied
-  `roboharness.zip` archive. Original PDFs and web renders are in `docs/assets/`;
-  `sources.json` records their
-  provenance and checksums. Depicted scene assets and third-party model or
-  product marks retain their respective terms and ownership.
+- Project page and README figures and wordmarks live under `docs/assets/`.
+  Depicted scene assets and third-party model or product marks retain their
+  respective terms and ownership.
 - `harness/Panda_HexaShell_port/` and `eval/robocasa_hexashell/hexashell_evaluator/native_vendor/`
   bundle Apache-2.0 licensed components derived from
   [HexaFuture/HexaShell](https://github.com/HexaFuture/HexaShell) (commit `e0190ddb`) so RoboCasa

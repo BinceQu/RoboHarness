@@ -263,69 +263,11 @@
       "source": "finaltest_base"
     }
   ],
-  "validated_overlays": {
-    "align_blocks": {
-      "baseline_mean": 0.0,
-      "new_mean": 1.0,
-      "evidence": "URA FlashNext FP8 instance 0, Codex-adapted prompt"
-    },
-    "cover_blocks": {
-      "baseline_mean": 0.35,
-      "new_mean": 1.0,
-      "evidence": "URA FlashNext FP8 instance 0, 2 completed full-score cases"
-    },
-    "press_by_number": {
-      "baseline_mean": 0.0,
-      "new_mean": 1.0,
-      "evidence": "URA FlashNext FP8 instance 0, 2 completed full-score cases"
-    },
-    "general_pickup": {
-      "baseline_mean": 0.3333333333333333,
-      "new_mean": 1.0,
-      "evidence": "Harness V2 validation, 3 seeds"
-    },
-    "put_bottles_into_dustbin": {
-      "baseline_mean": 0.2,
-      "new_mean": 0.25,
-      "evidence": "Harness V2 validation, 3 seeds"
-    },
-    "pour_balls_into_vase": {
-      "baseline_mean": 0.3333333333333333,
-      "new_mean": 0.6666666666666666,
-      "evidence": "Harness V2 validation, 3 seeds"
-    },
-    "stack_blocks_by_language": {
-      "baseline_mean": 0.3333333333333333,
-      "new_mean": 0.4666666666666667,
-      "evidence": "Harness V2 validation, 3 seeds"
-    },
-    "build_tower": {
-      "baseline_mean": 0.03333333333333333,
-      "new_mean": 0.2,
-      "evidence": "Harness V2 validation, 3 seeds"
-    },
-    "arrange_largest_number": {
-      "baseline_mean": 0.43333333333333335,
-      "new_mean": 0.5666666666666667,
-      "evidence": "Harness V2 validation, 3 seeds"
-    },
-    "push_T": {
-      "baseline_mean": 0.0,
-      "new_mean": 0.3333333333333333,
-      "evidence": "Harness V2 validation, 3 seeds"
-    },
-    "fold_clothes": {
-      "baseline_mean": 0.0,
-      "new_mean": 0.06666666666666667,
-      "evidence": "Harness V2 validation, 3 seeds"
-    }
-  },
   "unvalidated_candidates_not_selected": [
     "classify_objects",
     "play_Xylophone",
     "swap_T"
   ],
-  "selection_rule": "Use the finaltest prompt as the base and apply only overlays with a completed three-instance or documented canary validation gate. Scores are provenance metadata, not recomputed here.",
   "reported_score": 0.3095,
   "score_reference": "user-designated monitor score for this prompt/harness release",
   "workspace_prompt_link": "harness/ARX_X5_Agent-dev/prompts -> ../../prompt/ARX_X5_Agent-dev"

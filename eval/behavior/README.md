@@ -9,11 +9,10 @@ entrypoint adds GPU mapping, host resource limits and operator episode control.
 The evaluation entrypoint selects the strict `official_v2` tool registry.
 `official_idle_step_gate` pauses evaluator ticks while the model is thinking.
 `official_eval_harness` retains the shared session guard and metadata helpers;
-the release orchestration is in `../runner`, with a single `../../run.sh` entry.
+the full-paper BEHAVIOR-V2 reproduction runner is in `../behavior_r1pro/`.
 
 The agent receives RGB, depth, proprioception, camera-relative pose and task
 identity. BDDL scores are kept in the evaluator/display path. The custom
 R1Pro profile is under `behavior_interface_eval_test/robot_profiles`.
 
-Use the root runner to create a complete stack. Historical machine-specific
-launch scripts are deliberately excluded from this release.
+Use `eval/behavior_r1pro/run_case.py` or `eval/behavior_r1pro/run_campaign.py` to launch evaluation episodes. The archived V1 runner (`./run.sh`) lives on the `v1` branch.

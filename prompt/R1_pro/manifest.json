@@ -223,10 +223,7 @@
       "base_monitor_port": 16100,
       "base_policy_port": 17100,
       "source_sha256": "206fb2452f46bb34d273ea9bfb3b49cc309ae16c6bed6fd06da61513b7d1f593",
-      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d",
-      "official_q": 1.0,
-      "official_steps": 1150,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d"
     },
     {
       "order": 2,
@@ -244,10 +241,7 @@
       "base_monitor_port": 16101,
       "base_policy_port": 17101,
       "source_sha256": "ecaa0bd65dcfbf28dceae8e6fdccc38297a2e2a6a655d54cbfaa2a6e0a7ed9b3",
-      "rendered_user_message_sha256": "f8b39da9130ddf3a8cf786f1dde653875856dc279b38b686ad515904a5f3e6b2",
-      "official_q": 1.0,
-      "official_steps": 1117,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "f8b39da9130ddf3a8cf786f1dde653875856dc279b38b686ad515904a5f3e6b2"
     },
     {
       "order": 3,
@@ -265,10 +259,7 @@
       "base_monitor_port": 16102,
       "base_policy_port": 17102,
       "source_sha256": "ecaa0bd65dcfbf28dceae8e6fdccc38297a2e2a6a655d54cbfaa2a6e0a7ed9b3",
-      "rendered_user_message_sha256": "21a32b2bd21b834532eb9fa6a7a2fd44e01e8c40a721bd902db7349b728169c4",
-      "official_q": 0.0,
-      "official_steps": 4299,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "21a32b2bd21b834532eb9fa6a7a2fd44e01e8c40a721bd902db7349b728169c4"
     },
     {
       "order": 4,
@@ -286,10 +277,7 @@
       "base_monitor_port": 16103,
       "base_policy_port": 17103,
       "source_sha256": "ecaa0bd65dcfbf28dceae8e6fdccc38297a2e2a6a655d54cbfaa2a6e0a7ed9b3",
-      "rendered_user_message_sha256": "7c90c91fef7ba86e9492e32cf677783741e760c00c4a7858f8f6426434dc3ac8",
-      "official_q": 1.0,
-      "official_steps": 2050,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "7c90c91fef7ba86e9492e32cf677783741e760c00c4a7858f8f6426434dc3ac8"
     },
     {
       "order": 5,
@@ -307,10 +295,7 @@
       "base_monitor_port": 16104,
       "base_policy_port": 17104,
       "source_sha256": "ecaa0bd65dcfbf28dceae8e6fdccc38297a2e2a6a655d54cbfaa2a6e0a7ed9b3",
-      "rendered_user_message_sha256": "5bae43d3058597ab4c11e3c81a5ce0171833f07c9c465c99a289f303f3564766",
-      "official_q": 1.0,
-      "official_steps": 2091,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "5bae43d3058597ab4c11e3c81a5ce0171833f07c9c465c99a289f303f3564766"
     },
     {
       "order": 6,
@@ -328,10 +313,7 @@
       "base_monitor_port": 16105,
       "base_policy_port": 17105,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b",
-      "official_q": 0.0,
-      "official_steps": 10535,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b"
     },
     {
       "order": 7,
@@ -349,10 +331,7 @@
       "base_monitor_port": 16106,
       "base_policy_port": 17106,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "eb8db9a2a44481ba6998162b307d915db32423ee965c63c23ba31a49d8e8f43b",
-      "official_q": 0.6666666666666666,
-      "official_steps": 10535,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "eb8db9a2a44481ba6998162b307d915db32423ee965c63c23ba31a49d8e8f43b"
     },
     {
       "order": 8,
@@ -370,10 +349,7 @@
       "base_monitor_port": 16107,
       "base_policy_port": 17107,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "b07e2b3743d0cb2dd05276d810fa029fd8069587742482a00ae8451bc0d4acb8",
-      "official_q": 0.6666666666666666,
-      "official_steps": 10535,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "b07e2b3743d0cb2dd05276d810fa029fd8069587742482a00ae8451bc0d4acb8"
     },
     {
       "order": 9,
@@ -391,10 +367,7 @@
       "base_monitor_port": 16108,
       "base_policy_port": 17108,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "f6b519d3e142da0c16e97e379d68371af7cda77549e4fe5fe4c080d79ae7a4f9",
-      "official_q": 1.0,
-      "official_steps": 6059,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "f6b519d3e142da0c16e97e379d68371af7cda77549e4fe5fe4c080d79ae7a4f9"
     },
     {
       "order": 10,
@@ -412,10 +385,7 @@
       "base_monitor_port": 16109,
       "base_policy_port": 17109,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "79e027ac81498c62f43b78df219eff5282a7fc83432b180ef3a44cdbbbaeede7",
-      "official_q": 1.0,
-      "official_steps": 4639,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "79e027ac81498c62f43b78df219eff5282a7fc83432b180ef3a44cdbbbaeede7"
     },
     {
       "order": 11,
@@ -433,10 +403,7 @@
       "base_monitor_port": 16110,
       "base_policy_port": 17110,
       "source_sha256": "fc8e1be396ee218e173b11b749c5d32fb3761ef283321812bfda71d89fad21f6",
-      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80",
-      "official_q": 1.0,
-      "official_steps": 24389,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80"
     },
     {
       "order": 12,
@@ -454,10 +421,7 @@
       "base_monitor_port": 16111,
       "base_policy_port": 17111,
       "source_sha256": "6ee06b7a10daa16c5001f25260f04887493cd582f53ed835c0ed35f28fa0254e",
-      "rendered_user_message_sha256": "f97bda327c375f91977b9110d3b26f90353457161738be2e37e1f355b3374147",
-      "official_q": 0.7142857142857143,
-      "official_steps": 27664,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "f97bda327c375f91977b9110d3b26f90353457161738be2e37e1f355b3374147"
     },
     {
       "order": 13,
@@ -475,10 +439,7 @@
       "base_monitor_port": 16112,
       "base_policy_port": 17112,
       "source_sha256": "85ab4a115842339c6620744ef5e8bb9d84a4bcc771af4397f19dffe3c66db0d6",
-      "rendered_user_message_sha256": "bda3fb16c0079d85cdc6d2102e41b9be83dae86ebf6b5fa4033010b4620e7e65",
-      "official_q": 0.5714285714285714,
-      "official_steps": 27664,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "bda3fb16c0079d85cdc6d2102e41b9be83dae86ebf6b5fa4033010b4620e7e65"
     },
     {
       "order": 14,
@@ -496,10 +457,7 @@
       "base_monitor_port": 16113,
       "base_policy_port": 17113,
       "source_sha256": "85ab4a115842339c6620744ef5e8bb9d84a4bcc771af4397f19dffe3c66db0d6",
-      "rendered_user_message_sha256": "ae2dc61f2bf3b31073caf7be6013e9710faee8df4a4d47335530f8f92808df2c",
-      "official_q": 0.14285714285714285,
-      "official_steps": 27664,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "ae2dc61f2bf3b31073caf7be6013e9710faee8df4a4d47335530f8f92808df2c"
     },
     {
       "order": 15,
@@ -517,10 +475,7 @@
       "base_monitor_port": 16114,
       "base_policy_port": 17114,
       "source_sha256": "85ab4a115842339c6620744ef5e8bb9d84a4bcc771af4397f19dffe3c66db0d6",
-      "rendered_user_message_sha256": "ef8554399745dcf354a9ca01361205819daf364a6dab9762aa710ddc725cac0c",
-      "official_q": 0.5714285714285714,
-      "official_steps": 27664,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "ef8554399745dcf354a9ca01361205819daf364a6dab9762aa710ddc725cac0c"
     },
     {
       "order": 16,
@@ -538,10 +493,7 @@
       "base_monitor_port": 16115,
       "base_policy_port": 17115,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0"
     },
     {
       "order": 17,
@@ -559,10 +511,7 @@
       "base_monitor_port": 16116,
       "base_policy_port": 17116,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "36d8e128044021107e463d5ca7ca3af7f5eac3deecb181c216574819cb53b669",
-      "official_q": 0.14285714285714285,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "36d8e128044021107e463d5ca7ca3af7f5eac3deecb181c216574819cb53b669"
     },
     {
       "order": 18,
@@ -580,10 +529,7 @@
       "base_monitor_port": 16117,
       "base_policy_port": 17117,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "c94e12c9cc4cda0513245133535a1991fa135489d51e88b0b8a744a26a734318",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "c94e12c9cc4cda0513245133535a1991fa135489d51e88b0b8a744a26a734318"
     },
     {
       "order": 19,
@@ -601,10 +547,7 @@
       "base_monitor_port": 16118,
       "base_policy_port": 17118,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "1027e5985d9d1aa9dfdf3358646aab7489e38527286d24ef3f85a5a1f0ab109b",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "1027e5985d9d1aa9dfdf3358646aab7489e38527286d24ef3f85a5a1f0ab109b"
     },
     {
       "order": 20,
@@ -622,10 +565,7 @@
       "base_monitor_port": 16119,
       "base_policy_port": 17119,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "2d9bfddef44297af63771e3e80973bcbbee7dc6a37a424a1c85cc582c51b7fc0",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "2d9bfddef44297af63771e3e80973bcbbee7dc6a37a424a1c85cc582c51b7fc0"
     },
     {
       "order": 21,
@@ -643,10 +583,7 @@
       "base_monitor_port": 16125,
       "base_policy_port": 17125,
       "source_sha256": "25db77e02e1e0c7c765c419fa22574999fc57be845cddae616c0f22dc83f4fff",
-      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83",
-      "official_q": 0.8333333333333334,
-      "official_steps": 20343,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83"
     },
     {
       "order": 22,
@@ -664,10 +601,7 @@
       "base_monitor_port": 16126,
       "base_policy_port": 17126,
       "source_sha256": "25db77e02e1e0c7c765c419fa22574999fc57be845cddae616c0f22dc83f4fff",
-      "rendered_user_message_sha256": "9595ae5a0b7987be9652a3c58c7e6d045240db399992e280ef6115933772c347",
-      "official_q": 1.0,
-      "official_steps": 9220,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "9595ae5a0b7987be9652a3c58c7e6d045240db399992e280ef6115933772c347"
     },
     {
       "order": 23,
@@ -685,10 +619,7 @@
       "base_monitor_port": 16127,
       "base_policy_port": 17127,
       "source_sha256": "25db77e02e1e0c7c765c419fa22574999fc57be845cddae616c0f22dc83f4fff",
-      "rendered_user_message_sha256": "5bff0a974ee3f15c0f935343b1c366ce79927b1fd3ffb181e521bd04b42bfed6",
-      "official_q": 1.0,
-      "official_steps": 19264,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "5bff0a974ee3f15c0f935343b1c366ce79927b1fd3ffb181e521bd04b42bfed6"
     },
     {
       "order": 24,
@@ -706,10 +637,7 @@
       "base_monitor_port": 16128,
       "base_policy_port": 17128,
       "source_sha256": "cb698b1105f7e6028b33b6fc5ca9fe5e6528b3950c95351a1d7090132e710c4b",
-      "rendered_user_message_sha256": "43bd2ff28f71b05b4269a83112f9d9797c310854f0c210237651b02e50043ba0",
-      "official_q": 1.0,
-      "official_steps": 9643,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "43bd2ff28f71b05b4269a83112f9d9797c310854f0c210237651b02e50043ba0"
     },
     {
       "order": 25,
@@ -727,10 +655,7 @@
       "base_monitor_port": 16129,
       "base_policy_port": 17129,
       "source_sha256": "cb698b1105f7e6028b33b6fc5ca9fe5e6528b3950c95351a1d7090132e710c4b",
-      "rendered_user_message_sha256": "53042688816bd56688bd2755002533a2ab08c43ffa63765184aa9b4d0cf2d46a",
-      "official_q": 1.0,
-      "official_steps": 5439,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "53042688816bd56688bd2755002533a2ab08c43ffa63765184aa9b4d0cf2d46a"
     },
     {
       "order": 26,
@@ -748,10 +673,7 @@
       "base_monitor_port": 16130,
       "base_policy_port": 17130,
       "source_sha256": "625983041765177cfb0fe7427c1cba23b2c4503df171d4d768fbc4a34aea3eab",
-      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12",
-      "official_q": 1.0,
-      "official_steps": 12261,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12"
     },
     {
       "order": 27,
@@ -769,10 +691,7 @@
       "base_monitor_port": 16131,
       "base_policy_port": 17131,
       "source_sha256": "b5ec2bb4b4ef49da86058d5475504a6882a117b6b8633b44802bee56cdf84520",
-      "rendered_user_message_sha256": "8e274691a1a75d867454c30cdaad62c918721decc60b09e5223795e33518fb23",
-      "official_q": 0.0,
-      "official_steps": 15239,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "8e274691a1a75d867454c30cdaad62c918721decc60b09e5223795e33518fb23"
     },
     {
       "order": 28,
@@ -790,10 +709,7 @@
       "base_monitor_port": 16132,
       "base_policy_port": 17132,
       "source_sha256": "b5ec2bb4b4ef49da86058d5475504a6882a117b6b8633b44802bee56cdf84520",
-      "rendered_user_message_sha256": "8e274691a1a75d867454c30cdaad62c918721decc60b09e5223795e33518fb23",
-      "official_q": 1.0,
-      "official_steps": 12997,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "8e274691a1a75d867454c30cdaad62c918721decc60b09e5223795e33518fb23"
     },
     {
       "order": 29,
@@ -811,10 +727,7 @@
       "base_monitor_port": 16133,
       "base_policy_port": 17133,
       "source_sha256": "6df0ac887d1edf93c4d01b910089abf55849aa9e8bf1320b53fd6e08a50e1867",
-      "rendered_user_message_sha256": "6f24110c548ef4612d11070a3d6b37bf2a217ad598926231bd78927cad6df258",
-      "official_q": 0.0,
-      "official_steps": 15239,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "6f24110c548ef4612d11070a3d6b37bf2a217ad598926231bd78927cad6df258"
     },
     {
       "order": 30,
@@ -832,10 +745,7 @@
       "base_monitor_port": 16134,
       "base_policy_port": 17134,
       "source_sha256": "6df0ac887d1edf93c4d01b910089abf55849aa9e8bf1320b53fd6e08a50e1867",
-      "rendered_user_message_sha256": "6f24110c548ef4612d11070a3d6b37bf2a217ad598926231bd78927cad6df258",
-      "official_q": 0.0,
-      "official_steps": 15239,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "6f24110c548ef4612d11070a3d6b37bf2a217ad598926231bd78927cad6df258"
     },
     {
       "order": 31,
@@ -853,10 +763,7 @@
       "base_monitor_port": 16135,
       "base_policy_port": 17135,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 0.5,
-      "official_steps": 37781,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 32,
@@ -874,10 +781,7 @@
       "base_monitor_port": 16136,
       "base_policy_port": 17136,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 1.0,
-      "official_steps": 20105,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 33,
@@ -895,10 +799,7 @@
       "base_monitor_port": 16137,
       "base_policy_port": 17137,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 1.0,
-      "official_steps": 18735,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 34,
@@ -916,10 +817,7 @@
       "base_monitor_port": 16138,
       "base_policy_port": 17138,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 0.0,
-      "official_steps": 37781,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 35,
@@ -937,10 +835,7 @@
       "base_monitor_port": 16139,
       "base_policy_port": 17139,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 0.8333333333333334,
-      "official_steps": 37781,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 36,
@@ -958,10 +853,7 @@
       "base_monitor_port": 16140,
       "base_policy_port": 17140,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007",
-      "official_q": 0.0,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007"
     },
     {
       "order": 37,
@@ -979,10 +871,7 @@
       "base_monitor_port": 16141,
       "base_policy_port": 17141,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "8008b3952d0a23d590115105cdca65e4ccebe31d21725208321851b4133e1c4a",
-      "official_q": 0.25,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "8008b3952d0a23d590115105cdca65e4ccebe31d21725208321851b4133e1c4a"
     },
     {
       "order": 38,
@@ -1000,10 +889,7 @@
       "base_monitor_port": 16142,
       "base_policy_port": 17142,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "21383fc5d5ba5be74a9c3bbe4c58cc6bf46a29fa241d01c55156c8aa46e7575c",
-      "official_q": 0.25,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "21383fc5d5ba5be74a9c3bbe4c58cc6bf46a29fa241d01c55156c8aa46e7575c"
     },
     {
       "order": 39,
@@ -1021,10 +907,7 @@
       "base_monitor_port": 16143,
       "base_policy_port": 17143,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "1385d14dcaab37146cecc6605c59e78a8ddb906a76602d77b951ee2cf3ec149e",
-      "official_q": 0.25,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "1385d14dcaab37146cecc6605c59e78a8ddb906a76602d77b951ee2cf3ec149e"
     },
     {
       "order": 40,
@@ -1042,10 +925,7 @@
       "base_monitor_port": 16144,
       "base_policy_port": 17144,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "bcfe241ce2de5f6a1fe776b59adb7ad3d96c042d970d06e884121b2fd7db83a8",
-      "official_q": 0.25,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "bcfe241ce2de5f6a1fe776b59adb7ad3d96c042d970d06e884121b2fd7db83a8"
     },
     {
       "order": 41,
@@ -1063,10 +943,7 @@
       "base_monitor_port": 16145,
       "base_policy_port": 17145,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954",
-      "official_q": 0.3333333333333333,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954"
     },
     {
       "order": 42,
@@ -1084,10 +961,7 @@
       "base_monitor_port": 16146,
       "base_policy_port": 17146,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "f2cf55358278929473c9612adc6216b3935d789d68417f70b812fa666cdebbdf",
-      "official_q": 0.4444444444444444,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "f2cf55358278929473c9612adc6216b3935d789d68417f70b812fa666cdebbdf"
     },
     {
       "order": 43,
@@ -1105,10 +979,7 @@
       "base_monitor_port": 16147,
       "base_policy_port": 17147,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "2a0a6e75faf3fa7e3d11d06fdb9a3f04e347fb060a4eff13e705cbdb9cb39c1c",
-      "official_q": 0.2222222222222222,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "2a0a6e75faf3fa7e3d11d06fdb9a3f04e347fb060a4eff13e705cbdb9cb39c1c"
     },
     {
       "order": 44,
@@ -1126,10 +997,7 @@
       "base_monitor_port": 16148,
       "base_policy_port": 17148,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "79a149c79ee3cb213e2d22f0ce988998cdb9ef64ee59eae004891278d9ef264d",
-      "official_q": 0.4444444444444444,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "79a149c79ee3cb213e2d22f0ce988998cdb9ef64ee59eae004891278d9ef264d"
     },
     {
       "order": 45,
@@ -1147,10 +1015,7 @@
       "base_monitor_port": 16149,
       "base_policy_port": 17149,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "cc2f1ea7d5f8ba7e3372713e469dd87b868a7d66a564498394f4887d3c648d5e",
-      "official_q": 0.6666666666666666,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "cc2f1ea7d5f8ba7e3372713e469dd87b868a7d66a564498394f4887d3c648d5e"
     }
   ],
   "cases_ckpt317_xhigh_256k_301": [
@@ -1170,10 +1035,7 @@
       "base_monitor_port": 16100,
       "base_policy_port": 17100,
       "source_sha256": "206fb2452f46bb34d273ea9bfb3b49cc309ae16c6bed6fd06da61513b7d1f593",
-      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d",
-      "official_q": 1.0,
-      "official_steps": 928,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d"
     },
     {
       "order": 2,
@@ -1191,10 +1053,7 @@
       "base_monitor_port": 16101,
       "base_policy_port": 17101,
       "source_sha256": "206fb2452f46bb34d273ea9bfb3b49cc309ae16c6bed6fd06da61513b7d1f593",
-      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d",
-      "official_q": 0.0,
-      "official_steps": 4299,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d"
     },
     {
       "order": 3,
@@ -1212,10 +1071,7 @@
       "base_monitor_port": 16102,
       "base_policy_port": 17102,
       "source_sha256": "206fb2452f46bb34d273ea9bfb3b49cc309ae16c6bed6fd06da61513b7d1f593",
-      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d",
-      "official_q": 1.0,
-      "official_steps": 948,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d"
     },
     {
       "order": 4,
@@ -1233,10 +1089,7 @@
       "base_monitor_port": 16103,
       "base_policy_port": 17103,
       "source_sha256": "206fb2452f46bb34d273ea9bfb3b49cc309ae16c6bed6fd06da61513b7d1f593",
-      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d",
-      "official_q": 1.0,
-      "official_steps": 3943,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d"
     },
     {
       "order": 5,
@@ -1254,10 +1107,7 @@
       "base_monitor_port": 16104,
       "base_policy_port": 17104,
       "source_sha256": "206fb2452f46bb34d273ea9bfb3b49cc309ae16c6bed6fd06da61513b7d1f593",
-      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d",
-      "official_q": 0.0,
-      "official_steps": 4299,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "c85c7505fcea6450cba1feef2123a34462476856ec3af95ebaf330304c788e8d"
     },
     {
       "order": 6,
@@ -1275,10 +1125,7 @@
       "base_monitor_port": 16105,
       "base_policy_port": 17105,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b",
-      "official_q": 1.0,
-      "official_steps": 10147,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b"
     },
     {
       "order": 7,
@@ -1296,10 +1143,7 @@
       "base_monitor_port": 16106,
       "base_policy_port": 17106,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b",
-      "official_q": 1.0,
-      "official_steps": 5498,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b"
     },
     {
       "order": 8,
@@ -1317,10 +1161,7 @@
       "base_monitor_port": 16107,
       "base_policy_port": 17107,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b",
-      "official_q": 1.0,
-      "official_steps": 5720,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b"
     },
     {
       "order": 9,
@@ -1338,10 +1179,7 @@
       "base_monitor_port": 16108,
       "base_policy_port": 17108,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b",
-      "official_q": 1.0,
-      "official_steps": 6903,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b"
     },
     {
       "order": 10,
@@ -1359,10 +1197,7 @@
       "base_monitor_port": 16109,
       "base_policy_port": 17109,
       "source_sha256": "39be138fa40ae8766fa1c6190fbd5dcbeb526a4091d46b4be3fb519172009249",
-      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b",
-      "official_q": 1.0,
-      "official_steps": 8578,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "0f213c85581be4ca09342f0e01291d944b8ac5eb74aa566a75ef56e4ac7a8e4b"
     },
     {
       "order": 11,
@@ -1380,10 +1215,7 @@
       "base_monitor_port": 16110,
       "base_policy_port": 17110,
       "source_sha256": "fc8e1be396ee218e173b11b749c5d32fb3761ef283321812bfda71d89fad21f6",
-      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27664,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80"
     },
     {
       "order": 12,
@@ -1401,10 +1233,7 @@
       "base_monitor_port": 16111,
       "base_policy_port": 17111,
       "source_sha256": "fc8e1be396ee218e173b11b749c5d32fb3761ef283321812bfda71d89fad21f6",
-      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27664,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80"
     },
     {
       "order": 13,
@@ -1422,10 +1251,7 @@
       "base_monitor_port": 16112,
       "base_policy_port": 17112,
       "source_sha256": "fc8e1be396ee218e173b11b749c5d32fb3761ef283321812bfda71d89fad21f6",
-      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80",
-      "official_q": 0.7142857142857143,
-      "official_steps": 27664,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80"
     },
     {
       "order": 14,
@@ -1443,10 +1269,7 @@
       "base_monitor_port": 16113,
       "base_policy_port": 17113,
       "source_sha256": "fc8e1be396ee218e173b11b749c5d32fb3761ef283321812bfda71d89fad21f6",
-      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80",
-      "official_q": 1.0,
-      "official_steps": 25364,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80"
     },
     {
       "order": 15,
@@ -1464,10 +1287,7 @@
       "base_monitor_port": 16114,
       "base_policy_port": 17114,
       "source_sha256": "fc8e1be396ee218e173b11b749c5d32fb3761ef283321812bfda71d89fad21f6",
-      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27664,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "98033e22d5777aef4f30654414dfa5073730e1b53e2c96e20e36fce16fe36d80"
     },
     {
       "order": 16,
@@ -1485,10 +1305,7 @@
       "base_monitor_port": 16115,
       "base_policy_port": 17115,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0"
     },
     {
       "order": 17,
@@ -1506,10 +1323,7 @@
       "base_monitor_port": 16116,
       "base_policy_port": 17116,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0",
-      "official_q": 0.14285714285714285,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0"
     },
     {
       "order": 18,
@@ -1527,10 +1341,7 @@
       "base_monitor_port": 16117,
       "base_policy_port": 17117,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0"
     },
     {
       "order": 19,
@@ -1548,10 +1359,7 @@
       "base_monitor_port": 16118,
       "base_policy_port": 17118,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0"
     },
     {
       "order": 20,
@@ -1569,10 +1377,7 @@
       "base_monitor_port": 16119,
       "base_policy_port": 17119,
       "source_sha256": "11b5ae18163af2168ba6603649782a2c4ab6fd1ca41eff4b9bb7ed001671b4b6",
-      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0",
-      "official_q": 0.2857142857142857,
-      "official_steps": 27392,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "1565dc94bccc9fb4b5d4f30f3000a60f4fc020d6ec272e7c724c88906a682ec0"
     },
     {
       "order": 21,
@@ -1590,10 +1395,7 @@
       "base_monitor_port": 16125,
       "base_policy_port": 17125,
       "source_sha256": "25db77e02e1e0c7c765c419fa22574999fc57be845cddae616c0f22dc83f4fff",
-      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83",
-      "official_q": 0.6666666666666666,
-      "official_steps": 20343,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83"
     },
     {
       "order": 22,
@@ -1611,10 +1413,7 @@
       "base_monitor_port": 16126,
       "base_policy_port": 17126,
       "source_sha256": "25db77e02e1e0c7c765c419fa22574999fc57be845cddae616c0f22dc83f4fff",
-      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83",
-      "official_q": 0.6666666666666666,
-      "official_steps": 20343,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83"
     },
     {
       "order": 23,
@@ -1632,10 +1431,7 @@
       "base_monitor_port": 16127,
       "base_policy_port": 17127,
       "source_sha256": "25db77e02e1e0c7c765c419fa22574999fc57be845cddae616c0f22dc83f4fff",
-      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83",
-      "official_q": 0.8333333333333334,
-      "official_steps": 20343,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83"
     },
     {
       "order": 24,
@@ -1653,10 +1449,7 @@
       "base_monitor_port": 16128,
       "base_policy_port": 17128,
       "source_sha256": "25db77e02e1e0c7c765c419fa22574999fc57be845cddae616c0f22dc83f4fff",
-      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83",
-      "official_q": 0.8333333333333334,
-      "official_steps": 20343,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83"
     },
     {
       "order": 25,
@@ -1674,10 +1467,7 @@
       "base_monitor_port": 16129,
       "base_policy_port": 17129,
       "source_sha256": "25db77e02e1e0c7c765c419fa22574999fc57be845cddae616c0f22dc83f4fff",
-      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83",
-      "official_q": 0.8333333333333334,
-      "official_steps": 20343,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "4aad66487b1b21199156b6be66fc995e106665ec83661ee34a5a7d58dc91bd83"
     },
     {
       "order": 26,
@@ -1695,10 +1485,7 @@
       "base_monitor_port": 16130,
       "base_policy_port": 17130,
       "source_sha256": "625983041765177cfb0fe7427c1cba23b2c4503df171d4d768fbc4a34aea3eab",
-      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12",
-      "official_q": 1.0,
-      "official_steps": 4500,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12"
     },
     {
       "order": 27,
@@ -1716,10 +1503,7 @@
       "base_monitor_port": 16131,
       "base_policy_port": 17131,
       "source_sha256": "625983041765177cfb0fe7427c1cba23b2c4503df171d4d768fbc4a34aea3eab",
-      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12",
-      "official_q": 0.4444444444444444,
-      "official_steps": 15239,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12"
     },
     {
       "order": 28,
@@ -1737,10 +1521,7 @@
       "base_monitor_port": 16132,
       "base_policy_port": 17132,
       "source_sha256": "625983041765177cfb0fe7427c1cba23b2c4503df171d4d768fbc4a34aea3eab",
-      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12",
-      "official_q": 1.0,
-      "official_steps": 10994,
-      "official_finish_reason": "task_success"
+      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12"
     },
     {
       "order": 29,
@@ -1758,10 +1539,7 @@
       "base_monitor_port": 16133,
       "base_policy_port": 17133,
       "source_sha256": "625983041765177cfb0fe7427c1cba23b2c4503df171d4d768fbc4a34aea3eab",
-      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12",
-      "official_q": 0.0,
-      "official_steps": 15239,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12"
     },
     {
       "order": 30,
@@ -1779,10 +1557,7 @@
       "base_monitor_port": 16134,
       "base_policy_port": 17134,
       "source_sha256": "625983041765177cfb0fe7427c1cba23b2c4503df171d4d768fbc4a34aea3eab",
-      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12",
-      "official_q": 0.6666666666666666,
-      "official_steps": 15239,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "04a1e468f6418a03757c28a8db97021b0e341aa5e7a591f3852ceeadb239ca12"
     },
     {
       "order": 31,
@@ -1800,10 +1575,7 @@
       "base_monitor_port": 16135,
       "base_policy_port": 17135,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 0.3333333333333333,
-      "official_steps": 37781,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 32,
@@ -1821,10 +1593,7 @@
       "base_monitor_port": 16136,
       "base_policy_port": 17136,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 0.5,
-      "official_steps": 37781,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 33,
@@ -1842,10 +1611,7 @@
       "base_monitor_port": 16137,
       "base_policy_port": 17137,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 0.16666666666666666,
-      "official_steps": 37781,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 34,
@@ -1863,10 +1629,7 @@
       "base_monitor_port": 16138,
       "base_policy_port": 17138,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 0.16666666666666666,
-      "official_steps": 37781,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 35,
@@ -1884,10 +1647,7 @@
       "base_monitor_port": 16139,
       "base_policy_port": 17139,
       "source_sha256": "420cc8ac0d5d4a0c3e01bb9584e8308e46a7b230ebdb6362aff62f781ab6e82e",
-      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447",
-      "official_q": 0.5,
-      "official_steps": 37781,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "9bbae71b5388dbe1dddab912f98ba7646b5928151540b67b1cf6d7e16e342447"
     },
     {
       "order": 36,
@@ -1905,10 +1665,7 @@
       "base_monitor_port": 16140,
       "base_policy_port": 17140,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007",
-      "official_q": 0.25,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007"
     },
     {
       "order": 37,
@@ -1926,10 +1683,7 @@
       "base_monitor_port": 16141,
       "base_policy_port": 17141,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007",
-      "official_q": 0.0,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007"
     },
     {
       "order": 38,
@@ -1947,10 +1701,7 @@
       "base_monitor_port": 16142,
       "base_policy_port": 17142,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007",
-      "official_q": 0.25,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007"
     },
     {
       "order": 39,
@@ -1968,10 +1719,7 @@
       "base_monitor_port": 16143,
       "base_policy_port": 17143,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007",
-      "official_q": 0.0,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007"
     },
     {
       "order": 40,
@@ -1989,10 +1737,7 @@
       "base_monitor_port": 16144,
       "base_policy_port": 17144,
       "source_sha256": "62c12d99b1ce52e6a3e2c9b62c61068d8c10be93cbe3d342c884f6046fd6bd77",
-      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007",
-      "official_q": 0.0,
-      "official_steps": 17886,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "70b867206ed4def87582ca7089e63f1b0e9c3c6673e9b376e26a9035bdb2e007"
     },
     {
       "order": 41,
@@ -2010,10 +1755,7 @@
       "base_monitor_port": 16145,
       "base_policy_port": 17145,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954",
-      "official_q": 0.0,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954"
     },
     {
       "order": 42,
@@ -2031,10 +1773,7 @@
       "base_monitor_port": 16146,
       "base_policy_port": 17146,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954",
-      "official_q": 0.2222222222222222,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954"
     },
     {
       "order": 43,
@@ -2052,10 +1791,7 @@
       "base_monitor_port": 16147,
       "base_policy_port": 17147,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954",
-      "official_q": 0.1111111111111111,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954"
     },
     {
       "order": 44,
@@ -2073,10 +1809,7 @@
       "base_monitor_port": 16148,
       "base_policy_port": 17148,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954",
-      "official_q": 0.2222222222222222,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954"
     },
     {
       "order": 45,
@@ -2094,10 +1827,7 @@
       "base_monitor_port": 16149,
       "base_policy_port": 17149,
       "source_sha256": "bde4c7512f25417f5575935e299377540c792d97562cb7465fa95e0d31b4b9e4",
-      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954",
-      "official_q": 0.1111111111111111,
-      "official_steps": 27437,
-      "official_finish_reason": "max_ticks"
+      "rendered_user_message_sha256": "197a2a5466841c2268c23c13aaab7679bd95e5193036b1d4e2feeb20b07ff954"
     }
   ]
 }

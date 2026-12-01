@@ -19,7 +19,7 @@ if config_path:
 
 # A private Kit portable root per evaluator (cache/, data/, logs/): concurrent evaluators
 # that reuse another process's Kit DerivedDataCache hang at reset with blank camera
-# frames (10-31). Appended to --kit_args, which AppLauncher hands to Kit after the
+# frames. Appended to --kit_args, which AppLauncher hands to Kit after the
 # evaluator's own argument parsing.
 kit_root = os.environ.get('ROBOHARNESS_KIT_PORTABLE_ROOT')
 if kit_root:

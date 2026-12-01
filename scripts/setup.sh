@@ -12,8 +12,8 @@ if [[ "$mode" != all && "$mode" != agent ]]; then
 fi
 if [[ $# -gt 0 ]]; then shift; fi
 git submodule update --init --recursive
-# Reference results are hosted outside git; the runner verifies their hashes.
-python3 scripts/fetch_assets.py --group reference
+# Large workspace assets (robot meshes and wheels) are hosted outside git.
+python3 scripts/fetch_assets.py --group v2-r1pro --group v2-x5
 "$PYTHON_BIN" -m venv .venv-interface
 .venv-interface/bin/python -m pip install -c requirements/interface.txt torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
 .venv-interface/bin/python -m pip install -r requirements/interface.txt

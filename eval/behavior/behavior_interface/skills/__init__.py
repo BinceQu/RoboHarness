@@ -319,7 +319,7 @@ def _import_module(mod_name: str) -> None:
     try:
         importlib.import_module(full)
     except (PermissionError, OSError) as exc:
-        # admin-only files in NFS — surface in log but don't crash startup.
+        # Optional skill module unreadable — surface in log without crashing startup.
         print(f"[skills] skip {full}: {exc.__class__.__name__}: {exc}")
 
 

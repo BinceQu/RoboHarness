@@ -63,7 +63,7 @@ class Bundle:
             self.add(name, data)
             return name
         value = value.replace(str(self.case / "workspace"), "workspace").replace(str(self.case), "episode")
-        value = re.sub(r"/(?:mnt/nas_nfs/home|home)/bince(?:/[^\s\"'<>]*)?", "[LOCAL_PATH]", value)
+        value = re.sub(r"/(?:mnt/[^/\s\"'<>]+/home|home)/[A-Za-z0-9._-]+(?:/[^\s\"'<>]*)?", "[LOCAL_PATH]", value)
         value, count = SECRET.subn("[REDACTED_CREDENTIAL]", value)
         self.redactions += count
         return PRIVATE_URL.sub("http://robot-service", value)

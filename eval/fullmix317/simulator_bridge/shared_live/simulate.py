@@ -20,8 +20,7 @@ from finish3_policy import SimulationPolicy, enabled as finish3_enabled
 
 sys.path[:0]=[str(ROOT),str(ROOT/'XPolicyLab'),str(ROOT/'shared_sync')]
 import logging
-# Isaac Lab logs at DEBUG to /tmp/isaaclab/logs; the websockets client then logged every frame (11-05: 98 GiB on
-# per host, up to ~3.5 GiB).
+# Clamp verbose websockets frame logging when Isaac Lab configures DEBUG logging.
 for _name in ('websockets','websockets.client','websockets.protocol'):
     logging.getLogger(_name).setLevel(logging.WARNING)
 from sync_host import ActionEnvelope, LocalLifecycle, SyncTaskHost
@@ -207,9 +206,8 @@ requested={}   # slot -> (attempt, spare row) asked from launch.py
 def want_refill(slot):
     if not REFILL:
         return
-    # Articulations (egg holder, toaster, buttons, laptop) are pooled, not respawned, and the layout manager's
-    # global id counter gives the new layout other inst names, so they cannot be reused (11-05 fill_egg_holder:
-    # egg_holder_0_287 not in the pool). Only rigid-only scenes are refilled.
+    # Articulated objects are pooled with instance-specific names and cannot be safely hot-refilled;
+    # only rigid-only scenes are refilled.
     if env.scene_manager._articulation_objects[slot]:
         return
     if REFILL and rows[slot].get('refillable') and not (batch/'stop.json').exists():
@@ -460,8 +458,7 @@ try:
                 raise
             return None, True
     observations,all_unstable=load(host.reset,ids)
-    # Slots whose generated scene fails the official stability check take a spare case and the whole scene is
-    # rebuilt (the official close + reset path) before any agent starts, so no slot stays empty (user 11-04).
+    # Slots failing the stability check take a spare case and rebuild via the official close + reset path.
     for attempt in range(3):
         bad=[r['slot'] for r in rows] if all_unstable else [r['slot'] for r in rows if r['slot'] not in host.active]
         if not bad or not spares:
@@ -569,8 +566,7 @@ try:
             if not host.active:
                 time.sleep(.2)
                 continue
-        # Object-set hosts: dispatch.py offloads per unit (score sum 5/n over both campaigns) and writes stop.json;
-        # the task-total rule (> 3) here counts old official-layout results and stopped them at once (11-04).
+        # Object-set batches manage their own per-unit stop conditions via stop.json.
         if time.monotonic()>=next_quota and not manifest.get('round_id') and manifest.get('case_source')!='objset':
             quota=scores().get(rows[0]['base_task'],0)>3.0
             next_quota=time.monotonic()+30

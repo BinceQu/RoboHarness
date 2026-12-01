@@ -36,8 +36,8 @@ def seed_derived_data(cache, task):
     """Copy the texture cache (DerivedDataCache) of the newest completed run of the same task.
 
     A fresh private cache recompresses every texture: the first render after reset then takes
-    40-75 min (11-02: insert_tubes, swap_T timed out loading). Only finished runs are used as the
-    source (no writer), and each run still gets its own copy (shared caches corrupted, 10-31)."""
+    tens of minutes on cold startup. Only finished runs are used as the seed source (no writer),
+    and each run gets its own isolated copy to avoid cache corruption."""
     import json, shutil
     base = str(task).removesuffix('_random')
     best, fallback = None, None
@@ -87,9 +87,8 @@ def private_kit_root(evaluator_env, root, task=None):
     return root
 
 def driver_environment(environment):
-    """Hosts running NVIDIA kernel driver 550 with newer user-space Isaac libs need matching libs:
-    without the matching libs Kit hangs while loading (11-01: pi runs stuck > 1 h in 'loading',
-    zenity hang dialogs). Same setting as robodojo_demo_align/render_all.py --driver550."""
+    """Hosts running NVIDIA kernel driver 550 with newer user-space Isaac libs need matching libs
+    in ~/.local/lib/nvidia-550; without them Kit can stall while loading."""
     try:
         version = Path('/sys/module/nvidia/version').read_text().strip()
     except OSError:
@@ -127,7 +126,7 @@ def launch(args, *, benchmark=False):
     spec.loader.exec_module(module)
     run = here/'runs'/name
     # The agent's workspace lives outside this repository: from runs/<id>/ARX_X5 a `cd ..` reached the
-    # harness source, the scoring notes and other episodes' hints (pi runs 11-02 grepped them). Like the
+    # harness source, scoring notes, and other episodes' hints. Like the
     # hint-sameinst workspaces, its siblings are only other workspaces. runs/<id>/ARX_X5 links to it.
     real = WORKSPACE_ROOT/name/'ARX_X5'
     if getattr(args, 'template', 'ARX_X5') == 'ARX_X5_V2' and not (run/'ARX_X5').exists():

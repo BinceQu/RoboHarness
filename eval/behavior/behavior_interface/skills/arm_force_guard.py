@@ -1,4 +1,4 @@
-"""手臂力守护。原文件 admin 600；官方 dry-run 口只需要装饰器身份包装。"""
+"""Arm force guard decorator stub for dry-run / official evaluation interfaces."""
 
 from __future__ import annotations
 

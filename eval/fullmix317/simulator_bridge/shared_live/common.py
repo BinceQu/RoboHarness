@@ -10,7 +10,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-# RDLIVE_HARNESS (11-07 pour campaign): a frozen harness/template snapshot; unset = the live worktree.
+# RDLIVE_HARNESS: optional frozen harness/template snapshot; unset = the live worktree.
 HARNESS = Path(os.environ.get('RDLIVE_HARNESS', Path(__file__).resolve().parents[1]))
 TEMPLATE = HARNESS.parent / 'ARX_X5_V2'
 PYTHON = Path(os.environ.get('ROBODOJO_EVALUATOR_PYTHON', Path(os.environ.get('CONDA_PREFIX', '/usr')) / 'bin/python'))
@@ -42,7 +42,7 @@ def check_case(row):
         raise ValueError('Forbidden user test instance / first official layout')
     if row.get('heldout_test'):
         raise ValueError('Held-out instance is forbidden')
-    # Official layouts used as object-set cases (user 11-04): never our 126 held-out cases, never the five layouts
+    # Official layouts used as object-set cases: exclude the 126 held-out cases and the five layouts
     # a local quick sweep evaluates (seed 0, ids 0-4); the synthetic id must encode exactly this official file.
     if row['source']=='objset' and 'official_seed' in row:
         seed,lid=int(row['official_seed']),int(row['official_layout_id'])
@@ -64,7 +64,7 @@ def read(path, default=None):
             return json.loads(Path(path).read_text())
         except FileNotFoundError:
             return {} if default is None else default
-        except (json.JSONDecodeError, PermissionError):  # NFS showed EACCES mid-replace once (11-04)
+        except (json.JSONDecodeError, PermissionError):  # retry transient atomic-replace races on shared filesystems
             if attempt == 19:
                 raise
             time.sleep(0.25)
@@ -98,7 +98,7 @@ def case_results():
     return best
 
 def tested_counts():
-    """Distinct cases with an official score per task (user 11-04: offload a task after 10 tested)."""
+    """Distinct cases with an official score per task."""
     counts = {}
     for task, _ in case_results():
         counts[task] = counts.get(task, 0) + 1

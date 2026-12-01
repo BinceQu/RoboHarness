@@ -6,8 +6,8 @@ Kit keeps inotify watchers on the directories of every loaded asset
 launcher replaces ``models/r1pro`` inside a data root that live evaluators are
 using, every one of them wakes its watcher callbacks on tasking fibers, and the
 contended ``carb::thread::mutex`` trips Kit 107.3's thread-ownership fatal
-check (``unlock() called by non-owning thread``).  On 2026-09-14 that killed
-nine official evaluators in the same second.
+check (``unlock() called by non-owning thread``), which can abort
+concurrent evaluators sharing the same data root.
 
 So this module never mutates a shared data root.  It builds a sibling
 ``<root>__r1pro-<digest>`` overlay once: every entry of the root is symlinked

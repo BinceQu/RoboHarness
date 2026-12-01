@@ -98,7 +98,8 @@ def collect(host):
             bid = row.get('batch_id', row.get('id', ''))
             if not bid or '/' in bid or not bid.startswith(('rdcl308', 'rdclhint16-')):
                 continue
-            path = Path('/sys/fs/cgroup/user.slice/user-1002.slice/user@1002.service/app.slice')/(bid+'.service')/'memory.events'
+            uid = os.getuid()
+            path = Path(f'/sys/fs/cgroup/user.slice/user-{uid}.slice/user@{uid}.service/app.slice')/(bid+'.service')/'memory.events'
             try:
                 result['owned_cgroup_events'][bid] = {k: int(v) for k, v in
                                                      (line.split() for line in path.read_text().splitlines())}
