@@ -19,6 +19,7 @@ def test_flat_workspace_catalog_and_dependency_links():
     assert not (harness / "v1").exists()
     assert not (harness / "v2").exists()
     assert not (ROOT / "reproduction").exists()
+    assert not (ROOT / "legacy").exists()
 
     for name in expected:
         dep_dir = harness / name / "dependencies"

@@ -16,7 +16,7 @@
 
 ## News
 
-- **2026-12-01** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://roboharness-lab.github.io/paper/)*. Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/fullmix317`, `eval/robocasa_hexashell`), and unified simulator submodules under [`3rd_party/`](3rd_party/).
+- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://roboharness-lab.github.io/paper/)*. Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/fullmix317`, `eval/robocasa_hexashell`), and unified simulator submodules under [`3rd_party/`](3rd_party/).
 - **2026-11-05** · [GPT-6 Astra zero-shot performance on 100 BEHAVIOR tasks](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q) with RoboHarness V2. All rollout trajectories, prompts and agent settings are [open-sourced on Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior).
 - **2026-10-25** · RoboHarness V2 open-sourced: [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/) ([`harness/`](harness/)).
 - **2026-10-07** · Code open-sourced on GitHub.
@@ -87,7 +87,7 @@ RoboHarness/
 │   ├── BEHAVIOR/            # StanfordVL/BEHAVIOR-1K
 │   ├── RoboDojo/            # RoboDojo-Benchmark/RoboDojo
 │   └── robocasa/            # robocasa/robocasa
-├── harness/                 # Three flat agent workspace templates (no legacy v1/v2 nesting)
+├── harness/                 # Three flat agent workspace templates
 │   ├── R1_pro/              # Humanoid mobile manipulation (BEHAVIOR-1K, statefix)
 │   ├── ARX_X5_Agent-dev/    # Dual-arm tabletop manipulation (RoboDojo)
 │   └── Panda_HexaShell_port/# Single-arm mobile manipulation (RoboCasa365 Target OOD)
@@ -100,11 +100,9 @@ RoboHarness/
 │   ├── fullmix317/          # RoboDojo 42-task × 3-seed Finaltest runner & simulator bridge
 │   ├── robocasa_hexashell/  # RoboCasa365 50-task × 2-OOD 256K runner (self-contained bridge)
 │   ├── behavior/            # BEHAVIOR RGB-D interface & official evaluator wrapper
-│   ├── runner/              # Legacy V1 BEHAVIOR task runner behind ./run.sh
 │   └── viewer/              # Read-only trajectory viewers
 ├── configs/                 # Frozen benchmark manifests & example session configs
 ├── scripts/                 # Benchmark launchers, asset fetcher, setup & site build scripts
-├── legacy/                  # Archived V1 Claude Code & Codex plugins
 ├── docs/ tests/ website/    # Documentation, automated hygiene/contract tests, project site
 ```
 
@@ -148,18 +146,9 @@ For full per-benchmark environment setup (Isaac Sim / OmniGibson, RoboDojo conda
 
 ---
 
-## Legacy V1 BEHAVIOR Runner (`./run.sh`)
+## V1 Technical Report Archive (`v1` branch)
 
-The archived **V1 Technical Report** runner (`Claude Code 2.1.259` + `Qwen3.8-Flash-Next-FP8` on BEHAVIOR Challenge 2025, [`v1.0-paper`](https://github.com/BinceQu/RoboHarness/releases/tag/v1.0-paper)) remains available via `./scripts/setup.sh`, `./run.sh`, and [`docs/setup.md`](docs/setup.md):
-
-```bash
-./scripts/setup.sh
-cp configs/example.json configs/local.json
-./run.sh --list
-./scripts/reproduce_task.sh task01 --gpu 0 --dry-run
-```
-
-Reference scores and validation reports for V1 are hosted in [RoboHarness-assets](https://huggingface.co/datasets/BinceQu/RoboHarness-assets) and fetched via `python3 scripts/fetch_assets.py --group reference`.
+The **V1 Technical Report** codebase (`Claude Code 2.1.259` & `Codex` plugins, `./run.sh`, and original V1 README) lives on the dedicated **[`v1` branch](https://github.com/BinceQu/RoboHarness/tree/v1)** and is packaged in the **[`v1.0-paper` release](https://github.com/BinceQu/RoboHarness/releases/tag/v1.0-paper)** so `main` stays focused on the full paper workspaces and benchmarks.
 
 ---
 

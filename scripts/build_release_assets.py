@@ -184,18 +184,6 @@ def build_v2_1(ref: str, out_dir: Path) -> list[Path]:
     )
     files += write_archives(
         out_dir,
-        "roboharness-v1-claude-code-plugin",
-        ref,
-        [("legacy/agent_harness/claude_code", "legacy/agent_harness/claude_code"), ("LICENSE", ""), ("THIRD_PARTY_NOTICES.md", "")],
-    )
-    files += write_archives(
-        out_dir,
-        "roboharness-v1-codex-plugin",
-        ref,
-        [("legacy/agent_harness/codex", "legacy/agent_harness/codex"), ("LICENSE", ""), ("THIRD_PARTY_NOTICES.md", "")],
-    )
-    files += write_archives(
-        out_dir,
         "roboharness-paper-evaluators-and-configs",
         ref,
         [

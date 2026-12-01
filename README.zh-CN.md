@@ -16,7 +16,7 @@
 
 ## 最新动态
 
-- **2026-12-01** · **完整论文与复现代码大更新** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://roboharness-lab.github.io/paper/)*。仓库整理为三个平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/fullmix317`、`eval/robocasa_hexashell`），并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
+- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://roboharness-lab.github.io/paper/)*。仓库整理为三个平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/fullmix317`、`eval/robocasa_hexashell`），并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
 - **2026-11-05** · [GPT-6 Astra 在 100 个 BEHAVIOR 任务上的零样本实测](https://roboharness-lab.github.io/astra/)（平均 Q `45.7%`），全部轨迹、提示词与配置已[开源至 Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)。
 - **2026-10-25** · RoboHarness V2 开源：[Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/)（[`harness/`](harness/)）。
 - **2026-10-07** · 代码开源至 GitHub。
@@ -87,7 +87,7 @@ RoboHarness/
 │   ├── BEHAVIOR/            # StanfordVL/BEHAVIOR-1K
 │   ├── RoboDojo/            # RoboDojo-Benchmark/RoboDojo
 │   └── robocasa/            # robocasa/robocasa
-├── harness/                 # 三个平级工作空间模板（不含旧版 v1/v2 分层）
+├── harness/                 # 三个平级工作空间模板
 │   ├── R1_pro/              # 人形双臂移动操作（BEHAVIOR-1K，statefix）
 │   ├── ARX_X5_Agent-dev/    # 双臂桌面操作（RoboDojo）
 │   └── Panda_HexaShell_port/# 单臂移动操作（RoboCasa365 Target OOD）
@@ -100,11 +100,9 @@ RoboHarness/
 │   ├── fullmix317/          # RoboDojo 42 任务 × 3 种子 Finaltest 评测器与仿真桥接
 │   ├── robocasa_hexashell/  # RoboCasa365 50 任务 × 2 OOD 256K 评测器（内置桥接）
 │   ├── behavior/            # BEHAVIOR RGB-D 接口与官方评测器封装
-│   ├── runner/              # 旧版 V1 BEHAVIOR 入口 ./run.sh 背后的运行器
 │   └── viewer/              # 只读轨迹查看器
 ├── configs/                 # 冻结基准配置清单与示例配置
 ├── scripts/                 # 启动脚本、资产下载、安装与主页构建脚本
-├── legacy/                  # 归档的 V1 Claude Code / Codex 插件
 └── docs/ tests/ website/    # 文档、自动化一致性/防泄露测试与项目主页源码
 ```
 
@@ -148,18 +146,9 @@ bash scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh run --tasks CloseBlende
 
 ---
 
-## 旧版 V1 BEHAVIOR 运行器（`./run.sh`）
+## V1 Technical Report 归档（`v1` 分支）
 
-归档的 **V1 Technical Report** 评测入口（`Claude Code 2.1.259` + `Qwen3.8-Flash-Next-FP8`，对应 [`v1.0-paper`](https://github.com/BinceQu/RoboHarness/releases/tag/v1.0-paper)）仍保留在 `./scripts/setup.sh`、`./run.sh` 与 [`docs/setup.md`](docs/setup.md)：
-
-```bash
-./scripts/setup.sh
-cp configs/example.json configs/local.json
-./run.sh --list
-./scripts/reproduce_task.sh task01 --gpu 0 --dry-run
-```
-
-V1 的参考成绩与验证报告托管于 [RoboHarness-assets](https://huggingface.co/datasets/BinceQu/RoboHarness-assets)，可通过 `python3 scripts/fetch_assets.py --group reference` 拉取。
+**V1 Technical Report** 的完整旧版代码（含旧版 README、Claude Code / Codex 插件与 `./run.sh`）已独立保存在 **[`v1` 分支](https://github.com/BinceQu/RoboHarness/tree/v1)**，插件打包附件见 **[`v1.0-paper` Release](https://github.com/BinceQu/RoboHarness/releases/tag/v1.0-paper)**，`main` 分支仅保留最新完整论文的工作空间与复现评测代码。
 
 ---
 
