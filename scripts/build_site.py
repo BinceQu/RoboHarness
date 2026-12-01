@@ -38,7 +38,7 @@ def media_source(relative, expected, media):
 
 
 # Static pages copied around the generated paper page, and their site folders.
-STATIC_PAGES = (("portal", ""), ("v2", "v2"), ("astra", "astra"))
+STATIC_PAGES = (("portal", ""), ("v2", "v2"), ("astra", "astra"), ("paper", "paper"))
 # Gallery media live in one pinned folder of the asset repository (website/astra/media.json).
 ASTRA_MEDIA = ROOT / "website/astra/media.json"
 
@@ -117,6 +117,13 @@ def static_pages(output, media, astra_dir=None):
                 target.write_text(page)
             else:
                 shutil.copyfile(path, target)
+    paper_src = ROOT / "docs/assets/paper"
+    if paper_src.is_dir():
+        paper_dst = output / "paper/assets"
+        paper_dst.mkdir(parents=True, exist_ok=True)
+        for asset_file in sorted(paper_src.iterdir()):
+            if asset_file.is_file() and asset_file.suffix in (".png", ".pdf", ".svg", ".jpg", ".webp"):
+                shutil.copyfile(asset_file, paper_dst / asset_file.name)
     for path in sorted(embedded):
         target = output / published_path(path)
         if not target.exists():
@@ -343,7 +350,7 @@ def main():
     if args.astra_media:
         link_astra_media(output, args.astra_media)
     (output / ".nojekyll").touch()
-    print(f"Built {output}: portal, v2, astra and paper page (v1) with {len(tasks)} tasks, "
+    print(f"Built {output}: portal, paper, v2, astra and v1 technical report page with {len(tasks)} tasks, "
           f"{len(recordings)} recorded head-camera rollouts, method {method['sourceFile']}")
 
 

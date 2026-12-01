@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="RoboHarness: Minimal Coding Harness, General Robot Agents — abridged paper summary, figures, comparison table, and reproducible benchmarks.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RoboHarness: Minimal Coding Harness, General Robot Agents">
+  <meta property="og:description" content="A minimal robot harness design contract enabling cross-embodiment generalization, ~200M-token multi-embodiment SFT, and harness-model co-training.">
+  <meta property="og:url" content="https://roboharness-lab.github.io/paper/">
+  <meta property="og:image" content="https://roboharness-lab.github.io/paper/assets/fig1-overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://roboharness-lab.github.io/paper/">
+  <link rel="icon" href="../favicon.ico?v=rh08-centered" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=rh08-centered">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg?v=rh08-centered">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=rh08-centered">
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js" defer></script>
+  <title>RoboHarness: Minimal Coding Harness, General Robot Agents</title>
+</head>
+<body class="l-en">
+  <nav>
+    <div class="in">
+      <a class="back" href="../"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span class="en">Portal</span><span class="zh">返回主页</span></a>
+      <span class="brand">Robo<b>Harness</b> <span class="en">Paper</span><span class="zh">论文简读</span></span>
+      <a class="link" href="#overview"><span class="en">Overview</span><span class="zh">概览</span></a>
+      <a class="link" href="#method"><span class="en">Method</span><span class="zh">方法</span></a>
+      <a class="link" href="#comparison"><span class="en">Table 1</span><span class="zh">对比表</span></a>
+      <a class="link" href="#results"><span class="en">Results</span><span class="zh">实验</span></a>
+      <a class="link" href="#reproduce"><span class="en">Code</span><span class="zh">复现</span></a>
+      <button type="button" class="lang" id="lang-toggle" aria-label="Switch language">中文</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero" id="overview">
+      <img class="wordmark" src="../v1/assets/roboharness-wordmark.png" alt="RoboHarness">
+      <div class="kicker"><span class="en">Paper Summary</span><span class="zh">完整论文简写版</span></div>
+      <h1>Minimal Coding Harness, General Robot Agents</h1>
+      <div class="authors">
+        <span>Bince Qu<sup>1</sup></span>
+        <span>Xiyan Jiang<sup>1</sup></span>
+        <span>Zheng Liu<sup>3,&dagger;</sup></span>
+        <span>Wei Chen<sup>1</sup></span>
+        <span>Bo Zhang<sup>1,&dagger;</sup></span>
+      </div>
+      <div class="affils">
+        <span><sup>1</sup>State Key Lab of CAD&amp;CG, Zhejiang University</span>
+        <span><sup>3</sup>The Hong Kong Polytechnic University</span>
+        <span><sup>&dagger;</sup>Co-corresponding</span>
+      </div>
+      <div class="links">
+        <a class="button primary" href="https://github.com/BinceQu/RoboHarness" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="en">Code &amp; Benchmarks</span><span class="zh">开源代码与评测</span></a>
+        <a class="button" href="https://arxiv.org/abs/2610.14018" target="_blank" rel="noopener">V1 Technical Report &nearr;</a>
+        <a class="button" href="#results"><span class="en">Jump to Results &darr;</span><span class="zh">查看实验结果 &darr;</span></a>
+      </div>
+
+      <div class="abstract-box">
+        <h2><span class="en">Abstract</span><span class="zh">摘要</span></h2>
+        <p class="en">The rise of large language models (LLMs) has opened a path toward generalist embodied AI, raising the question of how LLMs can act in the physical world. We argue that coding agents can directly control robots and generalize across diverse embodiments. All they need is a simple yet effective robot harness. We present <strong>RoboHarness</strong>: a minimal design paradigm for robot harnesses that enables robot agents to generalize across hardware, tasks, scenes, and toolsets. With a minimal coding harness, trajectories from different embodiments and toolsets can be pooled to scale up training, and the harness can keep evolving alongside the model, showing the potential for multi-task and open-ended scaling.</p>
+        <p class="zh">大语言模型（LLM）的发展开辟了通向通用具身智能的新路径。我们提出：通用编程智能体（Coding Agent）完全可以直接控制机器人并泛化到异构本体，所需要的只是一套极简而有效的机器人 harness。本文提出 <strong>RoboHarness</strong>——一种极简的机器人工作空间设计范式，使智能体能够跨硬件、跨任务、跨场景与跨工具集泛化；同时，不同本体与工具集的轨迹可以无冲突地聚合训练，并支持 harness 与模型持续协同迭代，展现出多任务缩放与开放式演化的潜力。</p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="val accent">43.27%</div><div class="lbl"><span class="en">RoboCoder-27B on BEHAVIOR<br>(R1 Pro humanoid)</span><span class="zh">RoboCoder-27B · BEHAVIOR<br>（R1 Pro 人形双臂）</span></div></div>
+        <div class="metric"><div class="val accent">31.64%</div><div class="lbl"><span class="en">RoboCoder-27B on RoboDojo<br>(ARX X5 dual-arm)</span><span class="zh">RoboCoder-27B · RoboDojo<br>（ARX X5 桌面双臂）</span></div></div>
+        <div class="metric"><div class="val accent">46.0%</div><div class="lbl"><span class="en">RoboCoder-27B on RoboCasa365<br>(Panda mobile)</span><span class="zh">RoboCoder-27B · RoboCasa365<br>（Panda 移动单臂）</span></div></div>
+        <div class="metric"><div class="val">~200M</div><div class="lbl"><span class="en">Cross-embodiment SFT tokens<br>(5 robot &times; harness splits)</span><span class="zh">跨本体/工具集 SFT 数据<br>（5 域混合 token）</span></div></div>
+      </div>
+
+      <figure class="card-fig">
+        <img src="assets/fig1-overview.png" alt="Figure 1: RoboHarness overview, RoboCoder-27B benchmark scores, IK rollouts, and ~200M-token mixture">
+        <figcaption>
+          <span class="en"><b>Figure 1. RoboHarness minimal design contract &amp; headline results.</b> <b>Left:</b> each embodiment is a coding workspace (<code>skills/</code>, <code>perception/</code>, <code>tools/</code>, <code>robot_config/</code>); trajectories from all embodiments train one model (<b>RoboCoder</b>), co-trained with its harness. <b>Top:</b> RoboCoder-27B scores against VLA/WAM/agent baselines on BEHAVIOR, RoboDojo, and RoboCasa365. <b>Middle:</b> R1 Pro and ARX X5 rollouts where the agent writes and runs its own IK scripts. <b>Bottom:</b> the ~200M-token data mixture. (Click any figure to zoom.)</span>
+          <span class="zh"><b>图 1. RoboHarness 极简设计契约与核心成绩。</b><b>左：</b>每个本体即一个工作空间（<code>skills/</code>、<code>perception/</code>、<code>tools/</code>、<code>robot_config/</code>），跨本体轨迹联合训练同一模型（<b>RoboCoder</b>）并与 harness 协同进化。<b>上：</b>RoboCoder-27B 在 BEHAVIOR、RoboDojo 与 RoboCasa365 上与主流系统的对比。<b>中：</b>R1 Pro 与 ARX X5 上 agent 自写并执行 IK 控制脚本的实测轨迹。<b>下：</b>约 200M token 混合数据。（点击任意图片可放大查看。）</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="method">
+      <div class="section-heading">
+        <span class="num">01 &middot; <span class="en">Formulation &amp; Design</span><span class="zh">问题建模与极简设计</span></span>
+        <h2><span class="en">Task = task + harness: A Robot Is a Coding Project</span><span class="zh">Task = task + harness：每个机器人都是编程工程</span></h2>
+      </div>
+
+      <figure class="card-fig narrow">
+        <img src="assets/fig2-task-def.png" alt="Figure 2: Robot Coding Agent: Task = task + harness">
+        <figcaption>
+          <span class="en"><b>Figure 2. Robot Coding Agent.</b> Instead of hard-coding an embodiment-specific harness inside the agent, RoboHarness places the readable, editable workspace on the task side so a general coding agent can read hardware docs, run or patch tools, and write its own controllers.</span>
+          <span class="zh"><b>图 2. Robot Coding Agent（<code>Task = task + harness</code>）。</b>与将工具写死在 agent 侧不同，RoboHarness 把可读可改的工作空间移到任务侧，通用编程智能体直接进入目录阅读文档、调用或修补工具、甚至自写控制器。</span>
+        </figcaption>
+      </figure>
+
+      <div class="formula">
+        (&tau;, h&prime;) ~ p<sub>&theta;</sub>(&tau;, h&prime; | e, t, h) = p<sub>&theta;</sub>(h&prime; | e, t, h) &middot; p<sub>&theta;</sub>(&tau; | e, t, h&prime;)
+        <small class="en">Conditioning explicitly on embodiment <i>e</i>, task <i>t</i>, and initial workspace <i>h</i> lets the agent edit/create tools <i>h &rarr; h&prime;</i> and execute trajectory <i>&tau;</i>, lifting the reachable return ceiling to sup<sub>M(e)</sub> R while enabling conflict-free cross-embodiment mixing.</small>
+        <small class="zh">显式以本体 <i>e</i>、任务 <i>t</i> 与初始工作空间 <i>h</i> 为条件，让模型先动态修改/创建工具 <i>h &rarr; h&prime;</i> 再执行轨迹 <i>&tau;</i>，从而将可达回报上限提升至本体物理极限，并实现跨本体、跨工具集数据的无冲突混合训练。</small>
+      </div>
+
+      <div class="grid-3">
+        <div class="info-card">
+          <h3><span class="en">Minimal Joint Contract</span><span class="zh">极简关节级硬件契约</span></h3>
+          <p class="en">Each robot exposes only its low-level joint command interface (27 values for R1 Pro, 14 scalars for dual-arm ARX X5, joint-actuator boundary for Panda). Higher abstractions narrow reachable motions; joint commands cover the full embodiment space.</p>
+          <p class="zh">每个本体只固定最底层关节指令接口（R1 Pro 27 维、双臂 ARX X5 14 维、Panda 关节执行器边界），避免高层抽象锁死可达动作空间，并让同本体的不同工具集共享同一底座。</p>
+        </div>
+        <div class="info-card">
+          <h3><span class="en">Tools as a Ladder, Not a Fence</span><span class="zh">工具是梯子而非围栏</span></h3>
+          <p class="en">Perception, grasp planning, pose execution, and IK are exposed as readable Python scripts under <code>tools/</code>. When a helper fails or a primitive gets stuck, the agent patches the script in one line or writes an ad-hoc joint-level controller.</p>
+          <p class="zh">感知、抓取规划、位姿执行与 IK 均以可读 Python 源码放在 <code>tools/</code>。当高层工具报错或卡点时，agent 可以直接改源码修 bug，或下钻编写自定义 IK / 关节控制脚本。</p>
+        </div>
+        <div class="info-card">
+          <h3><span class="en">Disk Sensor Streams &amp; Servo Loops</span><span class="zh">传感器落盘与闭环伺服</span></h3>
+          <p class="en">RGB, depth, keypoints, and proprioception are archived under <code>perception/</code> with <code>latest.json</code> instead of flooding the context window. Long actions run asynchronously in shell, and agents can wire perceptors directly into closed-loop servo scripts.</p>
+          <p class="zh">RGB-D、关键点与本体状态归档在 <code>perception/</code> 按需读取，避免 ReAct 堆图稀释注意力；耗时动作可后台执行，且 agent 能直接串联感知与控制脚本形成闭环伺服。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparison">
+      <div class="section-heading">
+        <span class="num">02 &middot; <span class="en">Systematic Comparison</span><span class="zh">横向能力对比</span></span>
+        <h2><span class="en">Table 1. Comparison of Robot Harnesses</span><span class="zh">表 1. 机器人 Harness 系统对比</span></h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Harness for robot agent</th>
+              <th>OpenRUA</th>
+              <th>RAX</th>
+              <th>HexaShell</th>
+              <th>Auriga</th>
+              <th>uni-robot-agent</th>
+              <th>PyRUA-Lean</th>
+              <th>ASPIRE</th>
+              <th>TinyAstral</th>
+              <th>RoboRSI</th>
+              <th>ReKep</th>
+              <th>CoPa</th>
+              <th class="col-ours">Ours</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="13">By design, the harness can:</td></tr>
+            <tr>
+              <td>Support any coding agent</td>
+              <td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Support any robot embodiment</td>
+              <td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+            <tr class="group-row"><td colspan="13">At run time, the agent is able to:</td></tr>
+            <tr>
+              <td>Learn a new robot from its description</td>
+              <td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Read, edit and create its own tools</td>
+              <td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Offload sensor streams to save context</td>
+              <td><span class="ck-y">&#10003;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Deploy on-demand sensor trackers</td>
+              <td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Build fallback joint-level controllers</td>
+              <td><span class="ck-y">&#10003;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-y">&#10003;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+            <tr class="group-row"><td colspan="13">In training, the framework can:</td></tr>
+            <tr>
+              <td>Support harness&ndash;model co-training</td>
+              <td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Support cross-embodiment training</td>
+              <td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-d">&#10003;<sup>&dagger;</sup></span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td><span class="ck-n">&#10007;</span></td><td class="col-ours"><span class="ck-y">&#10003;</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note"><span class="ck-y">&#10003;</span> supported; <span class="ck-n">&#10007;</span> not supported; <span class="ck-d">&#10003;<sup>&dagger;</sup></span> supported with conditions or caveats. Runtime entries follow released-code audits in the paper; training entries follow Sec. 5.2.</p>
+    </section>
+
+    <section class="section" id="results">
+      <div class="section-heading">
+        <span class="num">03 &middot; <span class="en">Experiments &amp; Scaling</span><span class="zh">实验与规模化缩放</span></span>
+        <h2><span class="en">Zero-Shot Expressiveness, Cross-Embodiment SFT &amp; Co-Training</span><span class="zh">零样本表达力、跨本体训练与协同演化</span></h2>
+      </div>
+
+      <figure class="card-fig">
+        <img src="assets/fig9-train-ablation.png" alt="Figure 9: Benchmark comparisons, training mixture, multi-domain scaling, cross-toolset and cross-embodiment transfer">
+        <figcaption>
+          <span class="en"><b>Figure 9. Benchmark comparisons, ~200M-token training mixture, and ablations.</b> <b>(a)</b> Final held-out comparison of <b>RoboCoder-27B</b> against VLA/WAM/agent references across BEHAVIOR (<code>43.27</code>), RoboDojo (<code>31.64</code>), and RoboCasa365 (<code>46.0</code>). <b>(b)</b> Five-domain SFT token shares. <b>(c&ndash;d)</b> Multi-domain SFT vs. single-split SFT and base model. <b>(e&ndash;f)</b> Zero-shot cross-toolset (<code>&minus;8.8%</code> val loss) and cross-embodiment (<code>&minus;8.9%</code> val loss) transfer.</span>
+          <span class="zh"><b>图 9. 基准综合对比、约 200M token 混合数据与缩放消融。</b><b>(a)</b> <b>RoboCoder-27B</b> 在 BEHAVIOR（<code>43.27</code>）、RoboDojo（<code>31.64</code>）与 RoboCasa365（<code>46.0</code>）上与主流系统对比。<b>(b)</b> 五域跨本体/工具集数据占比。<b>(c&ndash;d)</b> 全量混合 SFT 相对单域 SFT 与基座的显著提升。<b>(e&ndash;f)</b> 跨工具集（验证损失 <code>&minus;8.8%</code>）与跨本体（验证损失 <code>&minus;8.9%</code>）零样本迁移。</span>
+        </figcaption>
+      </figure>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3><span class="en">Porting Third-Party Harnesses (Table 2)</span><span class="zh">第三方 Harness 零样本移植（表 2）</span></h3>
+          <p class="en">Moving third-party toolsets into the RoboHarness contract preserves or improves zero-shot performance across three heterogeneous robot types: <b>uni-robot-agent</b> on RoboDojo ARX X5 (<code>31.39%</code> native vs. <code>30.78%</code> in RoboHarness), <b>HexaShell</b> on RoboCasa365 Panda (<code>42%</code> native vs. <code>48%</code> turn-matched / <code>62%</code> uncapped), and <b>R1 Pro</b> on BEHAVIOR (<code>45.7%</code> GPT-6 Astra on 100 tasks; <code>44.5%</code> Qwen3.8-Flash-Next subset).</p>
+          <p class="zh">将第三方工具集迁入 RoboHarness 契约后不掉点甚至反超：RoboDojo 双臂 ARX X5 上 <b>uni-robot-agent</b> 原生 <code>31.39%</code> vs. 移植 <code>30.78%</code>；RoboCasa365 移动单臂 Panda 上 <b>HexaShell</b> 原生 <code>42%</code> vs. 同轮次对齐 <code>48%</code>（不限轮次 <code>62%</code>）；BEHAVIOR 人形双臂 R1 Pro 上 GPT-6 Astra 100 任务零样本达 <code>45.7%</code>。</p>
+        </div>
+        <div class="info-card">
+          <h3><span class="en">Multi-Domain SFT &amp; Zero-Shot Transfer</span><span class="zh">多域混合 SFT 与零样本迁移</span></h3>
+          <p class="en">Pooling all 5 splits (~200M tokens: R1 Pro, ARX X5 Agent-dev, ARX X5 URA, Panda Agent-dev, Panda HexaShell) outperforms single-split SFT by <b>+14.0 pts</b> on RoboCasa365 (<code>0.20 &rarr; 0.34</code>, base <code>0.15</code>) and <b>+7.5 pts</b> on RoboDojo (<code>0.151 &rarr; 0.226</code>, base <code>0.100</code>). Training solely on ARX X5 Agent-dev lowers validation loss by <b>8.8%</b> on the unseen URA toolset and <b>8.9%</b> on the unseen Panda embodiment.</p>
+          <p class="zh">聚合 5 域约 200M token SFT 数据后，全量混合 SFT 相比单域 SFT 在 RoboCasa365 提升 <b>+14.0 分</b>（<code>0.20 &rarr; 0.34</code>，基座 <code>0.15</code>），在 RoboDojo 提升 <b>+7.5 分</b>（<code>0.151 &rarr; 0.226</code>，基座 <code>0.100</code>）；仅在 ARX X5 Agent-dev 上训练即可在未见工具集（URA）与未见本体（Panda）上分别降低 <b>8.8%</b> 与 <b>8.9%</b> 验证损失。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="en"><strong>Harness&ndash;Model Co-Training from an Empty Harness:</strong> Starting from <code>Qwen3.8-27B</code> and an empty task workspace (only robot docs + joint contract), a meta-agent synthesizes tools and skills, filters suboptimal turns (<em>mistake masking</em>), and applies <em>harness pruning</em> across iterations. Because trajectories from distinct toolsets remain compatible under RoboHarness, historical data pool across harness revisions without invalidation, driving RoboDojo performance steadily to <code>0.2012</code>.</span>
+        <span class="zh"><strong>从空 Harness 起步的协同训练（Co-Training）：</strong> 从 <code>Qwen3.8-27B</code> 与空任务工作空间出发，meta-agent 自主构建并迭代工具与技能，结合错误掩码（mistake masking）与 harness 剪枝防过拟合；由于同一底层契约下各版本工具集轨迹完全兼容，历史数据无需作废即可持续复用，在 RoboDojo 上稳步推进至 <code>0.2012</code>。</span>
+      </div>
+    </section>
+
+    <section class="section" id="reproduce">
+      <div class="section-heading">
+        <span class="num">04 &middot; <span class="en">Open-Source Reproduction</span><span class="zh">开源复现代码</span></span>
+        <h2><span class="en">Three Workspaces, Unified <code>3rd_party/</code> Simulators</span><span class="zh">三大工作空间与自包含评测器</span></h2>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Embodiment &amp; Benchmark</th>
+              <th>Workspace &amp; Prompts</th>
+              <th>Simulator (<code>3rd_party/</code>)</th>
+              <th>Evaluator</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>R1 Pro</b> &middot; BEHAVIOR-1K (9&times;5)</td>
+              <td><code>harness/R1_pro</code> &middot; <code>prompt/R1_pro</code></td>
+              <td><code>3rd_party/BEHAVIOR</code></td>
+              <td><code>eval/behavior_r1pro</code></td>
+            </tr>
+            <tr>
+              <td><b>ARX X5</b> &middot; RoboDojo (42&times;3)</td>
+              <td><code>harness/ARX_X5_Agent-dev</code> &middot; <code>prompt/ARX_X5_Agent-dev</code></td>
+              <td><code>3rd_party/RoboDojo</code></td>
+              <td><code>eval/fullmix317</code></td>
+            </tr>
+            <tr>
+              <td><b>Panda</b> &middot; RoboCasa365 OOD (50&times;2)</td>
+              <td><code>harness/Panda_HexaShell_port</code> &middot; <code>prompt/Panda_HexaShell_port</code></td>
+              <td><code>3rd_party/robocasa</code></td>
+              <td><code>eval/robocasa_hexashell</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="links" style="margin-top:26px">
+        <a class="button primary" href="https://github.com/BinceQu/RoboHarness" target="_blank" rel="noopener"><span class="en">Open GitHub Repository &rarr;</span><span class="zh">前往 GitHub 仓库 &rarr;</span></a>
+        <a class="button" href="../v2/"><span class="en">RoboHarness V2 Walkthrough</span><span class="zh">查看 V2 架构详解</span></a>
+        <a class="button" href="../astra/"><span class="en">GPT-6 Astra 100-Task Gallery</span><span class="zh">查看 Astra 100 任务实测</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>RoboHarness &middot; <a href="../">Project Portal</a> &middot; <a href="https://github.com/BinceQu/RoboHarness" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://arxiv.org/abs/2610.14018" target="_blank" rel="noopener">V1 Technical Report</a></p>
+    </footer>
+  </main>
+</body>
+</html>

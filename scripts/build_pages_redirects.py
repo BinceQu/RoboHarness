@@ -57,7 +57,7 @@ def build(site, output):
     site, output = site.resolve(), output.resolve()
     if output == site or output.is_relative_to(site) or site.is_relative_to(output):
         raise ValueError("Choose a separate output directory")
-    for page in ("index.html", "v1/index.html", "v2/index.html"):
+    for page in ("index.html", "v1/index.html", "v2/index.html", "paper/index.html"):
         if not (site / page).is_file():
             raise ValueError(f"Build the project site first: missing {page}")
     # Refuse to overwrite an existing directory or retain stale files.
