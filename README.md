@@ -16,11 +16,11 @@
 
 ## News
 
-- **2026-12-01** · **Full paper & benchmark release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://roboharness-lab.github.io/paper/)*. Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/fullmix317`, `eval/robocasa_hexashell`), and unified simulator submodules under [`3rd_party/`](3rd_party/).
+- **2026-12-01** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://roboharness-lab.github.io/paper/)*. Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/fullmix317`, `eval/robocasa_hexashell`), and unified simulator submodules under [`3rd_party/`](3rd_party/).
 - **2026-11-05** · [GPT-6 Astra zero-shot performance on 100 BEHAVIOR tasks](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q) with RoboHarness V2. All rollout trajectories, prompts and agent settings are [open-sourced on Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior).
 - **2026-10-25** · RoboHarness V2 open-sourced: [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/) ([`harness/`](harness/)).
 - **2026-10-07** · Code open-sourced on GitHub.
-- **2026-09-29** · **V1 Technical Report** available on arXiv: [RoboHarness: A Simple Harness Outperforms VLA and World Action Models](https://arxiv.org/abs/2610.14018).
+- **2026-09-29** · **V1 Technical Report** available on arXiv: [A Simple Harness Outperforms VLA and World Action Models](https://arxiv.org/abs/2610.14018).
 
 ---
 
