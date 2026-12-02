@@ -80,7 +80,7 @@ def main(batch,jobid):
     env['PATH']=str(ws/'.venv/bin')+os.pathsep+env.get('PATH','')
     tmp=Path('/tmp')/jobid;tmp.mkdir(mode=0o700,exist_ok=True);env['TMPDIR']=str(tmp)
     write(run/'session-binding.json',{'model':binding['model'],'base_url':base,'checkpoint_fingerprint':binding['fingerprint'],
-          'checkpoint':binding['checkpoint'],'case_id':r['case_id'],'layout_sha256':r['layout_sha256'],'seed':job['seed'],'instance':job['instance'],'effort':'xhigh','hint_enabled':False,'mock_model':False})
+          'checkpoint':binding.get('checkpoint', binding['model']),'case_id':r['case_id'],'layout_sha256':r['layout_sha256'],'seed':job['seed'],'instance':job['instance'],'effort':'xhigh','hint_enabled':False,'mock_model':False})
     clock_path = LOCAL / 'evaluation-clocks' / r['run_id'] / 'clock.json'
     proc=None;previous=read(run/'agent-started.json');attempt=int(previous.get('attempt',-1))+1;empty=0;last=-1
     try:

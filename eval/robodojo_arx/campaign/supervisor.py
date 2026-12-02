@@ -182,7 +182,7 @@ def main(host, jobid, gpu, batchid):
         'group': job['group'],
         'loopback_ws_ping_timeout_s': LOOPBACK_WS_PING_TIMEOUT_S,
         'finish_policy': {**plan['finish_policy'], 'telemetry_file': str(C / 'model-queue-metrics.json')},
-        'kit_root': str(Path('/dev/shm/rdhint-fm317repro-kit') / batchid),
+        'kit_root': str(Path('/dev/shm/rdhint-robodojo-kit') / batchid),
         'evaluation_prompt': str(prompt_path),
         'case_specs': [{
             'case_key': row['case_key'],

@@ -1,8 +1,7 @@
 {
-  "benchmark": "behavior-v2-statefix-230k-summary",
-  "arm": "statefix-230k-summary",
+  "benchmark": "qwen3.8-flashnext_behavior",
+  "arm": "qwen3.8-flashnext",
   "workspace_template": "harness/R1_pro",
-  "workspace_statefix_commit": "96df50c9b992a90016d9a43bf36d3b8f3dfed7fc",
   "prompt_manifest": "prompt/R1_pro/manifest.json",
   "evaluator_package": "eval/behavior_r1pro",
   "behavior_version": "3.9.3",
@@ -19,6 +18,5 @@
   "reserve_tokens": 32144,
   "keep_recent_tokens": 4000,
   "no_early_handin": true,
-  "cases_count": 45,
-  "official_mean_q": 0.553263
+  "cases_count": 45
 }

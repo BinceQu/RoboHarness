@@ -1,4 +1,4 @@
-"""Run native Pi in an initialized HexaShell RoboCasa workspace (256K matched-OOD protocol)."""
+"""Run Pi in an initialized RoboCasa workspace."""
 import argparse
 import hashlib
 import json

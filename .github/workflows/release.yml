@@ -103,14 +103,14 @@ jobs:
           Complete reproducible release accompanying the full paper ([Paper Summary](https://roboharness-lab.github.io/paper/)).
 
           ### Highlights
-          - **Three flat agent workspaces** under `harness/`: `R1_pro` (BEHAVIOR-1K `statefix`), `ARX_X5_Agent-dev` (RoboDojo), and `Panda_HexaShell_port` (RoboCasa365 Target OOD).
+          - **Three flat agent workspaces** under `harness/`: `R1_pro` (BEHAVIOR-1K), `ARX_X5_Agent-dev` (RoboDojo), and `Panda_HexaShell_port` (RoboCasa365).
           - **Unified `3rd_party/` simulator submodules**: `3rd_party/BEHAVIOR`, `3rd_party/RoboDojo`, `3rd_party/robocasa` (with the minimal RoboCasa MuJoCo bridge bundled self-contained inside `eval/robocasa_hexashell`).
-          - **Self-contained paper benchmark evaluators**: `eval/behavior_r1pro`, `eval/fullmix317`, and `eval/robocasa_hexashell` with frozen SHA-256 prompt/case manifests and verified live rollouts.
+          - **Self-contained paper benchmark evaluators**: `eval/behavior_r1pro`, `eval/robodojo_arx`, and `eval/robocasa_hexashell` with frozen SHA-256 prompt/case manifests.
           - **RoboCoder-27B strict held-out scores**: BEHAVIOR `43.27%`, RoboDojo `31.64%`, RoboCasa365 `46.0%`.
 
           ### Included Release Packages
           - **`roboharness-workspace-R1_pro.{tar.gz,zip}`** — R1 Pro workspace + frozen BEHAVIOR prompts.
-          - **`roboharness-workspace-ARX_X5_Agent-dev.{tar.gz,zip}`** — ARX X5 workspace + 42 RoboDojo Finaltest prompts.
+          - **`roboharness-workspace-ARX_X5_Agent-dev.{tar.gz,zip}`** — ARX X5 workspace + 42 RoboDojo prompts.
           - **`roboharness-workspace-Panda_HexaShell_port.{tar.gz,zip}`** — Panda workspace + 50 RoboCasa task skills & operating guidance.
           - **`roboharness-v1-claude-code-plugin.{tar.gz,zip}`** & **`roboharness-v1-codex-plugin.{tar.gz,zip}`** — Archived V1 plugins.
           - **`roboharness-paper-evaluators-and-configs.tar.gz`** — Self-contained evaluators, benchmark manifests, and launcher scripts.

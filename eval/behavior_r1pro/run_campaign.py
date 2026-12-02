@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run R1 Pro BEHAVIOR-V2 parity cases in parallel for either official benchmark arm."""
+"""Run R1 Pro BEHAVIOR-1K benchmark cases in parallel."""
 from __future__ import annotations
 
 import argparse
@@ -15,8 +15,12 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 PROMPT_MANIFEST = REPO / "prompt/R1_pro/manifest.json"
 DEFAULT_OFFSETS = {
-    "statefix-230k-summary": 15000,
-    "ckpt317-xhigh-256k-301": 6000,
+    "qwen3.8-flashnext": 15000,
+    "robocoder-27b": 6000,
+}
+CASES_KEYS = {
+    "qwen3.8-flashnext": "cases_qwen3_8_flashnext",
+    "robocoder-27b": "cases_robocoder_27b",
 }
 
 
@@ -104,7 +108,7 @@ def write_summary(out_dir: Path, arm: str, cases: list[dict], results: dict[str,
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--arm", required=True, choices=("statefix-230k-summary", "ckpt317-xhigh-256k-301"))
+    ap.add_argument("--arm", required=True, choices=("qwen3.8-flashnext", "robocoder-27b"))
     ap.add_argument("--profile", type=Path, default=default_profile())
     ap.add_argument("--tasks", nargs="+", default=["all"], help="Task IDs (e.g. task00 task01) or task names, or 'all'")
     ap.add_argument("--case-ids", nargs="+", help="Explicit case IDs")
@@ -121,20 +125,19 @@ def main():
     args = ap.parse_args()
 
     manifest = json.loads(PROMPT_MANIFEST.read_text())
-    key = "cases_statefix_230k_summary" if args.arm == "statefix-230k-summary" else "cases_ckpt317_xhigh_256k_301"
-    bench = manifest["benchmarks"][f"behavior-v2-{args.arm}"]
-    cases = select_cases(manifest[key], args.tasks, args.case_ids, args.limit)
+    bench_name = f"{args.arm}_behavior"
+    bench = manifest["benchmarks"][bench_name]
+    cases = select_cases(manifest[CASES_KEYS[args.arm]], args.tasks, args.case_ids, args.limit)
     if not cases:
         raise SystemExit("No matching cases selected")
 
     if args.dry_run:
         print(json.dumps({
-            "benchmark": f"behavior-v2-{args.arm}",
+            "benchmark": bench_name,
             "arm": args.arm,
             "action_model": bench["action_model"],
             "summary_model": bench["summary_model"],
             "summary_xhigh": bench["summary_xhigh"],
-            "official_mean_q": bench["official_mean_q"],
             "selected_cases": len(cases),
             "tasks": sorted({c["task"] for c in cases}),
             "case_ids": [c["case_id"] for c in cases],
@@ -147,7 +150,7 @@ def main():
     gpus = args.gpus or profile.get("gpus") or [0]
     base_offset = args.port_offset if args.port_offset is not None else DEFAULT_OFFSETS[args.arm]
     stamp = time.strftime("%Y%m%d-%H%M%S")
-    out_dir = (args.out or REPO / "runs" / f"behavior-v2-{args.arm}-{args.label}-{stamp}").resolve()
+    out_dir = (args.out or REPO / "runs" / f"{args.arm}_behavior-{args.label}-{stamp}").resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "selected_cases.json").write_text(json.dumps(cases, indent=2) + "\n")
 

@@ -74,16 +74,7 @@ it does not import the template's implementation. New sessions cannot reuse an
 existing directory. The socket connects to the evaluator boundary; its protocol
 is documented in `robot_config/transport.md`.
 
-## Statefix Parity Release (`96df50c9`)
+## Evaluation
 
-This workspace template matches the frozen `statefix` parity revision (`96df50c9`) used for both:
-
-- **`behavior-v2-statefix-230k-summary`** (9 BEHAVIOR tasks 脳 5 instances `301/304/306/308/310` = 45 cases, `Qwen3.8-Flash-Next-FP8` action + summary with `reasoning_effort=xhigh`, 256K window / 230K compaction trigger, official mean **`0.5533`**)
-- **`behavior-v2-ckpt317-xhigh-256k-301`** (9 BEHAVIOR tasks 脳 instance `301` 脳 5 repeats = 45 cases, `Qwen3.8-27B-FullMix5-ep1` action + `Qwen3.8-Flash-Next-FP8` summary, `thinking=xhigh`, 256K window / 230K compaction trigger, official mean **`0.4808`**)
-
-Key parity additions over the initial V2 template:
-1. Eight skills enabled (`behavior-v2-baseline`, `close-box`, `cut-object`, `navigate-to-target`, `open-doors-and-drawers`, `pick-up-object`, `place-object-in-container`, `traverse-narrow-passages`).
-2. `tools/util/tool.py`: `track_object_distance` returns text only and preserves the bound clickable head view; motion tools promote `chassis_forward_2m` and `nearby_object_warning` from post-action head capture.
-3. `tools/util/perception.py`: publishes measured `proprioception/robot_state.json` (base odometry pose, EEF positions, grippers, trunk) alongside `joint_state.json`.
-
-Prompt release: [`../../prompt/R1_pro/manifest.json`](../../prompt/R1_pro/manifest.json). Self-contained parity runner: [`../../eval/behavior_r1pro/`](../../eval/behavior_r1pro/).
+Prompt release: [`../../prompt/R1_pro/manifest.json`](../../prompt/R1_pro/manifest.json).
+Evaluator: [`../../eval/behavior_r1pro/`](../../eval/behavior_r1pro/) (`scripts/run_qwen3.8-flashnext_behavior.sh`, `scripts/run_robocoder-27b_behavior.sh`).

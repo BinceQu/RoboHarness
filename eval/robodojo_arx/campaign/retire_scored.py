@@ -16,7 +16,7 @@ from archive_copy import copy_tree_verified, file_digest
 from retired_archive import remove_private_workspace, tracked_alive, unit_released
 
 
-KIT = Path('/dev/shm/rdhint-fm317repro-kit')
+KIT = Path('/dev/shm/rdhint-robodojo-kit')
 CLEANUP_LOCK = Lock()
 EVIDENCE = {
     '.runtime', '.session.json', 'AGENTS.md', 'README.md', 'perception',
@@ -161,7 +161,7 @@ def main():
         except BlockingIOError:
             return
         candidates = []
-        for path in sorted((campaign / 'attempts').glob('rdhint-fm317repro-*.json')):
+        for path in sorted((campaign / 'attempts').glob('rdhint-robodojo-*.json')):
             candidate = read(path).get('batch_id')
             if path.stem not in jobs or not candidate or Path(candidate).name != candidate or not candidate.startswith(path.stem):
                 continue

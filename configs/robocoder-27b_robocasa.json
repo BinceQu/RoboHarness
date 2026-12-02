@@ -1,7 +1,7 @@
 {
-  "campaign": "robocasa-hexashell-fullmix5-matched-ood-256k",
+  "benchmark": "robocoder-27b_robocasa",
   "split": "target",
-  "model": "Qwen3.8-27B-FullMix5-ep1",
+  "model": "BinceQu/robocoder-27b",
   "context_window": 262144,
   "max_summaries": 5,
   "wall_seconds": 0,

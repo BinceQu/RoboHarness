@@ -1,5 +1,5 @@
 {
-  "_comment": "Copy to profile.local.json and fill in your cluster paths and OpenAI-compatible model endpoint.",
+  "_comment": "Copy to profile.local.json and set local paths and model endpoint.",
   "robodojo": "../../3rd_party/RoboDojo",
   "evaluator_python": "/path/to/miniconda3/envs/RoboDojo/bin/python",
   "tool_interpreter_workspace": "../../harness/ARX_X5_Agent-dev",
@@ -18,8 +18,7 @@
     "local": "http://127.0.0.1:8000/v1"
   },
   "model_binding": {
-    "model": "Qwen3.8-27B-FullMix5-ep1",
-    "checkpoint": "checkpoint-317",
+    "model": "BinceQu/robocoder-27b",
     "fingerprint": "7e56fbd5798006f65297d7214d7181565eafba37b6453e73d7f2ad71cbd095f2",
     "generation_config_sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
     "sampling": {

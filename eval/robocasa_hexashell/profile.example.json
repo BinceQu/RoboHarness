@@ -1,5 +1,5 @@
 {
-  "_comment": "Copy to profile.local.json and set your RoboCasa/MuJoCo 3.3.1 simulator env, RoboCasa assets, SAM3, and OpenAI-compatible model endpoints. The minimal CasaSim bridge is bundled inside eval/robocasa_hexashell (no external HexaShell checkout required).",
+  "_comment": "Copy to profile.local.json and set local paths, SAM3, and model endpoints.",
   "native_source": null,
   "simulator_python": "/path/to/robocasa-venv/bin/python",
   "tool_python": "/path/to/python3.12",
@@ -12,7 +12,7 @@
   ],
   "sam3_url": "http://127.0.0.1:18300",
   "model_url": "http://127.0.0.1:8000/v1",
-  "model": "Qwen3.8-27B-FullMix5-ep1",
+  "model": "BinceQu/robocoder-27b",
   "summary_url": null,
   "summary_model": "Qwen3.8-Flash-Next-FP8",
   "summary_allowed_models": [

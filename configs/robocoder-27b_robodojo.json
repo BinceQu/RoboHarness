@@ -1,6 +1,6 @@
 {
-  "campaign": "robodojo-fullmix317-agentdev-pi-256k-finaltest",
-  "version_label": "0.3095",
+  "benchmark": "robocoder-27b_robodojo",
+  "model": "BinceQu/robocoder-27b",
   "seeds": [
     0,
     1,
@@ -52,5 +52,6 @@
     "swap_blocks"
   ],
   "prompt_root": "prompt/ARX_X5_Agent-dev",
-  "harness": "harness/ARX_X5_Agent-dev"
+  "harness": "harness/ARX_X5_Agent-dev",
+  "evaluator_root": "eval/robodojo_arx"
 }

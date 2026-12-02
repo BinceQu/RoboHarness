@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run RoboCasa HexaShell FullMix5 Matched-OOD 256K evaluation cases in parallel."""
+"""Run RoboCasa365 OOD evaluation cases in parallel."""
 from __future__ import annotations
 
 import argparse
@@ -123,7 +123,7 @@ def main():
     ap.add_argument('--profile', type=Path, default=default_profile())
     ap.add_argument('--robocasa-assets', type=Path, help='Override HEXA_ROBOCASA_ASSETS directory')
     ap.add_argument('--out', type=Path)
-    ap.add_argument('--label', default='ood256k')
+    ap.add_argument('--label', default='eval')
     ap.add_argument('--tasks', nargs='+', default=['all'])
     ap.add_argument('--case-ids', nargs='+')
     ap.add_argument('--limit', type=int)

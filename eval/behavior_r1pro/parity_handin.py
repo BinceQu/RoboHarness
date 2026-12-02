@@ -1,12 +1,23 @@
-"""Completion validation rules for R1 Pro BEHAVIOR V2 parity arms."""
+"""Completion validation rules for R1 Pro BEHAVIOR-1K evaluation arms."""
 import json
 import math
 
-ARMS_NO_EARLY_HANDIN = frozenset({"statefix-230k-summary", "ckpt317-xhigh-256k-301"})
-ARMS_SHARED_301 = frozenset({"ckpt317-xhigh-256k-301"})
+ARM_ALIASES = {
+    "qwen3.8-flashnext": "qwen3.8-flashnext",
+    "robocoder-27b": "robocoder-27b",
+    "statefix-230k-summary": "qwen3.8-flashnext",
+    "ckpt317-xhigh-256k-301": "robocoder-27b",
+}
+ARMS_NO_EARLY_HANDIN = frozenset({"qwen3.8-flashnext", "robocoder-27b"})
+ARMS_SHARED_301 = frozenset({"robocoder-27b"})
+
+
+def normalize_arm(arm: str) -> str:
+    return ARM_ALIASES.get(arm, arm)
 
 
 def handin_valid(arm: str, comparison: dict, max_ticks: int) -> bool:
+    arm = normalize_arm(arm)
     score, steps = comparison.get("q"), comparison.get("steps")
     if (type(score) not in (float, int) or not math.isfinite(score) or not 0 <= score <= 1
             or type(steps) is not int or steps < 0 or comparison.get("max_ticks") != max_ticks):
@@ -21,6 +32,7 @@ def handin_valid(arm: str, comparison: dict, max_ticks: int) -> bool:
 
 
 def completed_attempt(arm: str, attempt, max_ticks: int) -> bool:
+    arm = normalize_arm(arm)
     try:
         if (attempt / "SUPERSEDED.json").exists():
             return False

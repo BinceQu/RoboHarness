@@ -1,7 +1,6 @@
 {
-  "id": "robodojo-fullmix317-agentdev-pi-256k-finaltest",
-  "version_label": "0.3095",
-  "description": "42 RoboDojo tasks, official seeds 0/1/2, instance 0, Pi 256K Agent-dev Finaltest prompt release",
+  "id": "robocoder-27b_robodojo",
+  "description": "42 RoboDojo tasks, official seeds 0/1/2, instance 0.",
   "seeds": [
     0,
     1,
@@ -263,12 +262,5 @@
       "source": "finaltest_base"
     }
   ],
-  "unvalidated_candidates_not_selected": [
-    "classify_objects",
-    "play_Xylophone",
-    "swap_T"
-  ],
-  "reported_score": 0.3095,
-  "score_reference": "user-designated monitor score for this prompt/harness release",
   "workspace_prompt_link": "harness/ARX_X5_Agent-dev/prompts -> ../../prompt/ARX_X5_Agent-dev"
 }

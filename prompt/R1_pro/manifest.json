@@ -1,7 +1,6 @@
 {
   "schema": "roboharness.r1pro.prompt-release.v1",
   "workspace_template": "harness/R1_pro",
-  "template_statefix_commit": "96df50c9b992a90016d9a43bf36d3b8f3dfed7fc",
   "evaluator": {
     "name": "BEHAVIOR-1K",
     "version": "3.9.3",
@@ -175,8 +174,8 @@
     }
   ],
   "benchmarks": {
-    "behavior-v2-statefix-230k-summary": {
-      "arm": "statefix-230k-summary",
+    "qwen3.8-flashnext_behavior": {
+      "arm": "qwen3.8-flashnext",
       "action_model": "Qwen3.8-Flash-Next-FP8",
       "summary_model": "Qwen3.8-Flash-Next-FP8",
       "thinking": "xhigh",
@@ -187,12 +186,11 @@
       "reserve_tokens": 32144,
       "keep_recent_tokens": 4000,
       "no_early_handin": true,
-      "cases_count": 45,
-      "official_mean_q": 0.553263
+      "cases_count": 45
     },
-    "behavior-v2-ckpt317-xhigh-256k-301": {
-      "arm": "ckpt317-xhigh-256k-301",
-      "action_model": "Qwen3.8-27B-FullMix5-ep1",
+    "robocoder-27b_behavior": {
+      "arm": "robocoder-27b",
+      "action_model": "BinceQu/robocoder-27b",
       "summary_model": "Qwen3.8-Flash-Next-FP8",
       "thinking": "xhigh",
       "summary_xhigh": false,
@@ -202,11 +200,10 @@
       "reserve_tokens": 32144,
       "keep_recent_tokens": 4000,
       "no_early_handin": true,
-      "cases_count": 45,
-      "official_mean_q": 0.480776
+      "cases_count": 45
     }
   },
-  "cases_statefix_230k_summary": [
+  "cases_qwen3_8_flashnext": [
     {
       "order": 1,
       "case_id": "task00_i301",
@@ -1018,7 +1015,7 @@
       "rendered_user_message_sha256": "cc2f1ea7d5f8ba7e3372713e469dd87b868a7d66a564498394f4887d3c648d5e"
     }
   ],
-  "cases_ckpt317_xhigh_256k_301": [
+  "cases_robocoder_27b": [
     {
       "order": 1,
       "case_id": "task00_i301_r0",

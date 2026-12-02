@@ -1,7 +1,7 @@
 {
-  "id": "robocasa-hexashell-fullmix5-matched-ood-256k",
+  "id": "robocoder-27b_robocasa",
   "input_protocol": "native-task-notes-v1",
-  "description": "50 RoboCasa Target OOD tasks (100 frozen layout/style cases), Pi 256K HexaShell port prompt release",
+  "description": "50 RoboCasa365 Target OOD tasks (100 frozen layout/style cases).",
   "task_count": 50,
   "case_count": 100,
   "operating_guidance_file": "harness/Panda_HexaShell_port/tools/OPERATING.md",

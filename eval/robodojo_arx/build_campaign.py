@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""Materialize a self-contained RoboDojo FullMix317 Agent-dev campaign directory.
-
-The repository holds the campaign code (`campaign/`), the Pi runtime
-(`runtime/`), the simulator bridge (`simulator_bridge/`), the frozen case list
-(`data/finaltest_cases.json`), the prompt release (`prompt/ARX_X5_Agent-dev`)
-and the workspace template (`harness/ARX_X5_Agent-dev`). This script copies
-them into a state directory (default `runs/fullmix317-<label>-<stamp>`) that
-per-host workers write into, and writes the plan, assignments, model binding,
-summary policy, and release files.
-
-Deployment facts (RoboDojo checkout or prebuilt simulator dir, evaluator Python,
-router URLs, model binding) are supplied via `--profile` (see
-`profile.example.json`).
-"""
+"""Materialize a self-contained RoboDojo evaluation campaign directory."""
 from __future__ import annotations
 
 import argparse
@@ -26,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SELECTION = 'official_seed012_instance0_harness_v2'
-PREFIX = 'rdhint-fm317repro'
+PREFIX = 'rdhint-robodojo'
 SKIP_WORKSPACE = {'dependencies', 'prompts', '__pycache__', '.venv', '.python', 'perception', 'tool_call_history'}
 
 sys.path.insert(0, str(HERE))
@@ -85,7 +72,7 @@ def main():
 
     profile = json.loads(args.profile.read_text())
     stamp = time.strftime('%Y%m%d-%H%M%S')
-    out = (args.out or REPO / 'runs' / f'fullmix317-{args.label}-{stamp}').resolve()
+    out = (args.out or REPO / 'runs' / f'robodojo-{args.label}-{stamp}').resolve()
     if out.exists():
         raise SystemExit(f'refusing to reuse {out}')
     out.mkdir(parents=True)
@@ -154,7 +141,7 @@ def main():
         job = json.loads(json.dumps(case))
         job['id'] = f"{PREFIX}-t{case['rank']:02d}-{case['task']}-s{case['seed']}-l{case['instance']}"
         row = job['row']
-        row['test_id'] = f"s{case['seed']}:l0:fm317repro:nohint"
+        row['test_id'] = f"s{case['seed']}:l0:eval:nohint"
         row['selection_policy'] = SELECTION
         row['eligible_for_sft'] = False
         rel_layout = Path(row['layout_path'])
@@ -194,7 +181,7 @@ def main():
 
     plan.update(
         id=out.name,
-        name=f'robodojo-fullmix317-repro-{args.label}',
+        name=f'robodojo-{args.label}',
         created_at=time.time(),
         jobs=jobs,
         total=len(jobs),
@@ -218,7 +205,7 @@ def main():
         selection={'seeds': args.seeds, 'instance': 0, 'total': len(jobs)},
         selection_policy=SELECTION,
         slug=out.name,
-        baseline='repo:eval/fullmix317',
+        baseline='repo:eval/robodojo_arx',
         hosts={
             h: {
                 'loading_limit': profile.get('loading_limit', {}).get(h, 4),
@@ -230,7 +217,7 @@ def main():
     plan['finish_policy']['allowed_reasons'] = ['full_score', 'max_ticks']
     plan['finish_policy']['id'] = 'full_score_or_max_ticks'
     plan['summary_policy'] = {'model': binding.get('summary_model'), 'fallback': None}
-    plan['groups']['clean_sft']['label'] = 'Agent Dev Pi 路 256K (repository reproduction)'
+    plan['groups']['clean_sft']['label'] = 'RoboCoder-27B · RoboDojo'
     plan['groups']['clean_sft']['instance'] = 0
     plan['groups']['clean_sft']['total'] = len(jobs)
     (out / 'PLAN.json').write_text(json.dumps(plan, indent=2) + '\n')

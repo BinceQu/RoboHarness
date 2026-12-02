@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Run one R1 Pro BEHAVIOR-V2 parity episode using the repo's harness/R1_pro and prompt/R1_pro.
-
-Supports both official benchmarks:
-  - statefix-230k-summary:  9 tasks x 5 instances (301/304/306/308/310),
-    action=Qwen3.8-Flash-Next-FP8, summary=Qwen3.8-Flash-Next-FP8, summary_xhigh=True
-  - ckpt317-xhigh-256k-301: 9 tasks x instance 301 x 5 repeats (r0..r4),
-    action=Qwen3.8-27B-FullMix5-ep1, summary=Qwen3.8-Flash-Next-FP8, summary_xhigh=False
-"""
+"""Run one R1 Pro BEHAVIOR-1K evaluation episode."""
 from __future__ import annotations
 
 import argparse
@@ -39,7 +32,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(TEMPLATE))
 sys.path.insert(0, str(INTERFACE))
 
-from parity_handin import ARMS_NO_EARLY_HANDIN, handin_valid  # noqa: E402
+from parity_handin import ARMS_NO_EARLY_HANDIN, handin_valid, normalize_arm  # noqa: E402
 from tools.util.protocol import request  # noqa: E402
 from tools.util.receipt import camera_observation_ready  # noqa: E402
 from tools.util.session import create  # noqa: E402
@@ -95,9 +88,19 @@ def raise_open_file_limit() -> None:
         pass
 
 
+LEGACY_ARM_KEYS = {
+    "qwen3.8-flashnext": "statefix-230k-summary",
+    "robocoder-27b": "ckpt317-xhigh-256k-301",
+}
+CASES_KEYS = {
+    "qwen3.8-flashnext": "cases_qwen3_8_flashnext",
+    "robocoder-27b": "cases_robocoder_27b",
+}
+
+
 def resolve_arm_routes(profile: dict, arm: str) -> tuple[dict, dict]:
     arms_cfg = profile.get("arms", {})
-    arm_cfg = arms_cfg.get(arm, {})
+    arm_cfg = arms_cfg.get(arm) or arms_cfg.get(LEGACY_ARM_KEYS.get(arm, ""), {})
     action = {
         "upstream": arm_cfg.get("action_url") or profile["action_url"],
         "model": arm_cfg.get("action_model") or profile["action_model"],
@@ -120,11 +123,10 @@ class R1ProCase:
         self.args = args
         self.profile = profile
         self.manifest = manifest
-        self.arm = args.arm
-        key = "cases_statefix_230k_summary" if self.arm == "statefix-230k-summary" else "cases_ckpt317_xhigh_256k_301"
-        bench_key = f"behavior-v2-{self.arm}"
+        self.arm = normalize_arm(args.arm)
+        bench_key = f"{self.arm}_behavior"
         self.bench = manifest["benchmarks"][bench_key]
-        cases = manifest[key]
+        cases = manifest[CASES_KEYS[self.arm]]
         c = next((x for x in cases if x["case_id"] == args.case_id), None)
         if c is None:
             raise SystemExit(f"Unknown case_id {args.case_id!r} for arm {self.arm!r}")
@@ -228,7 +230,7 @@ class R1ProCase:
             "ROBOHARNESS_TASK_ID": str(int(self.spec["task"][4:])),
             "ROBOHARNESS_GPU": gpu,
             "ROBOHARNESS_MAX_STEPS": str(self.spec["max_ticks"]),
-            "ROBOHARNESS_PROTOCOL": "behavior-v2-statefix-xhigh-256k",
+            "ROBOHARNESS_PROTOCOL": "behavior-r1pro-256k",
             "CUDA_VISIBLE_DEVICES": gpu,
             "BEHAVIOR_EVAL_TEST_PHYSICAL_GPU": gpu,
             "BEHAVIOR_INTERFACE_PHYSICAL_GPU": gpu,
@@ -485,7 +487,7 @@ class R1ProCase:
             return None
 
         contract = {
-            "session_key": f"behavior-v2-r1pro:{self.arm}:{self.spec['case_id']}:{self.path.name}",
+            "session_key": f"behavior-r1pro:{self.arm}:{self.spec['case_id']}:{self.path.name}",
             "use_action_session_buffer": True,
             "thinking": self.bench["thinking"],
             "workspace": str(cwd),
@@ -634,7 +636,7 @@ class R1ProCase:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--arm", required=True, choices=("statefix-230k-summary", "ckpt317-xhigh-256k-301"))
+    ap.add_argument("--arm", required=True, choices=("qwen3.8-flashnext", "robocoder-27b"))
     ap.add_argument("--case-id", required=True)
     ap.add_argument("--profile", type=Path, required=True)
     ap.add_argument("--out-dir", type=Path, required=True)

@@ -111,7 +111,7 @@ def state(host, job, active_units):
 def current_units():
     result = subprocess.check_output(
         ['systemctl', '--user', 'list-units', '--type=service', '--no-legend', '--plain',
-         '--state=active,reloading,activating,deactivating', 'rdhint-fm317repro-*.service'],
+         '--state=active,reloading,activating,deactivating', 'rdhint-robodojo-*.service'],
         text=True, timeout=8,
     )
     return {line.split()[0] for line in result.splitlines() if line.split()}

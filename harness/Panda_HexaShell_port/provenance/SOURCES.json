@@ -1,5 +1,5 @@
 {
-  "campaign": "robocasa-hexashell-fullmix5-matched-ood-256k",
+  "campaign": "robocoder-27b_robocasa",
   "upstream": {
     "hexashell_repo": "https://github.com/HexaFuture/HexaShell",
     "hexashell_commit": "e0190ddb757955131578e9f9071f4ee8e7113f7a",

@@ -18,12 +18,8 @@ case "$mode" in
   -h|--help|"")
     cat <<'EOF'
 Usage:
-  scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh run [options]
-    Run one or more frozen Target OOD 256K cases (supports --tasks, --case-ids,
-    --gpus, --workers, --profile, --dry-run).
-
-  scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh episode [options]
-    Invoke hexashell_evaluator.episode directly for a single episode.
+  scripts/run_robocoder-27b_robocasa.sh [run] [options]
+  scripts/run_robocoder-27b_robocasa.sh episode [options]
 EOF
     exit 0
     ;;

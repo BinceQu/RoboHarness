@@ -4,9 +4,9 @@
 
 ## Minimal Coding Harness, General Robot Agents
 
-**[Project Page](https://roboharness-lab.github.io/) · [Full Paper (arXiv)](https://arxiv.org/abs/2610.14018) · [Paper Summary](https://roboharness-lab.github.io/paper/) · [V1 Technical Report](https://roboharness-lab.github.io/v1/) · [Reproduce Benchmarks](#reproducing-paper-benchmarks) · [Documentation](docs/setup.md) · [中文](README.zh-CN.md)**
+**[Project Page](https://roboharness-lab.github.io/) · [Full Paper (arXiv)](https://arxiv.org/abs/2610.14018) · [Paper Summary](https://roboharness-lab.github.io/paper/) · [Model (HF)](https://huggingface.co/BinceQu/robocoder-27b) · [V1 Technical Report](https://roboharness-lab.github.io/v1/) · [Reproduce Benchmarks](#reproducing-paper-benchmarks) · [Documentation](docs/setup.md) · [中文](README.zh-CN.md)**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#reproducing-paper-benchmarks) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018)
+[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#reproducing-paper-benchmarks) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018) [![Model](https://img.shields.io/badge/HuggingFace-RoboCoder--27B-ffb000?style=flat-square)](https://huggingface.co/BinceQu/robocoder-27b)
 
 <img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness overview, RoboCoder-27B benchmark scores, IK rollouts, and ~200M-token data mixture" width="100%">
 
@@ -16,7 +16,7 @@
 
 ## News
 
-- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)* ([web summary](https://roboharness-lab.github.io/paper/)). Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/fullmix317`, `eval/robocasa_hexashell`), and unified simulator submodules under [`3rd_party/`](3rd_party/).
+- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)* ([web summary](https://roboharness-lab.github.io/paper/)). Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/robodojo_arx`, `eval/robocasa_hexashell`), open-weight model [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b), and unified simulator submodules under [`3rd_party/`](3rd_party/).
 - **2026-11-05** · [GPT-6 Astra zero-shot performance on 100 BEHAVIOR tasks](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q) with RoboHarness V2. All rollout trajectories, prompts and agent settings are [open-sourced on Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior).
 - **2026-10-25** · RoboHarness V2 open-sourced: [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/) ([`harness/`](harness/)).
 - **2026-10-07** · Code open-sourced on GitHub.
@@ -88,17 +88,17 @@ RoboHarness/
 │   ├── RoboDojo/            # RoboDojo-Benchmark/RoboDojo
 │   └── robocasa/            # robocasa/robocasa
 ├── harness/                 # Three flat agent workspace templates
-│   ├── R1_pro/              # Humanoid mobile manipulation (BEHAVIOR-1K, statefix)
+│   ├── R1_pro/              # Humanoid mobile manipulation (BEHAVIOR-1K)
 │   ├── ARX_X5_Agent-dev/    # Dual-arm tabletop manipulation (RoboDojo)
-│   └── Panda_HexaShell_port/# Single-arm mobile manipulation (RoboCasa365 Target OOD)
+│   └── Panda_HexaShell_port/# Single-arm mobile manipulation (RoboCasa365)
 ├── prompt/                  # Frozen task prompts & SHA-256 manifests per workspace
 │   ├── R1_pro/
 │   ├── ARX_X5_Agent-dev/
 │   └── Panda_HexaShell_port/
 ├── eval/                    # Self-contained benchmark evaluators & simulator interfaces
-│   ├── behavior_r1pro/      # BEHAVIOR-1K V2 256K xhigh parity runner
-│   ├── fullmix317/          # RoboDojo 42-task × 3-seed Finaltest runner & simulator bridge
-│   ├── robocasa_hexashell/  # RoboCasa365 50-task × 2-OOD 256K runner (self-contained bridge)
+│   ├── behavior_r1pro/      # BEHAVIOR-1K evaluator (R1 Pro)
+│   ├── robodojo_arx/        # RoboDojo evaluator & simulator bridge (ARX X5)
+│   ├── robocasa_hexashell/  # RoboCasa365 OOD evaluator (Panda)
 │   ├── behavior/            # BEHAVIOR RGB-D interface & official evaluator wrapper
 │   └── viewer/              # Read-only trajectory viewers
 ├── configs/                 # Frozen benchmark manifests & example session configs
@@ -119,12 +119,12 @@ cd RoboHarness
 
 Each paper benchmark ships with a frozen workspace template, SHA-256-verified prompts/cases, a `profile.example.json` template (copy to `profile.local.json`, gitignored), and a self-contained launcher:
 
-| Benchmark | Workspace & Prompt | Simulator (`3rd_party/`) | Evaluator & Launcher |
-| :--- | :--- | :--- | :--- |
-| **BEHAVIOR-1K** (`statefix-230k-summary`, 9×5 = 45 cases, `Qwen3.8-Flash-Next`) | [`harness/R1_pro`](harness/R1_pro/) · [`prompt/R1_pro`](prompt/R1_pro/) | [`3rd_party/BEHAVIOR`](3rd_party/) | [`eval/behavior_r1pro/`](eval/behavior_r1pro/README.md)<br>`scripts/run_behavior_v2_statefix_230k_summary.sh` |
-| **BEHAVIOR-1K** (`ckpt317-xhigh-256k-301`, 9×5 = 45 cases, `RoboCoder-27B`) | [`harness/R1_pro`](harness/R1_pro/) · [`prompt/R1_pro`](prompt/R1_pro/) | [`3rd_party/BEHAVIOR`](3rd_party/) | [`eval/behavior_r1pro/`](eval/behavior_r1pro/README.md)<br>`scripts/run_behavior_v2_ckpt317_xhigh_256k_301.sh` |
-| **RoboDojo** (`fullmix317-agentdev-pi-256k-finaltest`, 42×3 = 126 cases) | [`harness/ARX_X5_Agent-dev`](harness/ARX_X5_Agent-dev/) · [`prompt/ARX_X5_Agent-dev`](prompt/ARX_X5_Agent-dev/) | [`3rd_party/RoboDojo`](3rd_party/) | [`eval/fullmix317/`](eval/fullmix317/README.md)<br>`eval/fullmix317/build_campaign.py` + `campaign/worker.py` |
-| **RoboCasa365** (`robocasa-hexashell-fullmix5-matched-ood-256k`, 50×2 = 100 OOD cases) | [`harness/Panda_HexaShell_port`](harness/Panda_HexaShell_port/) · [`prompt/Panda_HexaShell_port`](prompt/Panda_HexaShell_port/) | [`3rd_party/robocasa`](3rd_party/) | [`eval/robocasa_hexashell/`](eval/robocasa_hexashell/README.md)<br>`scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh` |
+| Benchmark | Model | Workspace & Prompt | Simulator (`3rd_party/`) | Evaluator & Launcher |
+| :--- | :--- | :--- | :--- | :--- |
+| **BEHAVIOR-1K** (9×5 = 45 cases) | `Qwen3.8-Flash-Next` | [`harness/R1_pro`](harness/R1_pro/) · [`prompt/R1_pro`](prompt/R1_pro/) | [`3rd_party/BEHAVIOR`](3rd_party/) | [`eval/behavior_r1pro/`](eval/behavior_r1pro/README.md)<br>`scripts/run_qwen3.8-flashnext_behavior.sh` |
+| **BEHAVIOR-1K** (9×5 = 45 cases) | [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b) | [`harness/R1_pro`](harness/R1_pro/) · [`prompt/R1_pro`](prompt/R1_pro/) | [`3rd_party/BEHAVIOR`](3rd_party/) | [`eval/behavior_r1pro/`](eval/behavior_r1pro/README.md)<br>`scripts/run_robocoder-27b_behavior.sh` |
+| **RoboDojo** (42×3 = 126 cases) | [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b) | [`harness/ARX_X5_Agent-dev`](harness/ARX_X5_Agent-dev/) · [`prompt/ARX_X5_Agent-dev`](prompt/ARX_X5_Agent-dev/) | [`3rd_party/RoboDojo`](3rd_party/) | [`eval/robodojo_arx/`](eval/robodojo_arx/README.md)<br>`scripts/run_robocoder-27b_robodojo.sh` |
+| **RoboCasa365** (50×2 = 100 OOD cases) | [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b) | [`harness/Panda_HexaShell_port`](harness/Panda_HexaShell_port/) · [`prompt/Panda_HexaShell_port`](prompt/Panda_HexaShell_port/) | [`3rd_party/robocasa`](3rd_party/) | [`eval/robocasa_hexashell/`](eval/robocasa_hexashell/README.md)<br>`scripts/run_robocoder-27b_robocasa.sh` |
 
 ### Quick Start Commands
 
@@ -133,15 +133,15 @@ Each paper benchmark ships with a frozen workspace template, SHA-256-verified pr
 python3 scripts/fetch_assets.py --group v2-r1pro --group v2-x5
 
 # 2. Dry-run verification across all benchmarks (no GPUs or model servers needed)
-bash scripts/run_behavior_v2_statefix_230k_summary.sh --dry-run
-bash scripts/run_behavior_v2_ckpt317_xhigh_256k_301.sh --dry-run
-bash scripts/run_robodojo_fullmix317_agentdev_pi256k_finaltest.sh --task align_blocks --seed 0 --dry-run
-bash scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh run --tasks CloseBlenderLid CloseFridge --dry-run
+bash scripts/run_qwen3.8-flashnext_behavior.sh --dry-run
+bash scripts/run_robocoder-27b_behavior.sh --dry-run
+bash scripts/run_robocoder-27b_robodojo.sh --task align_blocks --seed 0 --dry-run
+bash scripts/run_robocoder-27b_robocasa.sh --tasks CloseBlenderLid CloseFridge --dry-run
 ```
 
-For full per-benchmark environment setup (Isaac Sim / OmniGibson, RoboDojo conda env, RoboCasa + robosuite `5ce6643f` + MuJoCo `3.3.1`, SAM3 server, Pi 1.3.0, and OpenAI-compatible model serving), see:
+For per-benchmark environment setup (Isaac Sim / OmniGibson, RoboDojo, RoboCasa + robosuite + MuJoCo, SAM3, Pi, and OpenAI-compatible serving of [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b)), see:
 - **BEHAVIOR-1K (`R1_pro`)**: [`eval/behavior_r1pro/README.md`](eval/behavior_r1pro/README.md)
-- **RoboDojo (`ARX_X5_Agent-dev`)**: [`eval/fullmix317/README.md`](eval/fullmix317/README.md)
+- **RoboDojo (`ARX_X5_Agent-dev`)**: [`eval/robodojo_arx/README.md`](eval/robodojo_arx/README.md)
 - **RoboCasa365 (`Panda_HexaShell_port`)**: [`eval/robocasa_hexashell/README.md`](eval/robocasa_hexashell/README.md)
 
 ---

@@ -234,7 +234,7 @@
               <th>Embodiment &amp; Benchmark</th>
               <th>Workspace &amp; Prompts</th>
               <th>Simulator (<code>3rd_party/</code>)</th>
-              <th>Evaluator</th>
+              <th>Launcher</th>
             </tr>
           </thead>
           <tbody>
@@ -242,25 +242,26 @@
               <td><b>R1 Pro</b> &middot; BEHAVIOR-1K (9&times;5)</td>
               <td><code>harness/R1_pro</code> &middot; <code>prompt/R1_pro</code></td>
               <td><code>3rd_party/BEHAVIOR</code></td>
-              <td><code>eval/behavior_r1pro</code></td>
+              <td><code>run_qwen3.8-flashnext_behavior.sh</code><br><code>run_robocoder-27b_behavior.sh</code></td>
             </tr>
             <tr>
               <td><b>ARX X5</b> &middot; RoboDojo (42&times;3)</td>
               <td><code>harness/ARX_X5_Agent-dev</code> &middot; <code>prompt/ARX_X5_Agent-dev</code></td>
               <td><code>3rd_party/RoboDojo</code></td>
-              <td><code>eval/fullmix317</code></td>
+              <td><code>run_robocoder-27b_robodojo.sh</code></td>
             </tr>
             <tr>
               <td><b>Panda</b> &middot; RoboCasa365 OOD (50&times;2)</td>
               <td><code>harness/Panda_HexaShell_port</code> &middot; <code>prompt/Panda_HexaShell_port</code></td>
               <td><code>3rd_party/robocasa</code></td>
-              <td><code>eval/robocasa_hexashell</code></td>
+              <td><code>run_robocoder-27b_robocasa.sh</code></td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="links" style="margin-top:26px">
         <a class="button primary" href="https://github.com/BinceQu/RoboHarness" target="_blank" rel="noopener"><span class="en">Open GitHub Repository &rarr;</span><span class="zh">前往 GitHub 仓库 &rarr;</span></a>
+        <a class="button" href="https://huggingface.co/BinceQu/robocoder-27b" target="_blank" rel="noopener"><span class="en">RoboCoder-27B (Hugging Face)</span><span class="zh">RoboCoder-27B 模型权重</span></a>
         <a class="button" href="../v2/"><span class="en">RoboHarness V2 Walkthrough</span><span class="zh">查看 V2 架构详解</span></a>
         <a class="button" href="../astra/"><span class="en">GPT-6 Astra 100-Task Gallery</span><span class="zh">查看 Astra 100 任务实测</span></a>
       </div>

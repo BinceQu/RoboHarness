@@ -1,4 +1,4 @@
-"""Submit FullMix317 Pi episodes on verified success or ticks."""
+"""Submit RoboDojo episodes on verified success or tick exhaustion."""
 import time
 
 

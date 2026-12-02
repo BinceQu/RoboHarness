@@ -25,7 +25,7 @@ def resolve_pi_agent() -> Path:
     sibling = HERE.parent / "pi_agent"
     if sibling.is_dir():
         return sibling
-    fallback = HERE.parents[2] / "eval/fullmix317/runtime/pi_agent"
+    fallback = HERE.parents[2] / "eval/robodojo_arx/runtime/pi_agent"
     if fallback.is_dir():
         return fallback
     raise FileNotFoundError("Cannot locate pi_agent runtime directory")

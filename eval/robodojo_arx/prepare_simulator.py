@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble a non-destructive RoboDojo simulator overlay for FullMix317 campaigns.
-
-Links large untouched RoboDojo directories (`Assets`, `XPolicyLab`, `env_cfg`,
-`third_party`), copies only the patched subtrees (`env`, `src`, `task`, `utils`)
-and applies `simulator_bridge/patches/robodojo_fullmix317.patch`, and installs
-the clean `shared_live/` and `shared_sync/` bridge modules.
-"""
+"""Assemble a non-destructive RoboDojo simulator overlay from 3rd_party/RoboDojo."""
 from __future__ import annotations
 
 import argparse
@@ -16,7 +10,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 BRIDGE = HERE / 'simulator_bridge'
-PATCH = BRIDGE / 'patches' / 'robodojo_fullmix317.patch'
+PATCH = BRIDGE / 'patches' / 'robodojo_bridge.patch'
 OVERLAY = BRIDGE / 'overlay'
 LINK_DIRS = ('Assets', 'XPolicyLab', 'env_cfg', 'third_party')
 PATCHED_DIRS = ('env', 'src', 'task', 'utils')

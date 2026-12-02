@@ -30,7 +30,7 @@ const SUMMARY_MAX_TOKENS = Number(process.env.ROBOT_PI_SUMMARY_MAX_TOKENS ?? "32
 const SUMMARY_AUDIT = process.env.ROBOT_PI_SUMMARY_AUDIT ?? "";
 // Empty/truncated summaries are retried; transport/route errors wait without limit (no fallback model).
 const MAX_MODEL_FAILURES = 5;
-const XHIGH_CKPT317 = process.env.ROBOT_PI_XHIGH_MODE === "1" || /\/runs\/(?:ckpt317-xhigh-256k(?:-301)?|statefix-230k-summary)\//.test(process.env.ROBOT_WORKSPACE ?? "");
+const XHIGH_MODE = process.env.ROBOT_PI_XHIGH_MODE === "1";
 const SUMMARY_XHIGH = process.env.ROBOT_PI_SUMMARY_XHIGH === "1";
 const COMPACT_PROMPT_FILE = process.env.ROBOT_PI_COMPACT_PROMPT ?? "";
 const FORMAT_AUDIT = SUMMARY_AUDIT.replace(/[^/]*$/, "format-retry-audit.jsonl");
@@ -212,10 +212,8 @@ export default function robotWorkspace(pi: ExtensionAPI) {
 				first_kept_entry: prep.firstKeptEntryId, fallback: "none" });
 			try {
 				const options = { maxTokens: SUMMARY_MAX_TOKENS, signal: event.signal, apiKey: "local-flashnext" };
-				// Action-model usage describes the full, untrimmed CKPT317 prompt.
-				// Let FlashNext budget its own prompt and the requested output instead.
-				const flashNextOptions = { ...options, reasoningEffort: SUMMARY_XHIGH ? "xhigh" as const : XHIGH_CKPT317 ? "xhigh" as const : "high" as const };
-				const response = XHIGH_CKPT317
+				const flashNextOptions = { ...options, reasoningEffort: SUMMARY_XHIGH ? "xhigh" as const : XHIGH_MODE ? "xhigh" as const : "high" as const };
+				const response = XHIGH_MODE
 					? await complete(model as any, context as any, flashNextOptions)
 					: await completeSimple(model as any, context as any, { ...options, reasoning: "high" });
 				if (response.stopReason === "error" || response.stopReason === "length") {
@@ -239,7 +237,7 @@ export default function robotWorkspace(pi: ExtensionAPI) {
 				modelFailures += modelSide ? 1 : 0;
 				await audit({ event: "summary_waiting", route: SUMMARY_ROUTE, model: SUMMARY_MODEL, attempt,
 					error: String(e), model_side_failures: modelFailures, fallback: "none" });
-				if (!XHIGH_CKPT317 && modelFailures >= MAX_MODEL_FAILURES) {
+				if (!XHIGH_MODE && modelFailures >= MAX_MODEL_FAILURES) {
 					// As Claude Code after a failed compaction: keep the session, retry at the next threshold check.
 					await audit({ event: "summary_cancelled", route: SUMMARY_ROUTE, model: SUMMARY_MODEL, attempt, fallback: "none" });
 					return { cancel: true };

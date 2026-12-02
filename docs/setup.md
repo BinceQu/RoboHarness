@@ -36,9 +36,9 @@ Each evaluator includes a `profile.example.json` template (copy to gitignored
 
 | Benchmark | Guide | Launcher |
 | --- | --- | --- |
-| **BEHAVIOR-1K (`R1_pro`)** | [`eval/behavior_r1pro/README.md`](../eval/behavior_r1pro/README.md) | `scripts/run_behavior_v2_statefix_230k_summary.sh`<br>`scripts/run_behavior_v2_ckpt317_xhigh_256k_301.sh` |
-| **RoboDojo (`ARX_X5_Agent-dev`)** | [`eval/fullmix317/README.md`](../eval/fullmix317/README.md) | `eval/fullmix317/build_campaign.py` + `eval/fullmix317/campaign/worker.py` |
-| **RoboCasa365 (`Panda_HexaShell_port`)** | [`eval/robocasa_hexashell/README.md`](../eval/robocasa_hexashell/README.md) | `scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh` |
+| **BEHAVIOR-1K (`R1_pro`)** | [`eval/behavior_r1pro/README.md`](../eval/behavior_r1pro/README.md) | `scripts/run_qwen3.8-flashnext_behavior.sh`<br>`scripts/run_robocoder-27b_behavior.sh` |
+| **RoboDojo (`ARX_X5_Agent-dev`)** | [`eval/robodojo_arx/README.md`](../eval/robodojo_arx/README.md) | `scripts/run_robocoder-27b_robodojo.sh` |
+| **RoboCasa365 (`Panda_HexaShell_port`)** | [`eval/robocasa_hexashell/README.md`](../eval/robocasa_hexashell/README.md) | `scripts/run_robocoder-27b_robocasa.sh` |
 
 ## 4. Shared Runtime Requirements
 

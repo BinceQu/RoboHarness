@@ -40,8 +40,8 @@ relay_auth.json
 /reference_results/
 /validation_results/
 !3rd_party/RoboDojo/
-eval/fullmix317/profile.lab.json
-eval/fullmix317/profile.local.json
+eval/robodojo_arx/profile.lab.json
+eval/robodojo_arx/profile.local.json
 !3rd_party/robocasa/
 eval/robocasa_hexashell/profile.lab*.json
 eval/robocasa_hexashell/profile.local*.json

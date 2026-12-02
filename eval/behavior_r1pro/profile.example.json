@@ -1,5 +1,5 @@
 {
-  "_comment": "Copy to profile.local.json and set local BEHAVIOR v3.9.3, OmniGibson data, R1_pro workspace venv, and OpenAI-compatible model endpoints.",
+  "_comment": "Copy to profile.local.json and set local paths and model endpoints.",
   "behavior_root": "../../3rd_party/BEHAVIOR",
   "evaluator_python": "/path/to/conda/envs/behavior-v393/bin/python",
   "evaluator_deps_dir": null,
@@ -18,19 +18,19 @@
     3
   ],
   "action_url": "http://127.0.0.1:8000",
-  "action_model": "Qwen3.8-27B-FullMix5-ep1",
+  "action_model": "BinceQu/robocoder-27b",
   "summary_url": "http://127.0.0.1:8001",
   "summary_model": "Qwen3.8-Flash-Next-FP8",
   "arms": {
-    "statefix-230k-summary": {
+    "qwen3.8-flashnext": {
       "action_url": "http://127.0.0.1:8001",
       "action_model": "Qwen3.8-Flash-Next-FP8",
       "summary_url": "http://127.0.0.1:8001",
       "summary_model": "Qwen3.8-Flash-Next-FP8"
     },
-    "ckpt317-xhigh-256k-301": {
+    "robocoder-27b": {
       "action_url": "http://127.0.0.1:8000",
-      "action_model": "Qwen3.8-27B-FullMix5-ep1",
+      "action_model": "BinceQu/robocoder-27b",
       "summary_url": "http://127.0.0.1:8001",
       "summary_model": "Qwen3.8-Flash-Next-FP8"
     }

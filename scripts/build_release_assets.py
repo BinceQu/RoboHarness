@@ -188,7 +188,7 @@ def build_v2_1(ref: str, out_dir: Path) -> list[Path]:
         ref,
         [
             ("eval/behavior_r1pro", ""),
-            ("eval/fullmix317", ""),
+            ("eval/robodojo_arx", ""),
             ("eval/robocasa_hexashell", ""),
             ("configs", ""),
             ("scripts", ""),

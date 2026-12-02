@@ -5,7 +5,7 @@ import threading
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'eval/fullmix317/simulator_bridge/shared_live'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'eval/robodojo_arx/simulator_bridge/shared_live'))
 from action_lease import ActionLease, claim_cohort, discard_cancelled
 from tools.util.scheduler import ToolScheduler, ToolJob
 from tools.util.control_clock import ControlClock, wall_deadline

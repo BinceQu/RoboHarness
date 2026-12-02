@@ -1,5 +1,5 @@
 {
-  "campaign": "robocasa-hexashell-fullmix5-matched-ood-256k",
+  "campaign": "robocoder-27b_robocasa",
   "split": "target",
   "task_count": 50,
   "case_count": 100,

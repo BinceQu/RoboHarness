@@ -57,8 +57,9 @@ def test_finaltest_prompt_manifest_is_complete():
         assert hashlib.sha256(prompt_path.read_bytes()).hexdigest() == item["sha256"]
 
 
-def test_fullmix317_has_no_external_symlinks():
-    for base in (ROOT / "harness/ARX_X5_Agent-dev", ROOT / "eval/fullmix317"):
+def test_robodojo_arx_has_no_external_symlinks():
+    assert not (ROOT / "eval/fullmix317").exists()
+    for base in (ROOT / "harness/ARX_X5_Agent-dev", ROOT / "eval/robodojo_arx"):
         for p in base.rglob("*"):
             if p.is_symlink():
                 target = os.readlink(p)
@@ -86,7 +87,7 @@ def test_panda_hexashell_port_manifest_and_ood_cases():
     assert len({c["initial_state_sha256"] for c in cases}) == 100
 
 
-def test_r1_pro_statefix_manifest_and_prompts():
+def test_r1_pro_manifest_and_prompts():
     r1 = ROOT / "harness/R1_pro"
     skills = {p.parent.name for p in (r1 / "skills").glob("*/SKILL.md")}
     assert skills == {
@@ -108,16 +109,16 @@ def test_r1_pro_statefix_manifest_and_prompts():
     preamble = manifest["workspace_instructions"]
     port_re = re.compile(r"\b1506\d\b")
 
-    sf_cases = manifest["cases_statefix_230k_summary"]
-    ck_cases = manifest["cases_ckpt317_xhigh_256k_301"]
-    assert len(sf_cases) == 45
-    assert len(ck_cases) == 45
-    assert manifest["benchmarks"]["behavior-v2-statefix-230k-summary"]["action_model"] == "Qwen3.8-Flash-Next-FP8"
-    assert manifest["benchmarks"]["behavior-v2-statefix-230k-summary"]["summary_xhigh"] is True
-    assert manifest["benchmarks"]["behavior-v2-ckpt317-xhigh-256k-301"]["action_model"] == "Qwen3.8-27B-FullMix5-ep1"
-    assert manifest["benchmarks"]["behavior-v2-ckpt317-xhigh-256k-301"]["summary_xhigh"] is False
+    flash_cases = manifest["cases_qwen3_8_flashnext"]
+    rc_cases = manifest["cases_robocoder_27b"]
+    assert len(flash_cases) == 45
+    assert len(rc_cases) == 45
+    assert manifest["benchmarks"]["qwen3.8-flashnext_behavior"]["action_model"] == "Qwen3.8-Flash-Next-FP8"
+    assert manifest["benchmarks"]["qwen3.8-flashnext_behavior"]["summary_xhigh"] is True
+    assert manifest["benchmarks"]["robocoder-27b_behavior"]["action_model"] == "BinceQu/robocoder-27b"
+    assert manifest["benchmarks"]["robocoder-27b_behavior"]["summary_xhigh"] is False
 
-    for c in sf_cases:
+    for c in (*flash_cases, *rc_cases):
         pf = pr / c["prompt_file"]
         assert pf.is_file(), f"Missing prompt file: {pf}"
         raw = pf.read_bytes()
@@ -188,3 +189,61 @@ def test_third_party_submodules_layout_and_no_hexashell_submodule():
             f = vendor / rel
             assert f.is_file() and not f.is_symlink(), f"missing vendored file {f}"
             assert hashlib.sha256(f.read_bytes()).hexdigest() == expected_sha
+
+
+def test_benchmark_launchers_and_configs_clean():
+    expected_scripts = (
+        "scripts/run_qwen3.8-flashnext_behavior.sh",
+        "scripts/run_robocoder-27b_behavior.sh",
+        "scripts/run_robocoder-27b_robodojo.sh",
+        "scripts/run_robocoder-27b_robocasa.sh",
+    )
+    expected_configs = (
+        "configs/qwen3.8-flashnext_behavior.json",
+        "configs/robocoder-27b_behavior.json",
+        "configs/robocoder-27b_robodojo.json",
+        "configs/robocoder-27b_robocasa.json",
+    )
+    removed = (
+        "scripts/run_behavior_v2_statefix_230k_summary.sh",
+        "scripts/run_behavior_v2_ckpt317_xhigh_256k_301.sh",
+        "scripts/run_robodojo_fullmix317_agentdev_pi256k_finaltest.sh",
+        "scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh",
+        "configs/behavior-v2-statefix-230k-summary.json",
+        "configs/behavior-v2-ckpt317-xhigh-256k-301.json",
+        "configs/robodojo-fullmix317-agentdev-pi-256k-finaltest.json",
+        "configs/robocasa-hexashell-fullmix5-matched-ood-256k.json",
+    )
+    for rel in expected_scripts:
+        p = ROOT / rel
+        assert p.is_file() and os.access(p, os.X_OK), f"missing or non-executable launcher: {rel}"
+    for rel in expected_configs:
+        p = ROOT / rel
+        assert p.is_file(), f"missing config: {rel}"
+        json.loads(p.read_text(encoding="utf-8"))
+    for rel in removed:
+        assert not (ROOT / rel).exists(), f"legacy launcher/config still present: {rel}"
+
+    leak_pat = re.compile(
+        r"statefix-230k-summary|ckpt317|fullmix317|FullMix5|fm317|0\.3095|0\.5533|0\.4808|46\.94%"
+    )
+    checked = [
+        *(ROOT / rel for rel in expected_scripts),
+        *(ROOT / rel for rel in expected_configs),
+        ROOT / "README.md",
+        ROOT / "README.zh-CN.md",
+        ROOT / "docs/setup.md",
+        ROOT / "3rd_party/README.md",
+        ROOT / "eval/README.md",
+        ROOT / "eval/behavior_r1pro/README.md",
+        ROOT / "eval/robodojo_arx/README.md",
+        ROOT / "eval/robocasa_hexashell/README.md",
+        ROOT / "harness/README.md",
+        ROOT / "harness/R1_pro/README.md",
+        ROOT / "prompt/R1_pro/README.md",
+        ROOT / "prompt/ARX_X5_Agent-dev/README.md",
+        ROOT / "prompt/Panda_HexaShell_port/README.md",
+        ROOT / "website/paper/index.html",
+    ]
+    leaks = [str(p.relative_to(ROOT)) for p in checked if leak_pat.search(p.read_text(encoding="utf-8"))]
+    assert not leaks, f"Internal experiment codenames leaked in: {leaks}"

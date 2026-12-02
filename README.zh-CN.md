@@ -4,9 +4,9 @@
 
 ## Minimal Coding Harness, General Robot Agents
 
-**[项目主页](https://roboharness-lab.github.io/) · [完整论文 (arXiv)](https://arxiv.org/abs/2610.14018) · [论文导读](https://roboharness-lab.github.io/paper/) · [V1 Technical Report](https://roboharness-lab.github.io/v1/) · [复现论文实验](#复现论文基准测试) · [安装文档](docs/setup.md) · [English](README.md)**
+**[项目主页](https://roboharness-lab.github.io/) · [完整论文 (arXiv)](https://arxiv.org/abs/2610.14018) · [论文导读](https://roboharness-lab.github.io/paper/) · [模型权重 (HF)](https://huggingface.co/BinceQu/robocoder-27b) · [V1 Technical Report](https://roboharness-lab.github.io/v1/) · [复现论文实验](#复现论文基准测试) · [安装文档](docs/setup.md) · [English](README.md)**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#复现论文基准测试) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018)
+[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#复现论文基准测试) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018) [![Model](https://img.shields.io/badge/HuggingFace-RoboCoder--27B-ffb000?style=flat-square)](https://huggingface.co/BinceQu/robocoder-27b)
 
 <img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness 总体设计、RoboCoder-27B 基准成绩、IK 脚本轨迹与约 200M token 混合数据" width="100%">
 
@@ -16,7 +16,7 @@
 
 ## 最新动态
 
-- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)*（[网页简读](https://roboharness-lab.github.io/paper/)）。仓库整理为三个平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/fullmix317`、`eval/robocasa_hexashell`），并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
+- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)*（[网页简读](https://roboharness-lab.github.io/paper/)）。仓库整理为三个平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/robodojo_arx`、`eval/robocasa_hexashell`）、开源模型权重 [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b)，并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
 - **2026-11-05** · [GPT-6 Astra 在 100 个 BEHAVIOR 任务上的零样本实测](https://roboharness-lab.github.io/astra/)（平均 Q `45.7%`），全部轨迹、提示词与配置已[开源至 Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)。
 - **2026-10-25** · RoboHarness V2 开源：[Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/)（[`harness/`](harness/)）。
 - **2026-10-07** · 代码开源至 GitHub。
@@ -88,17 +88,17 @@ RoboHarness/
 │   ├── RoboDojo/            # RoboDojo-Benchmark/RoboDojo
 │   └── robocasa/            # robocasa/robocasa
 ├── harness/                 # 三个平级工作空间模板
-│   ├── R1_pro/              # 人形双臂移动操作（BEHAVIOR-1K，statefix）
+│   ├── R1_pro/              # 人形双臂移动操作（BEHAVIOR-1K）
 │   ├── ARX_X5_Agent-dev/    # 双臂桌面操作（RoboDojo）
-│   └── Panda_HexaShell_port/# 单臂移动操作（RoboCasa365 Target OOD）
+│   └── Panda_HexaShell_port/# 单臂移动操作（RoboCasa365）
 ├── prompt/                  # 各工作空间的冻结任务提示词与 SHA-256 清单
 │   ├── R1_pro/
 │   ├── ARX_X5_Agent-dev/
 │   └── Panda_HexaShell_port/
 ├── eval/                    # 自包含评测器与仿真接口
-│   ├── behavior_r1pro/      # BEHAVIOR-1K V2 256K xhigh 复现评测器
-│   ├── fullmix317/          # RoboDojo 42 任务 × 3 种子 Finaltest 评测器与仿真桥接
-│   ├── robocasa_hexashell/  # RoboCasa365 50 任务 × 2 OOD 256K 评测器（内置桥接）
+│   ├── behavior_r1pro/      # BEHAVIOR-1K 评测器（R1 Pro）
+│   ├── robodojo_arx/        # RoboDojo 评测器与仿真桥接（ARX X5）
+│   ├── robocasa_hexashell/  # RoboCasa365 OOD 评测器（Panda）
 │   ├── behavior/            # BEHAVIOR RGB-D 接口与官方评测器封装
 │   └── viewer/              # 只读轨迹查看器
 ├── configs/                 # 冻结基准配置清单与示例配置
@@ -119,12 +119,12 @@ cd RoboHarness
 
 每个论文基准均提供冻结工作空间、SHA-256 校验提示词/用例清单、`profile.example.json`（复制为 git 忽略的 `profile.local.json` 填入本机环境）以及一键启动脚本：
 
-| 论文基准 | 工作空间与提示词 | 仿真器（`3rd_party/`） | 评测器与启动入口 |
-| :--- | :--- | :--- | :--- |
-| **BEHAVIOR-1K**（`statefix-230k-summary`，9×5 = 45 用例，`Qwen3.8-Flash-Next`） | [`harness/R1_pro`](harness/R1_pro/) · [`prompt/R1_pro`](prompt/R1_pro/) | [`3rd_party/BEHAVIOR`](3rd_party/) | [`eval/behavior_r1pro/`](eval/behavior_r1pro/README.md)<br>`scripts/run_behavior_v2_statefix_230k_summary.sh` |
-| **BEHAVIOR-1K**（`ckpt317-xhigh-256k-301`，9×5 = 45 用例，`RoboCoder-27B`） | [`harness/R1_pro`](harness/R1_pro/) · [`prompt/R1_pro`](prompt/R1_pro/) | [`3rd_party/BEHAVIOR`](3rd_party/) | [`eval/behavior_r1pro/`](eval/behavior_r1pro/README.md)<br>`scripts/run_behavior_v2_ckpt317_xhigh_256k_301.sh` |
-| **RoboDojo**（`fullmix317-agentdev-pi-256k-finaltest`，42×3 = 126 用例） | [`harness/ARX_X5_Agent-dev`](harness/ARX_X5_Agent-dev/) · [`prompt/ARX_X5_Agent-dev`](prompt/ARX_X5_Agent-dev/) | [`3rd_party/RoboDojo`](3rd_party/) | [`eval/fullmix317/`](eval/fullmix317/README.md)<br>`eval/fullmix317/build_campaign.py` + `campaign/worker.py` |
-| **RoboCasa365**（`robocasa-hexashell-fullmix5-matched-ood-256k`，50×2 = 100 OOD 用例） | [`harness/Panda_HexaShell_port`](harness/Panda_HexaShell_port/) · [`prompt/Panda_HexaShell_port`](prompt/Panda_HexaShell_port/) | [`3rd_party/robocasa`](3rd_party/) | [`eval/robocasa_hexashell/`](eval/robocasa_hexashell/README.md)<br>`scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh` |
+| 论文基准 | 模型 | 工作空间与提示词 | 仿真器（`3rd_party/`） | 评测器与启动入口 |
+| :--- | :--- | :--- | :--- | :--- |
+| **BEHAVIOR-1K**（9×5 = 45 用例） | `Qwen3.8-Flash-Next` | [`harness/R1_pro`](harness/R1_pro/) · [`prompt/R1_pro`](prompt/R1_pro/) | [`3rd_party/BEHAVIOR`](3rd_party/) | [`eval/behavior_r1pro/`](eval/behavior_r1pro/README.md)<br>`scripts/run_qwen3.8-flashnext_behavior.sh` |
+| **BEHAVIOR-1K**（9×5 = 45 用例） | [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b) | [`harness/R1_pro`](harness/R1_pro/) · [`prompt/R1_pro`](prompt/R1_pro/) | [`3rd_party/BEHAVIOR`](3rd_party/) | [`eval/behavior_r1pro/`](eval/behavior_r1pro/README.md)<br>`scripts/run_robocoder-27b_behavior.sh` |
+| **RoboDojo**（42×3 = 126 用例） | [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b) | [`harness/ARX_X5_Agent-dev`](harness/ARX_X5_Agent-dev/) · [`prompt/ARX_X5_Agent-dev`](prompt/ARX_X5_Agent-dev/) | [`3rd_party/RoboDojo`](3rd_party/) | [`eval/robodojo_arx/`](eval/robodojo_arx/README.md)<br>`scripts/run_robocoder-27b_robodojo.sh` |
+| **RoboCasa365**（50×2 = 100 OOD 用例） | [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b) | [`harness/Panda_HexaShell_port`](harness/Panda_HexaShell_port/) · [`prompt/Panda_HexaShell_port`](prompt/Panda_HexaShell_port/) | [`3rd_party/robocasa`](3rd_party/) | [`eval/robocasa_hexashell/`](eval/robocasa_hexashell/README.md)<br>`scripts/run_robocoder-27b_robocasa.sh` |
 
 ### 快速检查
 
@@ -133,15 +133,15 @@ cd RoboHarness
 python3 scripts/fetch_assets.py --group v2-r1pro --group v2-x5
 
 # 2. 零 GPU dry-run 校验全部四个基准清单与工作空间
-bash scripts/run_behavior_v2_statefix_230k_summary.sh --dry-run
-bash scripts/run_behavior_v2_ckpt317_xhigh_256k_301.sh --dry-run
-bash scripts/run_robodojo_fullmix317_agentdev_pi256k_finaltest.sh --task align_blocks --seed 0 --dry-run
-bash scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh run --tasks CloseBlenderLid CloseFridge --dry-run
+bash scripts/run_qwen3.8-flashnext_behavior.sh --dry-run
+bash scripts/run_robocoder-27b_behavior.sh --dry-run
+bash scripts/run_robocoder-27b_robodojo.sh --task align_blocks --seed 0 --dry-run
+bash scripts/run_robocoder-27b_robocasa.sh --tasks CloseBlenderLid CloseFridge --dry-run
 ```
 
-各基准的完整环境准备（OmniGibson / Isaac Sim、RoboDojo 环境、RoboCasa + robosuite `5ce6643f` + MuJoCo `3.3.1`、SAM3 服务、Pi 1.3.0 及 OpenAI 兼容模型服务）请见对应 README：
+各基准的完整环境准备（OmniGibson / Isaac Sim、RoboDojo、RoboCasa + robosuite + MuJoCo、SAM3、Pi 及 [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b) OpenAI 兼容部署）请见对应 README：
 - **BEHAVIOR-1K（`R1_pro`）**：[`eval/behavior_r1pro/README.md`](eval/behavior_r1pro/README.md)
-- **RoboDojo（`ARX_X5_Agent-dev`）**：[`eval/fullmix317/README.md`](eval/fullmix317/README.md)
+- **RoboDojo（`ARX_X5_Agent-dev`）**：[`eval/robodojo_arx/README.md`](eval/robodojo_arx/README.md)
 - **RoboCasa365（`Panda_HexaShell_port`）**：[`eval/robocasa_hexashell/README.md`](eval/robocasa_hexashell/README.md)
 
 ---

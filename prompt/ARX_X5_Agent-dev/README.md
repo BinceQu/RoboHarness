@@ -1,9 +1,5 @@
-# ARX X5 Agent-dev prompts
+# ARX X5 Agent-dev Prompts
 
-This directory is the prompt release used by `robodojo-fullmix317-agentdev-pi-256k-finaltest` under the user label `0.3095`. It contains one prompt per RoboDojo task, with official seeds `0`, `1`, `2` and instance `0`.
+Frozen prompts for the 42-task RoboDojo evaluation suite (official seeds `0`, `1`, `2`, instance `0`), paired with [`../../harness/ARX_X5_Agent-dev/`](../../harness/ARX_X5_Agent-dev/).
 
-The files are the frozen 42-task RoboDojo Finaltest prompts. `manifest.json` records the prompt file path and SHA-256 checksum for every task.
-
-The prompt text preserves the RoboHarness finish contract. The evaluator may submit only on full success or official tick exhaustion.
-
-The ARX workspace exposes this same release through `harness/ARX_X5_Agent-dev/prompts`, a relative link with no duplicated prompt files.
+`manifest.json` records the prompt file path and SHA-256 checksum for every task.
