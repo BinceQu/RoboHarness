@@ -4,9 +4,9 @@
 
 ## Minimal Coding Harness, General Robot Agents
 
-**[项目主页](https://roboharness-lab.github.io/) · [完整论文导读](https://roboharness-lab.github.io/paper/) · [V1 Technical Report](https://arxiv.org/abs/2610.14018) · [复现论文实验](#复现论文基准测试) · [安装文档](docs/setup.md) · [English](README.md)**
+**[项目主页](https://roboharness-lab.github.io/) · [完整论文 (arXiv)](https://arxiv.org/abs/2610.14018) · [论文导读](https://roboharness-lab.github.io/paper/) · [V1 Technical Report](https://roboharness-lab.github.io/v1/) · [复现论文实验](#复现论文基准测试) · [安装文档](docs/setup.md) · [English](README.md)**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#复现论文基准测试) [![V1 Tech Report](https://img.shields.io/badge/arXiv-V1_Technical_Report-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018)
+[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#复现论文基准测试) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018)
 
 <img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness 总体设计、RoboCoder-27B 基准成绩、IK 脚本轨迹与约 200M token 混合数据" width="100%">
 
@@ -16,11 +16,11 @@
 
 ## 最新动态
 
-- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://roboharness-lab.github.io/paper/)*。仓库整理为三个平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/fullmix317`、`eval/robocasa_hexashell`），并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
+- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)*（[网页简读](https://roboharness-lab.github.io/paper/)）。仓库整理为三个平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/fullmix317`、`eval/robocasa_hexashell`），并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
 - **2026-11-05** · [GPT-6 Astra 在 100 个 BEHAVIOR 任务上的零样本实测](https://roboharness-lab.github.io/astra/)（平均 Q `45.7%`），全部轨迹、提示词与配置已[开源至 Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)。
 - **2026-10-25** · RoboHarness V2 开源：[Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/)（[`harness/`](harness/)）。
 - **2026-10-07** · 代码开源至 GitHub。
-- **2026-09-29** · **V1 Technical Report** 发布于 arXiv：[RoboHarness: A Simple Harness Outperforms VLA and World Action Models](https://arxiv.org/abs/2610.14018)。
+- **2026-09-29** · **V1 Technical Report** 发布：[RoboHarness: A Simple Harness Outperforms VLA and World Action Models](https://roboharness-lab.github.io/v1/)（归档于 [`v1` 分支](https://github.com/BinceQu/RoboHarness/tree/v1)）。
 
 ---
 
@@ -154,12 +154,12 @@ bash scripts/run_robocasa_hexashell_fullmix5_ood_256k.sh run --tasks CloseBlende
 
 ## 引用
 
-如果 RoboHarness 对你的研究有帮助，请引用我们的 **V1 Technical Report**（完整论文 arXiv 编号更新后将同步至[项目主页](https://roboharness-lab.github.io/paper/)）：
+如果 RoboHarness 对你的研究有帮助，请引用我们的论文：
 
 ```bibtex
 @misc{qu2026roboharness,
-  title         = {RoboHarness: A Simple Harness Outperforms VLA and World Action Models},
-  author        = {Bince Qu and Wei Chen and Bo Zhang},
+  title         = {RoboHarness: Minimal Coding Harness, General Robot Agents},
+  author        = {Bince Qu and Xiyan Jiang and Zheng Liu and Wei Chen and Bo Zhang},
   year          = {2026},
   eprint        = {2610.14018},
   archivePrefix = {arXiv},

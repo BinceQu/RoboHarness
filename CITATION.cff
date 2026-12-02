@@ -5,6 +5,10 @@ title: "RoboHarness"
 authors:
   - family-names: Qu
     given-names: Bince
+  - family-names: Jiang
+    given-names: Xiyan
+  - family-names: Liu
+    given-names: Zheng
   - family-names: Chen
     given-names: Wei
   - family-names: Zhang
@@ -16,19 +20,24 @@ keywords:
   - robotics
   - mobile manipulation
   - coding agents
+  - cross-embodiment
   - large language models
 preferred-citation:
   type: article
-  title: "RoboHarness: A Simple Harness Outperforms VLA and World Action Models"
+  title: "RoboHarness: Minimal Coding Harness, General Robot Agents"
   authors:
     - family-names: Qu
       given-names: Bince
+    - family-names: Jiang
+      given-names: Xiyan
+    - family-names: Liu
+      given-names: Zheng
     - family-names: Chen
       given-names: Wei
     - family-names: Zhang
       given-names: Bo
   journal: "arXiv preprint arXiv:2610.14018"
   year: 2026
-  month: 9
+  month: 11
   doi: "10.48550/arXiv.2610.14018"
   url: "https://arxiv.org/abs/2610.14018"

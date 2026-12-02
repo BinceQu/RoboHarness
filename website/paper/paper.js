@@ -22,4 +22,14 @@
       document.body.appendChild(box);
     });
   });
+  const copyBtn = document.getElementById('copy-bibtex');
+  const bib = document.getElementById('bibtex');
+  if (copyBtn && bib) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(bib.textContent).then(() => {
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+      });
+    });
+  }
 })();

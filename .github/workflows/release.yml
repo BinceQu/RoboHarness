@@ -42,7 +42,7 @@ jobs:
           cat > "$OUT/NOTES.md" <<'EOF'
           ## RoboHarness V1 Technical Report & Agent Plugins
 
-          Archived release corresponding to the **V1 Technical Report** ([arXiv:2610.14018](https://arxiv.org/abs/2610.14018)) and [project page (/v1/)](https://roboharness-lab.github.io/v1/).
+          Archived release corresponding to the **V1 Technical Report** ([project page (/v1/)](https://roboharness-lab.github.io/v1/)).
 
           ### Included Release Packages
           - **`roboharness-v1-claude-code-plugin.{tar.gz,zip}`** — Standalone Claude Code 2.1.259 plugin (`skills/`, `hooks/`, `.mcp.json`, `.claude-plugin/`) used for the BEHAVIOR Challenge 2025 evaluation.

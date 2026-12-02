@@ -4,9 +4,9 @@
 
 ## Minimal Coding Harness, General Robot Agents
 
-**[Project Page](https://roboharness-lab.github.io/) · [Full Paper Summary](https://roboharness-lab.github.io/paper/) · [V1 Technical Report](https://arxiv.org/abs/2610.14018) · [Reproduce Benchmarks](#reproducing-paper-benchmarks) · [Documentation](docs/setup.md) · [中文](README.zh-CN.md)**
+**[Project Page](https://roboharness-lab.github.io/) · [Full Paper (arXiv)](https://arxiv.org/abs/2610.14018) · [Paper Summary](https://roboharness-lab.github.io/paper/) · [V1 Technical Report](https://roboharness-lab.github.io/v1/) · [Reproduce Benchmarks](#reproducing-paper-benchmarks) · [Documentation](docs/setup.md) · [中文](README.zh-CN.md)**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#reproducing-paper-benchmarks) [![V1 Tech Report](https://img.shields.io/badge/arXiv-V1_Technical_Report-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018)
+[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#reproducing-paper-benchmarks) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018)
 
 <img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness overview, RoboCoder-27B benchmark scores, IK rollouts, and ~200M-token data mixture" width="100%">
 
@@ -16,11 +16,11 @@
 
 ## News
 
-- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://roboharness-lab.github.io/paper/)*. Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/fullmix317`, `eval/robocasa_hexashell`), and unified simulator submodules under [`3rd_party/`](3rd_party/).
+- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)* ([web summary](https://roboharness-lab.github.io/paper/)). Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/fullmix317`, `eval/robocasa_hexashell`), and unified simulator submodules under [`3rd_party/`](3rd_party/).
 - **2026-11-05** · [GPT-6 Astra zero-shot performance on 100 BEHAVIOR tasks](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q) with RoboHarness V2. All rollout trajectories, prompts and agent settings are [open-sourced on Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior).
 - **2026-10-25** · RoboHarness V2 open-sourced: [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/) ([`harness/`](harness/)).
 - **2026-10-07** · Code open-sourced on GitHub.
-- **2026-09-29** · **V1 Technical Report** available on arXiv: [A Simple Harness Outperforms VLA and World Action Models](https://arxiv.org/abs/2610.14018).
+- **2026-09-29** · **V1 Technical Report** released: [A Simple Harness Outperforms VLA and World Action Models](https://roboharness-lab.github.io/v1/) (archived on the [`v1` branch](https://github.com/BinceQu/RoboHarness/tree/v1)).
 
 ---
 
@@ -154,12 +154,12 @@ The **V1 Technical Report** codebase (`Claude Code 2.1.259` & `Codex` plugins, `
 
 ## Citation
 
-If you use RoboHarness in your research, please cite our **V1 Technical Report** (and watch the [project page](https://roboharness-lab.github.io/paper/) for the full-paper arXiv entry):
+If you use RoboHarness in your research, please cite our paper:
 
 ```bibtex
 @misc{qu2026roboharness,
-  title         = {RoboHarness: A Simple Harness Outperforms VLA and World Action Models},
-  author        = {Bince Qu and Wei Chen and Bo Zhang},
+  title         = {RoboHarness: Minimal Coding Harness, General Robot Agents},
+  author        = {Bince Qu and Xiyan Jiang and Zheng Liu and Wei Chen and Bo Zhang},
   year          = {2026},
   eprint        = {2610.14018},
   archivePrefix = {arXiv},
