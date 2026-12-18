@@ -1,0 +1,21 @@
+Play Beethoven's "Für Elise" opening phrase on the full-size 88-key physically
+hinged concert grand piano using both 20-DoF Shadow Hands (52-DoF bimanual
+control: Left Hand `L_` for bass accompaniment below C4 and Right Hand `R_` for
+treble melody from C4 upward).
+
+Target phrase (both white and black keys):
+- Right hand melody: E5 -> D#5 -> E5 -> D#5 -> E5 -> B4 -> D5 -> C5 -> A4,
+  C4 -> E4 -> A4 -> B4, E4 -> G#4 -> B4 -> C5, then repeat the E5 -> D#5 -> E5
+  -> D#5 -> E5 -> B4 -> D5 -> C5 -> A4 motif.
+- Left hand bass accompaniment: A2 -> E3 -> A3, E2 -> E3 -> G#3, A2 -> E3 -> A3,
+  ending on A2 together with A4.
+
+Physical requirements:
+1. Locate the white and black key layout strictly from RGB-D observations and
+   your local `robot_config/robot_only.xml` forward kinematics.
+2. Strike individual target keys cleanly (lifting non-striking fingers to avoid
+   mashing neighbors) so each intended hinge depresses past 0.042 rad.
+3. Release every pressed key cleanly after striking so zero keys remain stuck
+   at the end of the performance.
+4. Write your closed-loop controller in `scripts/ctrl.py` and call
+   `robot.finish()` when finished.

@@ -1,0 +1,20 @@
+{
+  "harness": "SharpaWave",
+  "task_count": 2,
+  "tasks": [
+    {
+      "task_id": "single_hand_bottle_unscrew",
+      "harness": "SharpaWave",
+      "action_dim": 28,
+      "prompt_file": "prompt/SharpaWave/single_hand_bottle_unscrew.txt",
+      "sha256": "c85518b2e99de3ac4e854821fb6ce3e4e87c22babf731bf7cb53702deecb98ff"
+    },
+    {
+      "task_id": "inhand_baoding_walnuts",
+      "harness": "SharpaWave",
+      "action_dim": 22,
+      "prompt_file": "prompt/SharpaWave/inhand_baoding_walnuts.txt",
+      "sha256": "3fb59759560256f8031a593e72467d63e4546d7f6896aa5fed6bfe6ea9c81151"
+    }
+  ]
+}

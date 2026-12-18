@@ -1,0 +1,15 @@
+Retrieve the thin flat EMV bank card resting on the wooden tabletop using a
+single 26-DoF Right Shadow Hand.
+
+Physical requirements:
+1. Because the thin flat card cannot be top-pinched cleanly on the table surface,
+   first use calibrated RGB-D observations to locate the card and the +X table
+   edge, then gently slide the card >= 35 mm past the table edge without
+   clipping the fingers or card into the table.
+2. Pinch the overhanging edge strictly between your thumb fingertip underneath
+   and index fingertip on top (keeping middle, ring, and little fingers clear of
+   lifting contact, with opposing thumb-index contact normals).
+3. Lift the pinched card >= 80 mm cleanly off the table edge without flicking or
+   dropping it.
+4. Write your control script in `scripts/ctrl.py`, verify the lifted pinch
+   visually, and call `robot.finish()` when complete.

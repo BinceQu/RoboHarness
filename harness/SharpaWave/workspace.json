@@ -1,0 +1,35 @@
+{
+  "format_version": 1,
+  "body": "sharpa_wave",
+  "directory": "SharpaWave",
+  "backends": [
+    "mujoco"
+  ],
+  "hands": [
+    "right"
+  ],
+  "dof": [
+    22,
+    28
+  ],
+  "tasks": [
+    "single_hand_bottle_unscrew",
+    "inhand_baoding_walnuts"
+  ],
+  "tools": [
+    "capture_cameras",
+    "read_proprioception",
+    "measure_points",
+    "zoom_image",
+    "joint_command",
+    "execute_trajectory"
+  ],
+  "tool_control_spaces": {
+    "capture_cameras": ["joint_position"],
+    "read_proprioception": ["joint_position"],
+    "measure_points": ["joint_position"],
+    "zoom_image": ["joint_position"],
+    "joint_command": ["joint_position"],
+    "execute_trajectory": ["joint_position"]
+  }
+}

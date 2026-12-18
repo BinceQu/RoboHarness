@@ -32,6 +32,7 @@ relay_auth.json
 
 # Hosted on Hugging Face and pinned in assets.lock.json; fetch with scripts/fetch_assets.py.
 *.mp4
+!docs/assets/dex/flagship-dex-3x2.mp4
 *.webm
 *.mov
 *.mkv

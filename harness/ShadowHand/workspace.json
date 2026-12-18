@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "body": "shadow_hand",
+  "directory": "ShadowHand",
+  "backends": [
+    "mujoco"
+  ],
+  "hands": [
+    "right",
+    "bimanual"
+  ],
+  "dof": [
+    26,
+    52
+  ],
+  "tasks": [
+    "robopianist_fur_elise",
+    "calligraphy_brush_yong",
+    "table_edge_card_slide_pinch"
+  ],
+  "tools": [
+    "capture_cameras",
+    "read_proprioception",
+    "measure_points",
+    "zoom_image",
+    "joint_command",
+    "execute_trajectory"
+  ],
+  "tool_control_spaces": {
+    "capture_cameras": ["joint_position"],
+    "read_proprioception": ["joint_position"],
+    "measure_points": ["joint_position"],
+    "zoom_image": ["joint_position"],
+    "joint_command": ["joint_position"],
+    "execute_trajectory": ["joint_position"]
+  }
+}

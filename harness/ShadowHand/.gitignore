@@ -1,0 +1,14 @@
+.venv/
+.runtime/
+.session.json
+__pycache__/
+*.pyc
+perception/exteroception/*.png
+perception/exteroception/*.npy
+perception/exteroception/cameras.json
+perception/proprioception/state.json
+robot_config/robot_only.xml
+tool_call_history/*.json
+worklog/
+scratch/
+TASK.md

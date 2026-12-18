@@ -1,0 +1,32 @@
+{
+  "body": "sharpa_wave",
+  "hand_family": "sharpa_wave",
+  "simulator": "mujoco",
+  "control_space": "joint_position",
+  "control_freq_hz": 20,
+  "per_hand_actuators": 22,
+  "profiles": {
+    "single_right_fixed": {
+      "prefixes": ["R_"],
+      "action_dim": 22,
+      "tasks": ["inhand_baoding_walnuts"]
+    },
+    "single_right_6dof": {
+      "prefixes": ["R_"],
+      "action_dim": 28,
+      "tasks": ["single_hand_bottle_unscrew"]
+    }
+  },
+  "finger_actuators_template": [
+    "right_thumb_CMC_FE", "right_thumb_CMC_AA", "right_thumb_MCP_FE", "right_thumb_MCP_AA", "right_thumb_IP",
+    "right_index_MCP_FE", "right_index_MCP_AA", "right_index_PIP", "right_index_DIP",
+    "right_middle_MCP_FE", "right_middle_MCP_AA", "right_middle_PIP", "right_middle_DIP",
+    "right_ring_MCP_FE", "right_ring_MCP_AA", "right_ring_PIP", "right_ring_DIP",
+    "right_pinky_CMC", "right_pinky_MCP_FE", "right_pinky_MCP_AA", "right_pinky_PIP", "right_pinky_DIP"
+  ],
+  "notes": [
+    "Overwritten at episode launch with exact active actuator names, ctrl ranges, joint names, and cameras.",
+    "All 22 finger joints are independently actuated (no coupled J0 tendon).",
+    "Use *_fingertip_collision geom centres (not raw tip_* sites) for millimeter-accurate contact IK."
+  ]
+}

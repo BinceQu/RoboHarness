@@ -1,0 +1,33 @@
+{
+  "body": "shadow_hand",
+  "hand_family": "shadow",
+  "simulator": "mujoco",
+  "control_space": "joint_position",
+  "control_freq_hz": 20,
+  "per_hand_actuators": 20,
+  "base_servo_actuators_per_hand": 6,
+  "profiles": {
+    "single_right_6dof": {
+      "prefixes": ["R_"],
+      "action_dim": 26,
+      "tasks": ["calligraphy_brush_yong", "table_edge_card_slide_pinch"]
+    },
+    "bimanual_6dof": {
+      "prefixes": ["L_", "R_"],
+      "action_dim": 52,
+      "tasks": ["robopianist_fur_elise"]
+    }
+  },
+  "finger_actuators_template": [
+    "WRJ2", "WRJ1",
+    "THJ5", "THJ4", "THJ3", "THJ2", "THJ1",
+    "FFJ4", "FFJ3", "FFJ0",
+    "MFJ4", "MFJ3", "MFJ0",
+    "RFJ4", "RFJ3", "RFJ0",
+    "LFJ5", "LFJ4", "LFJ3", "LFJ0"
+  ],
+  "notes": [
+    "Overwritten at episode launch with exact active actuator names, ctrl ranges, joint names, and cameras.",
+    "FFJ0/MFJ0/RFJ0/LFJ0 are coupled tendons driving PIP (J2) + DIP (J1) simultaneously."
+  ]
+}

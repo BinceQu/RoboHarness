@@ -1,0 +1,16 @@
+Write the 5-stroke regular-script Chinese character 「永」 on the thin Xuan
+paper sheet using a single 26-DoF Right Shadow Hand holding the bamboo
+calligraphy brush.
+
+Physical requirements:
+1. Maintain an upright Five-Finger calligraphy grip (palm facing left, back of
+   hand angled naturally ~45 deg upward-left) while keeping the brush shaft
+   dead vertical throughout the entire episode (tilt error < 3.0 deg from world
+   +Z).
+2. Localize the Xuan paper surface height and bounds strictly from RGB-D
+   observations and local kinematics on `robot_config/robot_only.xml`.
+3. Draw all five strokes of 「永」 in order (点, 横折钩, 横撇, 撇, 捺) with
+   continuous ink contact during each stroke, realistic brush pressure
+   modulation, and clean >= 16 mm vertical brush lifts between strokes.
+4. Write your control script in `scripts/ctrl.py`, inspect the resulting strokes
+   visually, and call `robot.finish()` when complete.

@@ -13,6 +13,8 @@ def test_flat_workspace_catalog_and_dependency_links():
         "R1_pro",
         "ARX_X5_Agent-dev",
         "Panda_HexaShell_port",
+        "ShadowHand",
+        "SharpaWave",
     }
     actual = {p.name for p in harness.iterdir() if p.is_dir()}
     assert actual == expected

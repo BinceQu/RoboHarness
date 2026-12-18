@@ -16,11 +16,32 @@
 
 ## News
 
-- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)* ([web summary](https://roboharness-lab.github.io/paper/)). Repository reorganized into three flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/robodojo_arx`, `eval/robocasa_hexashell`), open-weight model [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b), and unified simulator submodules under [`3rd_party/`](3rd_party/).
+- **2026-12-18** · **Minimal Dexterous Hand Harnesses (`ShadowHand` & `SharpaWave`)** — Added two embodiment-dedicated minimal coding workspaces for direct joint-level dexterous manipulation: [`harness/ShadowHand/`](harness/ShadowHand/) (88-key concert piano *Für Elise*, vertical calligraphy 「永」, table-edge EMV bank card slide-pinch) and [`harness/SharpaWave/`](harness/SharpaWave/) (single-hand threaded bottle cap unscrewing, palm-up Baoding walnuts), paired with the zero-oracle AF_UNIX evaluator [`eval/dex/`](eval/dex/) ([▶ Watch full HD 3×2 demo MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
+
+  <p align="center">
+    <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="Watch full HD 3×2 dexterous manipulation demo (MP4)">
+      <img src="docs/assets/dex/flagship-dex-3x2.webp" alt="RoboHarness Dexterous Manipulation 3×2 Flagship Demos (click for full HD MP4)" width="92%">
+    </a>
+  </p>
+
+- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)* ([web summary](https://roboharness-lab.github.io/paper/)). Repository reorganized into flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/robodojo_arx`, `eval/robocasa_hexashell`), open-weight model [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b), and unified simulator submodules under [`3rd_party/`](3rd_party/).
 - **2026-11-05** · [GPT-6 Astra zero-shot performance on 100 BEHAVIOR tasks](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q) with RoboHarness V2. All rollout trajectories, prompts and agent settings are [open-sourced on Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior).
-- **2026-10-25** · RoboHarness V2 open-sourced: [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/) ([`harness/`](harness/)).
+- **2026-10-25** · **RoboHarness V2 open-sourced** — [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/) ([`harness/`](harness/) · [▶ Watch V2 video (MP4)](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)).
+
+  <p align="center">
+    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4" title="Watch RoboHarness V2 demo video (MP4)">
+      <img src="docs/assets/news/v2-video-card.jpg" alt="RoboHarness V2: Workspaces as Robot Harness (click to watch video)" width="68%">
+    </a>
+  </p>
+
 - **2026-10-07** · Code open-sourced on GitHub.
-- **2026-09-29** · **V1 Technical Report** released: [A Simple Harness Outperforms VLA and World Action Models](https://roboharness-lab.github.io/v1/) (archived on the [`v1` branch](https://github.com/BinceQu/RoboHarness/tree/v1)).
+- **2026-09-29** · **V1 Technical Report** released — [A Simple Harness Outperforms VLA and World Action Models](https://roboharness-lab.github.io/v1/) (archived on the [`v1` branch](https://github.com/BinceQu/RoboHarness/tree/v1) · [▶ Watch V1 video (MP4)](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)).
+
+  <p align="center">
+    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4" title="Watch RoboHarness V1 demo video (MP4)">
+      <img src="docs/assets/news/v1-video-card.jpg" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models (click to watch video)" width="68%">
+    </a>
+  </p>
 
 ---
 
@@ -87,18 +108,23 @@ RoboHarness/
 │   ├── BEHAVIOR/            # StanfordVL/BEHAVIOR-1K
 │   ├── RoboDojo/            # RoboDojo-Benchmark/RoboDojo
 │   └── robocasa/            # robocasa/robocasa
-├── harness/                 # Three flat agent workspace templates
+├── harness/                 # Five flat agent workspace templates (one embodiment per workspace)
 │   ├── R1_pro/              # Humanoid mobile manipulation (BEHAVIOR-1K)
 │   ├── ARX_X5_Agent-dev/    # Dual-arm tabletop manipulation (RoboDojo)
-│   └── Panda_HexaShell_port/# Single-arm mobile manipulation (RoboCasa365)
+│   ├── Panda_HexaShell_port/# Single-arm mobile manipulation (RoboCasa365)
+│   ├── ShadowHand/          # Minimal Shadow Dexterous Hand workspace (26 / 52 DoF)
+│   └── SharpaWave/          # Minimal Sharpa Wave 22-DoF Hand workspace (22 / 28 DoF)
 ├── prompt/                  # Frozen task prompts & SHA-256 manifests per workspace
 │   ├── R1_pro/
 │   ├── ARX_X5_Agent-dev/
-│   └── Panda_HexaShell_port/
+│   ├── Panda_HexaShell_port/
+│   ├── ShadowHand/
+│   └── SharpaWave/
 ├── eval/                    # Self-contained benchmark evaluators & simulator interfaces
 │   ├── behavior_r1pro/      # BEHAVIOR-1K evaluator (R1 Pro)
 │   ├── robodojo_arx/        # RoboDojo evaluator & simulator bridge (ARX X5)
 │   ├── robocasa_hexashell/  # RoboCasa365 OOD evaluator (Panda)
+│   ├── dex/                 # Zero-oracle AF_UNIX MuJoCo evaluator (ShadowHand & SharpaWave)
 │   ├── behavior/            # BEHAVIOR RGB-D interface & official evaluator wrapper
 │   └── viewer/              # Read-only trajectory viewers
 ├── configs/                 # Frozen benchmark manifests & example session configs

@@ -16,11 +16,32 @@
 
 ## 最新动态
 
-- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)*（[网页简读](https://roboharness-lab.github.io/paper/)）。仓库整理为三个平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/robodojo_arx`、`eval/robocasa_hexashell`）、开源模型权重 [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b)，并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
+- **2026-12-18** · **极简灵巧手工作空间（`ShadowHand` & `SharpaWave`）发布** — 新增两套严格“一本体一工作空间、最小封装”的灵巧手直控 harness：[`harness/ShadowHand/`](harness/ShadowHand/)（88 键音乐会钢琴《致爱丽丝》、垂直毛笔书法「永」、桌沿银行卡滑移捏取）与 [`harness/SharpaWave/`](harness/SharpaWave/)（单手拧开螺纹矿泉水瓶盖、固定手腕满掌盘核桃），配套零真值 AF_UNIX 评测桥接 [`eval/dex/`](eval/dex/)（[▶ 观看 3×2 高清完整版 MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)）。
+
+  <p align="center">
+    <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="点击观看 3×2 灵巧手旗舰演示高清 MP4">
+      <img src="docs/assets/dex/flagship-dex-3x2.webp" alt="RoboHarness 灵巧手 3×2 旗舰演示（点击观看高清 MP4）" width="92%">
+    </a>
+  </p>
+
+- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)*（[网页简读](https://roboharness-lab.github.io/paper/)）。仓库整理为平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/robodojo_arx`、`eval/robocasa_hexashell`）、开源模型权重 [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b)，并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
 - **2026-11-05** · [GPT-6 Astra 在 100 个 BEHAVIOR 任务上的零样本实测](https://roboharness-lab.github.io/astra/)（平均 Q `45.7%`），全部轨迹、提示词与配置已[开源至 Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)。
-- **2026-10-25** · RoboHarness V2 开源：[Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/)（[`harness/`](harness/)）。
+- **2026-10-25** · **RoboHarness V2 开源** — [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/)（[`harness/`](harness/) · [▶ 观看 V2 演示视频 (MP4)](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)）。
+
+  <p align="center">
+    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4" title="点击观看 RoboHarness V2 演示视频 (MP4)">
+      <img src="docs/assets/news/v2-video-card.jpg" alt="RoboHarness V2: Workspaces as Robot Harness（点击观看视频）" width="68%">
+    </a>
+  </p>
+
 - **2026-10-07** · 代码开源至 GitHub。
-- **2026-09-29** · **V1 Technical Report** 发布：[RoboHarness: A Simple Harness Outperforms VLA and World Action Models](https://roboharness-lab.github.io/v1/)（归档于 [`v1` 分支](https://github.com/BinceQu/RoboHarness/tree/v1)）。
+- **2026-09-29** · **V1 Technical Report** 发布 — [RoboHarness: A Simple Harness Outperforms VLA and World Action Models](https://roboharness-lab.github.io/v1/)（归档于 [`v1` 分支](https://github.com/BinceQu/RoboHarness/tree/v1) · [▶ 观看 V1 演示视频 (MP4)](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)）。
+
+  <p align="center">
+    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4" title="点击观看 RoboHarness V1 演示视频 (MP4)">
+      <img src="docs/assets/news/v1-video-card.jpg" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models（点击观看视频）" width="68%">
+    </a>
+  </p>
 
 ---
 
@@ -87,18 +108,23 @@ RoboHarness/
 │   ├── BEHAVIOR/            # StanfordVL/BEHAVIOR-1K
 │   ├── RoboDojo/            # RoboDojo-Benchmark/RoboDojo
 │   └── robocasa/            # robocasa/robocasa
-├── harness/                 # 三个平级工作空间模板
+├── harness/                 # 五个平级工作空间模板（一本体一工作空间）
 │   ├── R1_pro/              # 人形双臂移动操作（BEHAVIOR-1K）
 │   ├── ARX_X5_Agent-dev/    # 双臂桌面操作（RoboDojo）
-│   └── Panda_HexaShell_port/# 单臂移动操作（RoboCasa365）
+│   ├── Panda_HexaShell_port/# 单臂移动操作（RoboCasa365）
+│   ├── ShadowHand/          # 极简 Shadow 灵巧手工作空间（26 / 52 DoF）
+│   └── SharpaWave/          # 极简 Sharpa Wave 22-DoF 灵巧手工作空间（22 / 28 DoF）
 ├── prompt/                  # 各工作空间的冻结任务提示词与 SHA-256 清单
 │   ├── R1_pro/
 │   ├── ARX_X5_Agent-dev/
-│   └── Panda_HexaShell_port/
+│   ├── Panda_HexaShell_port/
+│   ├── ShadowHand/
+│   └── SharpaWave/
 ├── eval/                    # 自包含评测器与仿真接口
 │   ├── behavior_r1pro/      # BEHAVIOR-1K 评测器（R1 Pro）
 │   ├── robodojo_arx/        # RoboDojo 评测器与仿真桥接（ARX X5）
 │   ├── robocasa_hexashell/  # RoboCasa365 OOD 评测器（Panda）
+│   ├── dex/                 # 零真值 AF_UNIX MuJoCo 灵巧手评测桥接（ShadowHand & SharpaWave）
 │   ├── behavior/            # BEHAVIOR RGB-D 接口与官方评测器封装
 │   └── viewer/              # 只读轨迹查看器
 ├── configs/                 # 冻结基准配置清单与示例配置

@@ -1,0 +1,17 @@
+Unscrew and remove the ribbed blue screw cap from the upright mineral-water PET
+bottle using a single 28-DoF Right Sharpa Wave hand, then drop the detached cap
+cleanly onto the desk beside the bottle.
+
+Physical requirements:
+1. Locate the bottle body and screw cap from RGB-D observations and compute
+   fingertip contact targets using the actual `*_fingertip_collision` geoms in
+   `robot_config/robot_only.xml`.
+2. Brace and stabilize the upright bottle body with your palm and lower three
+   fingers (middle, ring, pinky) so the bottle does not tip over or spin freely.
+3. Use opposing thumb and index distal pads (zero excessive penetration) to
+   ratchet-unscrew the cap counter-clockwise by >= 1000 deg (~2.8 turns) against
+   helical thread resistance until the cap fully clears the threaded short neck.
+4. Lift the disengaged cap clear of the open bottle mouth and release it onto
+   the desk beside the upright bottle.
+5. Write your controller in `scripts/ctrl.py`, verify visually, and call
+   `robot.finish()` when complete.

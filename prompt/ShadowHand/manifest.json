@@ -1,0 +1,27 @@
+{
+  "harness": "ShadowHand",
+  "task_count": 3,
+  "tasks": [
+    {
+      "task_id": "robopianist_fur_elise",
+      "harness": "ShadowHand",
+      "action_dim": 52,
+      "prompt_file": "prompt/ShadowHand/robopianist_fur_elise.txt",
+      "sha256": "0c2fd13636f683d4a67674f89309c9c63680a596f88bdd7df884957b07993c88"
+    },
+    {
+      "task_id": "calligraphy_brush_yong",
+      "harness": "ShadowHand",
+      "action_dim": 26,
+      "prompt_file": "prompt/ShadowHand/calligraphy_brush_yong.txt",
+      "sha256": "520f13dc3ac431a3ca6bbb8222beb7124897a8be0aebf7f6a96d408d0a38b25b"
+    },
+    {
+      "task_id": "table_edge_card_slide_pinch",
+      "harness": "ShadowHand",
+      "action_dim": 26,
+      "prompt_file": "prompt/ShadowHand/table_edge_card_slide_pinch.txt",
+      "sha256": "ba849760eb1596ca0474b3ac9ff5499a5b79c711ed94b3a1032b6c1b63edbc86"
+    }
+  ]
+}
