@@ -16,7 +16,7 @@
 
 ## News
 
-- **2026-12-18** · **Minimal Dexterous Hand Harnesses (`ShadowHand` & `SharpaWave`)** — Added two embodiment-dedicated minimal coding workspaces for direct joint-level dexterous manipulation: [`harness/ShadowHand/`](harness/ShadowHand/) (88-key concert piano *Für Elise*, vertical calligraphy 「永」, table-edge EMV bank card slide-pinch) and [`harness/SharpaWave/`](harness/SharpaWave/) (single-hand threaded bottle cap unscrewing, palm-up Baoding walnuts), paired with the zero-oracle AF_UNIX evaluator [`eval/dex/`](eval/dex/) ([▶ Watch full HD 3×2 demo MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
+- **2026-12-18** · ** Dexterous Hand Harnesses (`ShadowHand` & `SharpaWave`)** — Added two harnesses for  dexterous manipulation: [`harness/ShadowHand/`](harness/ShadowHand/) (piano *Für Elise*, calligraphy ,  bank card slide-pinch) and [`harness/SharpaWave/`](harness/SharpaWave/) (single-hand bottle cap unscrewing, walnuts) ([▶ Watch full HD 3×2 demo MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
 
   <p align="center">
     <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="Watch full HD 3×2 dexterous manipulation demo (MP4)">
