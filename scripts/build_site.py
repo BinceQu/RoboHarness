@@ -124,6 +124,13 @@ def static_pages(output, media, astra_dir=None):
         for asset_file in sorted(paper_src.iterdir()):
             if asset_file.is_file() and asset_file.suffix in (".png", ".pdf", ".svg", ".jpg", ".webp"):
                 shutil.copyfile(asset_file, paper_dst / asset_file.name)
+    dex_src = ROOT / "docs/assets/dex"
+    if dex_src.is_dir():
+        dex_dst = output / "assets/dex"
+        dex_dst.mkdir(parents=True, exist_ok=True)
+        for asset_file in sorted(dex_src.iterdir()):
+            if asset_file.is_file() and asset_file.suffix in (".mp4", ".jpg", ".png", ".webp"):
+                shutil.copyfile(asset_file, dex_dst / asset_file.name)
     for path in sorted(embedded):
         target = output / published_path(path)
         if not target.exists():
