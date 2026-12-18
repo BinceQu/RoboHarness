@@ -46,6 +46,4 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .badge-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
 .badge-row .badge{margin-bottom:0}
 .pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;background:#eef2fc;border:1px solid #ced6ec;color:#354d80;font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase}
-.card.card-wide{grid-column:1 / -1}
-.card .media.dex-media{aspect-ratio:1920/852;background:#111923}
-.card .media.dex-media video{display:block;width:100%;height:100%;object-fit:cover}
+.card .media.dex-media video{object-fit:contain;background:#111923}
