@@ -1,7 +1,7 @@
 # SharpaWave — Minimal Dexterous Coding Workspace
 
 Editable, minimal-encapsulation RoboHarness workspace for the **Sharpa Wave
-22-DoF Dexterous Hand** (fixed-wrist 22-DoF or wrist-mounted 28-DoF). No
+22-DoF Dexterous Hand** (wrist-mounted 28-DoF). No
 high-level manipulation primitives, task planners, or oracle object states are
 preinstalled.
 
@@ -9,12 +9,11 @@ The evaluator exports only pure robot kinematics (`robot_config/robot_only.xml`)
 active joint/actuator specs (`robot_config/body.json`), proprioception, calibrated
 RGB-D cameras, and low-level joint/trajectory execution via AF_UNIX RPC.
 
-## Flagship tasks in this harness
+## Task in this harness
 
 | Task ID | Configuration | DoF | Prompt |
 | --- | --- | --- | --- |
 | `single_hand_bottle_unscrew` | Single Right Sharpa Wave (6-DoF wrist + 22 fingers) | 28 | [`../../prompt/SharpaWave/single_hand_bottle_unscrew.txt`](../../prompt/SharpaWave/single_hand_bottle_unscrew.txt) |
-| `inhand_baoding_walnuts` | Single Right Sharpa Wave (fixed palm-up wrist) | 22 | [`../../prompt/SharpaWave/inhand_baoding_walnuts.txt`](../../prompt/SharpaWave/inhand_baoding_walnuts.txt) |
 
 ## Quickstart
 

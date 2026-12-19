@@ -30,7 +30,7 @@ from eval.dex.tasks import FLAGSHIP_TASKS, get_task_spec, list_flagship_tasks, l
 FORBIDDEN_SCENE_TOKENS = (
     "key_E5", "key_Ds5", "piano_stand", "piano_keybed", "piano_backboard",
     "bottle_", "cap_spin", "neck_threads",
-    "walnut_", "brush_", "xuan_", "card_",
+    "brush_", "xuan_", "card_",
 )
 
 

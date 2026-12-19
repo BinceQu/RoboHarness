@@ -1,7 +1,7 @@
 # Dexterous Evaluator Bridge (`eval/dex`)
 
-100% self-contained zero-oracle MuJoCo evaluator and 3D asset bundle for the 5
-flagship dexterous manipulation tasks split strictly by robot embodiment:
+100% self-contained zero-oracle MuJoCo evaluator and 3D asset bundle for the 4
+dexterous manipulation tasks split strictly by robot embodiment:
 
 | Task ID | Harness | Embodiment & DoF |
 | --- | --- | --- |
@@ -9,7 +9,6 @@ flagship dexterous manipulation tasks split strictly by robot embodiment:
 | `calligraphy_brush_yong` | [`harness/ShadowHand`](../../harness/ShadowHand) | Single Right Shadow Hand (26 DoF) |
 | `table_edge_card_slide_pinch` | [`harness/ShadowHand`](../../harness/ShadowHand) | Single Right Shadow Hand (26 DoF) |
 | `single_hand_bottle_unscrew` | [`harness/SharpaWave`](../../harness/SharpaWave) | Single Right Sharpa Wave (28 DoF) |
-| `inhand_baoding_walnuts` | [`harness/SharpaWave`](../../harness/SharpaWave) | Single Right Sharpa Wave, fixed wrist (22 DoF) |
 
 ## Requirements
 
@@ -22,7 +21,7 @@ simulator checkout needed; all robot XMLs, meshes, and scene objects live under
 ```bash
 export MUJOCO_GL=egl
 
-# List all 5 flagship tasks
+# List all 4 tasks
 python3 -m eval.dex.server list
 
 # Stage an isolated zero-oracle episode workspace (clones ShadowHand or SharpaWave)

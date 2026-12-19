@@ -16,7 +16,7 @@
 
 ## 最新动态
 
-- **2026-12-18** · **极简灵巧手工作空间（`ShadowHand` & `SharpaWave`）发布** — 新增两套严格“一本体一工作空间、最小封装”的灵巧手直控 harness：[`harness/ShadowHand/`](harness/ShadowHand/)（88 键音乐会钢琴《致爱丽丝》、垂直毛笔书法「永」、桌沿银行卡滑移捏取）与 [`harness/SharpaWave/`](harness/SharpaWave/)（单手拧开螺纹矿泉水瓶盖、固定手腕满掌盘核桃），配套零真值 AF_UNIX 评测桥接 [`eval/dex/`](eval/dex/)（[▶ 观看 3×2 高清完整版 MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)）。
+- **2026-12-18** · **极简灵巧手工作空间（`ShadowHand` & `SharpaWave`）发布** — 新增两套严格“一本体一工作空间、最小封装”的灵巧手直控 harness：[`harness/ShadowHand/`](harness/ShadowHand/)（88 键音乐会钢琴《致爱丽丝》、垂直毛笔书法「永」、桌沿银行卡滑移捏取）与 [`harness/SharpaWave/`](harness/SharpaWave/)（单手拧开螺纹矿泉水瓶盖），配套零真值 AF_UNIX 评测桥接 [`eval/dex/`](eval/dex/)（[▶ 观看 3×2 高清完整版 MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)）。
 
   <p align="center">
     <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="点击观看 3×2 灵巧手旗舰演示高清 MP4">
@@ -113,7 +113,7 @@ RoboHarness/
 │   ├── ARX_X5_Agent-dev/    # 双臂桌面操作（RoboDojo）
 │   ├── Panda_HexaShell_port/# 单臂移动操作（RoboCasa365）
 │   ├── ShadowHand/          # 极简 Shadow 灵巧手工作空间（26 / 52 DoF）
-│   └── SharpaWave/          # 极简 Sharpa Wave 22-DoF 灵巧手工作空间（22 / 28 DoF）
+│   └── SharpaWave/          # 极简 Sharpa Wave 22-DoF 灵巧手工作空间（28 DoF）
 ├── prompt/                  # 各工作空间的冻结任务提示词与 SHA-256 清单
 │   ├── R1_pro/
 │   ├── ARX_X5_Agent-dev/

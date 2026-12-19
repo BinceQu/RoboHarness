@@ -5,9 +5,7 @@
 Every control step accepts an absolute position vector of length `action_dim`
 matching `robot_config/body.json` (`action_names` order):
 
-- **Fixed Palm-Up Right Sharpa Wave (`22 DoF`, e.g. `inhand_baoding_walnuts`)**:
-  - `[0..21]`: 22 independent finger joint targets in radians (zero wrist motion).
-- **Wrist-Mounted Right Sharpa Wave (`28 DoF`, e.g. `single_hand_bottle_unscrew`)**:
+- **Wrist-Mounted Right Sharpa Wave (`28 DoF`, `single_hand_bottle_unscrew`)**:
   - `[0..5]`: 6-DoF world-aligned wrist servo (`R_A_bx, R_A_by, R_A_bz` in metres;
     `R_A_brx, R_A_bry, R_A_brz` in radians).
   - `[6..27]`: 22 independent finger joint targets in radians.

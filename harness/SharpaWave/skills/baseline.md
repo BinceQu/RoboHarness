@@ -9,9 +9,6 @@
 3. **Separate support from actuation**: for single-hand bottle unscrewing, keep
    palm + `middle/ring/pinky` braced steadily against the bottle body while
    `thumb + index` perform flush opposing tangential ratcheting without clipping.
-4. **Maintain palm cradle during in-hand gaiting**: on fixed-wrist palm-up tasks,
-   keep outer fingers cupped as safety rails while alternating tangential pushes
-   with smooth phase transitions so neither object escapes the palm.
-5. **Closed-loop visual checks & clean finish**: re-capture or zoom in
+4. **Closed-loop visual checks & clean finish**: re-capture or zoom in
    (`tools/zoom_image.py`) between phases and call `robot.finish(summary)` once
    verified.

@@ -1,4 +1,4 @@
-"""Self-contained registry of the 5 flagship dexterous tasks (3 ShadowHand + 2 SharpaWave)."""
+"""Self-contained registry of the 4 dexterous tasks (3 ShadowHand + 1 SharpaWave)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -51,14 +51,6 @@ FLAGSHIP_TASKS: Dict[str, FlagshipTaskEntry] = {
         prompt_relpath="prompt/SharpaWave/single_hand_bottle_unscrew.txt",
         summary="Single 28-DoF Sharpa Wave hand bracing a threaded mineral-water bottle and unscrewing its cap >= 1000 deg.",
     ),
-    "inhand_baoding_walnuts": FlagshipTaskEntry(
-        task_id="inhand_baoding_walnuts",
-        harness="SharpaWave",
-        hand_family="sharpa_wave",
-        action_dim=22,
-        prompt_relpath="prompt/SharpaWave/inhand_baoding_walnuts.txt",
-        summary="Fixed palm-up 22-DoF Sharpa Wave hand rotating two 46 mm wenwan walnuts >= 1080 deg with zero wrist motion.",
-    ),
 }
 
 
@@ -90,17 +82,13 @@ def load_backend_task(task_id: str):
         RoboPianistFurEliseTask,
         TableEdgeCardSlidePinchTask,
     )
-    from eval.dex.sim.tasks_sharpa import (
-        InHandBaodingWalnutsTask,
-        SingleHandBottleUnscrewTask,
-    )
+    from eval.dex.sim.tasks_sharpa import SingleHandBottleUnscrewTask
 
     cls_map = {
         "robopianist_fur_elise": RoboPianistFurEliseTask,
         "calligraphy_brush_yong": CalligraphyBrushYongTask,
         "table_edge_card_slide_pinch": TableEdgeCardSlidePinchTask,
         "single_hand_bottle_unscrew": SingleHandBottleUnscrewTask,
-        "inhand_baoding_walnuts": InHandBaodingWalnutsTask,
     }
     task = cls_map[task_id]()
     prompt_path = REPO_ROOT / entry.prompt_relpath

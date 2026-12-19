@@ -9,12 +9,10 @@
     "right"
   ],
   "dof": [
-    22,
     28
   ],
   "tasks": [
-    "single_hand_bottle_unscrew",
-    "inhand_baoding_walnuts"
+    "single_hand_bottle_unscrew"
   ],
   "tools": [
     "capture_cameras",

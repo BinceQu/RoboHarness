@@ -16,7 +16,7 @@
 
 ## News
 
-- **2026-12-18** · ** Dexterous Hand Harnesses (`ShadowHand` & `SharpaWave`)** — Added two harnesses for  dexterous manipulation: [`harness/ShadowHand/`](harness/ShadowHand/) (piano *Für Elise*, calligraphy ,  bank card slide-pinch) and [`harness/SharpaWave/`](harness/SharpaWave/) (single-hand bottle cap unscrewing, walnuts) ([▶ Watch full HD 3×2 demo MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
+- **2026-12-18** · **Dexterous Hand Harnesses (`ShadowHand` & `SharpaWave`)** — Added two minimal coding harnesses for dexterous manipulation: [`harness/ShadowHand/`](harness/ShadowHand/) (88-key piano *Für Elise*, vertical calligraphy 「永」, table-edge EMV bank card slide-pinch) and [`harness/SharpaWave/`](harness/SharpaWave/) (single-hand threaded bottle unscrewing) ([▶ Watch full HD 3×2 demo MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
 
   <p align="center">
     <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="Watch full HD 3×2 dexterous manipulation demo (MP4)">
@@ -113,7 +113,7 @@ RoboHarness/
 │   ├── ARX_X5_Agent-dev/    # Dual-arm tabletop manipulation (RoboDojo)
 │   ├── Panda_HexaShell_port/# Single-arm mobile manipulation (RoboCasa365)
 │   ├── ShadowHand/          # Minimal Shadow Dexterous Hand workspace (26 / 52 DoF)
-│   └── SharpaWave/          # Minimal Sharpa Wave 22-DoF Hand workspace (22 / 28 DoF)
+│   └── SharpaWave/          # Minimal Sharpa Wave 22-DoF Hand workspace (28 DoF)
 ├── prompt/                  # Frozen task prompts & SHA-256 manifests per workspace
 │   ├── R1_pro/
 │   ├── ARX_X5_Agent-dev/

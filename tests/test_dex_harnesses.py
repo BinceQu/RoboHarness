@@ -44,13 +44,12 @@ def test_no_legacy_dexhand_leftovers():
         assert "DexHand_Agent-dev" not in (ROOT / rel).read_text(encoding="utf-8")
 
 
-def test_exact_five_flagship_tasks_and_split():
+def test_exact_four_flagship_tasks_and_split():
     assert set(FLAGSHIP_TASKS.keys()) == {
         "robopianist_fur_elise",
         "calligraphy_brush_yong",
         "table_edge_card_slide_pinch",
         "single_hand_bottle_unscrew",
-        "inhand_baoding_walnuts",
     }
     shadow_tasks = {k for k, v in FLAGSHIP_TASKS.items() if v.harness == "ShadowHand"}
     sharpa_tasks = {k for k, v in FLAGSHIP_TASKS.items() if v.harness == "SharpaWave"}
@@ -61,7 +60,6 @@ def test_exact_five_flagship_tasks_and_split():
     }
     assert sharpa_tasks == {
         "single_hand_bottle_unscrew",
-        "inhand_baoding_walnuts",
     }
 
 
@@ -77,7 +75,7 @@ def test_exact_five_flagship_tasks_and_split():
         (
             "SharpaWave",
             "sharpa_wave",
-            ["single_hand_bottle_unscrew", "inhand_baoding_walnuts"],
+            ["single_hand_bottle_unscrew"],
             "Shadow",
         ),
     ],
@@ -168,11 +166,10 @@ def test_eval_dex_has_no_hardcoded_paths():
         ("calligraphy_brush_yong", 26),
         ("table_edge_card_slide_pinch", 26),
         ("single_hand_bottle_unscrew", 28),
-        ("inhand_baoding_walnuts", 22),
     ],
 )
 def test_live_af_unix_episode_and_cli_tools(task_id: str, expected_dim: int, tmp_path: Path):
-    """End-to-end live MuJoCo + AF_UNIX test for all 5 flagship tasks:
+    """End-to-end live MuJoCo + AF_UNIX test for all 4 tasks:
     1) Zero-oracle workspace audit passes (`robot_only.xml` + `state.json` have zero scene leaks)
     2) Minimal CLI tools (`read_proprioception`, `capture_cameras`, `measure_points`, `zoom_image`,
        `joint_command`, `execute_trajectory`) work over AF_UNIX against the live evaluator
