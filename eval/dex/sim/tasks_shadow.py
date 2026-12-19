@@ -371,7 +371,7 @@ class CalligraphyBrushYongTask(DexTask):
         attach_dex_hand(
             spec, "shadow", side="right", prefix="R_",
             base_pos=(0.18, -0.20, tz + 0.12),
-            base_euler=(-3.09619, -0.63673, 2.02091),
+            base_euler=(-2.02820309, 0.05958918, 2.07296824),
             movable_base=True, base_xyz_range=(0.62, 0.62, 0.45), base_rot_range=1.57,
             high_friction=False, kp_base_pos=4500.0, kp_base_rot=1800.0,
         )
