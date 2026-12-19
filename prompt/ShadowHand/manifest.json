@@ -7,7 +7,7 @@
       "harness": "ShadowHand",
       "action_dim": 52,
       "prompt_file": "prompt/ShadowHand/robopianist_fur_elise.txt",
-      "sha256": "0c2fd13636f683d4a67674f89309c9c63680a596f88bdd7df884957b07993c88"
+      "sha256": "ecb1e4a774345bfc7ce768a9c7c06594d7eee41acdf261d33169b38b51ab1b37"
     },
     {
       "task_id": "calligraphy_brush_yong",

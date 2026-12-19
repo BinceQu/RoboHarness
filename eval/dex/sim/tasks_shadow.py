@@ -197,8 +197,51 @@ class RoboPianistFurEliseTask(DexTask):
             "key_max_q": {kn: 0.0 for kn in key_qadr},
             "key_active": {kn: False for kn in key_qadr},
             "onset_notes": [],
+            "left_finger_onsets": {"TH": 0, "FF": 0, "MF": 0, "RF": 0, "LF": 0},
+            "right_finger_onsets": {"TH": 0, "FF": 0, "MF": 0, "RF": 0, "LF": 0},
         }
         return self._tracker_ref
+
+    @staticmethod
+    def _contact_finger_for_key(model: mujoco.MjModel, data: mujoco.MjData, key_gid: int) -> Tuple[str, str]:
+        """Return (hand_side 'L'|'R'|'', finger_code 'TH'|'FF'|'MF'|'RF'|'LF'|'') pressing `key_gid`."""
+        best_f = 0.0
+        best_hf = ("", "")
+        buf = np.zeros(6, dtype=float)
+        for ci in range(int(data.ncon)):
+            c = data.contact[ci]
+            if int(c.geom1) == key_gid:
+                og = int(c.geom2)
+            elif int(c.geom2) == key_gid:
+                og = int(c.geom1)
+            else:
+                continue
+            bn = (model.body(int(model.geom_bodyid[og])).name or "").lower()
+            if bn.startswith("l_"):
+                side = "L"
+            elif bn.startswith("r_"):
+                side = "R"
+            else:
+                continue
+            fc = ""
+            if "th" in bn[2:] or "thumb" in bn:
+                fc = "TH"
+            elif "ff" in bn[2:] or "index" in bn:
+                fc = "FF"
+            elif "mf" in bn[2:] or "middle" in bn:
+                fc = "MF"
+            elif "rf" in bn[2:] or "ring" in bn:
+                fc = "RF"
+            elif "lf" in bn[2:] or "pinky" in bn:
+                fc = "LF"
+            if not fc:
+                continue
+            mujoco.mj_contactForce(model, data, ci, buf)
+            fn = float(np.linalg.norm(buf[:3]))
+            if fn >= best_f:
+                best_f = fn
+                best_hf = (side, fc)
+        return best_hf
 
     def _apply_thread_coupling(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
         tr = self._tracker_ref
@@ -206,14 +249,19 @@ class RoboPianistFurEliseTask(DexTask):
             return
         for kn, qadr in tr["key_qadr"].items():
             q = float(data.qpos[qadr])
+            gid = tr["key_gid"][kn]
             if q > tr["key_max_q"][kn]:
                 tr["key_max_q"][kn] = q
             if (not tr["key_active"][kn]) and q >= 0.044:
                 tr["key_active"][kn] = True
                 tr["onset_notes"].append(kn)
+                side, fc = self._contact_finger_for_key(model, data, gid)
+                if side == "L" and fc in tr["left_finger_onsets"]:
+                    tr["left_finger_onsets"][fc] += 1
+                elif side == "R" and fc in tr["right_finger_onsets"]:
+                    tr["right_finger_onsets"][fc] += 1
             elif tr["key_active"][kn] and q <= 0.020:
                 tr["key_active"][kn] = False
-            gid = tr["key_gid"][kn]
             if q > 0.032:
                 glow = min(1.0, (q - 0.032) / 0.055)
                 is_left = self._layout[kn]["midi"] < 60
@@ -232,6 +280,22 @@ class RoboPianistFurEliseTask(DexTask):
         left_hits = [kn for kn in hit_set if self._layout[kn]["midi"] < 60]
         right_hits = [kn for kn in hit_set if self._layout[kn]["midi"] >= 60]
         stuck_keys = [kn for kn, qadr in tracker["key_qadr"].items() if float(data.qpos[qadr]) >= 0.030]
+        l_fo = tracker["left_finger_onsets"]
+        r_fo = tracker["right_finger_onsets"]
+        l_active = sorted(f for f, c in l_fo.items() if c >= 1)
+        r_active = sorted(f for f, c in r_fo.items() if c >= 1)
+        l_tot = sum(l_fo.values())
+        r_tot = sum(r_fo.values())
+        max_l_share = (max(l_fo.values()) / l_tot) if l_tot > 0 else 1.0
+        max_r_share = (max(r_fo.values()) / r_tot) if r_tot > 0 else 1.0
+        multifinger_ok = (
+            len(r_active) >= 4
+            and len(l_active) >= 3
+            and r_tot >= 12
+            and l_tot >= 4
+            and max_r_share <= 0.45
+            and max_l_share <= 0.55
+        )
         ok = (
             len(target_hits) >= 10
             and len(black_hits) >= 2
@@ -239,6 +303,7 @@ class RoboPianistFurEliseTask(DexTask):
             and len(left_hits) >= 2
             and len(right_hits) >= 6
             and len(stuck_keys) == 0
+            and multifinger_ok
         )
         return bool(ok), {
             "target_unique_hits": len(target_hits),
@@ -247,6 +312,13 @@ class RoboPianistFurEliseTask(DexTask):
             "onset_count": len(tracker["onset_notes"]),
             "left_hand_hits": len(left_hits),
             "right_hand_hits": len(right_hits),
+            "left_active_fingers": l_active,
+            "right_active_fingers": r_active,
+            "left_finger_onsets": dict(l_fo),
+            "right_finger_onsets": dict(r_fo),
+            "max_single_finger_share_L": round(max_l_share, 3),
+            "max_single_finger_share_R": round(max_r_share, 3),
+            "multifinger_ok": multifinger_ok,
             "stuck_keys": len(stuck_keys),
         }
 

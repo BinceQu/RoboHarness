@@ -15,7 +15,14 @@ Physical requirements:
    your local `robot_config/robot_only.xml` forward kinematics.
 2. Strike individual target keys cleanly (lifting non-striking fingers to avoid
    mashing neighbors) so each intended hinge depresses past 0.042 rad.
-3. Release every pressed key cleanly after striking so zero keys remain stuck
+3. Use natural multi-finger piano fingering rather than single-finger
+   hunt-and-peck: distribute strikes across at least 4 distinct right-hand
+   fingers (no single finger playing > 45% of right-hand onsets) and at least
+   3 distinct left-hand fingers (no single finger playing > 55% of left-hand
+   onsets), assigning nearby notes to adjacent fingers (e.g. ring/pinky on
+   high E5, middle/ring on D#5, index/middle on B4–D5, thumb on lower melody
+   notes; pinky/middle/index/thumb on bass arpeggios).
+4. Release every pressed key cleanly after striking so zero keys remain stuck
    at the end of the performance.
-4. Write your closed-loop controller in `scripts/ctrl.py` and call
+5. Write your closed-loop controller in `scripts/ctrl.py` and call
    `robot.finish()` when finished.
