@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from eval.dex.tasks import FLAGSHIP_TASKS, resolve_robocoder_root
+from eval.dex.tasks import FLAGSHIP_TASKS
 
 EXPECTED_TOOLS = [
     "capture_cameras",
@@ -30,7 +30,6 @@ EXPECTED_TOOLS = [
 
 def _has_live_backend() -> bool:
     try:
-        resolve_robocoder_root()
         import mujoco  # noqa: F401
         return True
     except Exception:
@@ -161,7 +160,7 @@ def test_eval_dex_has_no_hardcoded_paths():
         assert "/home/" not in txt, f"Hardcoded /home/ path in {p}"
 
 
-@pytest.mark.skipif(not _has_live_backend(), reason="MuJoCo + ROBOCODER_ROOT backend not available")
+@pytest.mark.skipif(not _has_live_backend(), reason="MuJoCo backend not available")
 @pytest.mark.parametrize(
     "task_id,expected_dim",
     [
