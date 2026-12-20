@@ -28,7 +28,7 @@
 
   <p align="center">
     <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4" title="点击观看 RoboHarness V2 演示视频 (MP4)">
-      <img src="docs/assets/news/v2-video-card.jpg" alt="RoboHarness V2: Workspaces as Robot Harness（点击观看视频）" width="68%">
+      <img src="docs/assets/news/v2-demo.webp" alt="RoboHarness V2: Workspaces as Robot Harness（点击观看高清完整 MP4）" width="76%">
     </a>
   </p>
 
@@ -37,7 +37,7 @@
 
   <p align="center">
     <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4" title="点击观看 RoboHarness V1 演示视频 (MP4)">
-      <img src="docs/assets/news/v1-video-card.jpg" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models（点击观看视频）" width="68%">
+      <img src="docs/assets/news/v1-demo.webp" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models（点击观看高清完整 MP4）" width="76%">
     </a>
   </p>
 

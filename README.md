@@ -28,7 +28,7 @@
 
   <p align="center">
     <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4" title="Watch RoboHarness V2 demo video (MP4)">
-      <img src="docs/assets/news/v2-video-card.jpg" alt="RoboHarness V2: Workspaces as Robot Harness (click to watch video)" width="68%">
+      <img src="docs/assets/news/v2-demo.webp" alt="RoboHarness V2: Workspaces as Robot Harness (click for full HD MP4)" width="76%">
     </a>
   </p>
 
@@ -37,7 +37,7 @@
 
   <p align="center">
     <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4" title="Watch RoboHarness V1 demo video (MP4)">
-      <img src="docs/assets/news/v1-video-card.jpg" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models (click to watch video)" width="68%">
+      <img src="docs/assets/news/v1-demo.webp" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models (click for full HD MP4)" width="76%">
     </a>
   </p>
 
