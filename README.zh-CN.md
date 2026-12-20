@@ -1,47 +1,25 @@
 <div align="center">
 
-<img src="docs/assets/roboharness-wordmark.png" alt="RoboHarness" width="500">
+<img src="docs/assets/roboharness-wordmark.png" alt="RoboHarness" width="460">
 
 ## Minimal Coding Harness, General Robot Agents
 
-**[项目主页](https://roboharness-lab.github.io/) · [完整论文 (arXiv)](https://arxiv.org/abs/2610.14018) · [论文导读](https://roboharness-lab.github.io/paper/) · [模型权重 (HF)](https://huggingface.co/BinceQu/robocoder-27b) · [V1 Technical Report](https://roboharness-lab.github.io/v1/) · [复现论文实验](#复现论文基准测试) · [安装文档](docs/setup.md) · [English](README.md)**
+[![Project Page](https://img.shields.io/badge/Project_Page-RoboHarness-263c78?style=for-the-badge&logo=googlechrome&logoColor=white)](https://roboharness-lab.github.io/) [![HF Paper](https://img.shields.io/badge/HF_Paper-2610.14018-ffb000?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/papers/2610.14018) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.14018)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#复现论文基准测试) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018) [![Model](https://img.shields.io/badge/HuggingFace-RoboCoder--27B-ffb000?style=flat-square)](https://huggingface.co/BinceQu/robocoder-27b)
+<img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness 总览" width="100%">
 
-<img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness 总体设计、RoboCoder-27B 基准成绩、IK 脚本轨迹与约 200M token 混合数据" width="100%">
-
-<sub><b>图 1.</b> RoboHarness 是一套极简的机器人 harness 设计契约，让多种异构本体可以在同一个 agent 中联合训练。<b>左：</b>每个机器人本体即一个工作空间（<code>skills/</code>、<code>perception/</code>、<code>tools/</code>、<code>robot_config/</code>）；跨本体轨迹统一训练同一个模型（<b>RoboCoder</b>），并与 harness 协同迭代。<b>上：</b>RoboCoder-27B 在 BEHAVIOR（<code>43.27</code>）、RoboDojo（<code>31.64</code>）与 RoboCasa365（<code>46.0</code>）上与主流系统的对比。<b>中：</b>R1 Pro 与 ARX X5 上 agent 自主编写并运行 IK 控制脚本的实测轨迹。<b>下：</b>约 200M token 的跨本体/跨工具集混合训练数据。</sub>
+<sub><b>图 1.</b> RoboHarness 将异构机器人统一为可编辑的编程工作空间（<code>Task = task + harness</code>），以联合训练通用机器人智能体（RoboCoder）。</sub>
 
 </div>
 
 ## 最新动态
 
-- **2026-12-18** · **极简灵巧手工作空间（`ShadowHand` & `SharpaWave`）发布** — 新增两套严格“一本体一工作空间、最小封装”的灵巧手直控 harness：[`harness/ShadowHand/`](harness/ShadowHand/)（88 键音乐会钢琴《致爱丽丝》、垂直毛笔书法「永」、桌沿银行卡滑移捏取）与 [`harness/SharpaWave/`](harness/SharpaWave/)（单手拧开螺纹矿泉水瓶盖），配套零真值 AF_UNIX 评测桥接 [`eval/dex/`](eval/dex/)（[▶ 观看 3×2 高清完整版 MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)）。
-
-  <p align="center">
-    <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="点击观看 3×2 灵巧手旗舰演示高清 MP4">
-      <img src="docs/assets/dex/flagship-dex-3x2.webp" alt="RoboHarness 灵巧手 3×2 旗舰演示（点击观看高清 MP4）" width="92%">
-    </a>
-  </p>
-
-- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)*（[网页简读](https://roboharness-lab.github.io/paper/)）。仓库整理为平级工作空间（`harness/R1_pro`、`harness/ARX_X5_Agent-dev`、`harness/Panda_HexaShell_port`）、自包含评测器（`eval/behavior_r1pro`、`eval/robodojo_arx`、`eval/robocasa_hexashell`）、开源模型权重 [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b)，并将外部仿真器子模块统一收敛至 [`3rd_party/`](3rd_party/)。
-- **2026-11-05** · [GPT-6 Astra 在 100 个 BEHAVIOR 任务上的零样本实测](https://roboharness-lab.github.io/astra/)（平均 Q `45.7%`），全部轨迹、提示词与配置已[开源至 Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)。
-- **2026-10-25** · **RoboHarness V2 开源** — [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/)（[`harness/`](harness/) · [▶ 观看 V2 演示视频 (MP4)](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)）。
-
-  <p align="center">
-    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4" title="点击观看 RoboHarness V2 演示视频 (MP4)">
-      <img src="docs/assets/news/v2-video-card.jpg" alt="RoboHarness V2: Workspaces as Robot Harness（点击观看视频）" width="68%">
-    </a>
-  </p>
-
+- **2026-12-18** · 发布极简灵巧手工作空间（[`ShadowHand`](harness/ShadowHand/) & [`SharpaWave`](harness/SharpaWave/)）与自包含 MuJoCo 评测器（[`eval/dex`](eval/dex/)，[演示](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)）。
+- **2026-11-29** · 发布完整论文（[arXiv](https://arxiv.org/abs/2610.14018)）、开源权重 [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b) 及平级基准工作空间（[`harness/`](harness/)）。
+- **2026-11-05** · 发布 [GPT-6 Astra BEHAVIOR 零样本实测](https://roboharness-lab.github.io/astra/)（100 任务平均 Q `45.7%`，[轨迹数据](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)）。
+- **2026-10-25** · 开源 [RoboHarness V2](https://roboharness-lab.github.io/v2/)：*Workspaces as Robot Harness*（[演示](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)）。
 - **2026-10-07** · 代码开源至 GitHub。
-- **2026-09-29** · **V1 Technical Report** 发布 — [RoboHarness: A Simple Harness Outperforms VLA and World Action Models](https://roboharness-lab.github.io/v1/)（归档于 [`v1` 分支](https://github.com/BinceQu/RoboHarness/tree/v1) · [▶ 观看 V1 演示视频 (MP4)](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)）。
-
-  <p align="center">
-    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4" title="点击观看 RoboHarness V1 演示视频 (MP4)">
-      <img src="docs/assets/news/v1-video-card.jpg" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models（点击观看视频）" width="68%">
-    </a>
-  </p>
+- **2026-09-29** · 发布 [V1 Technical Report](https://roboharness-lab.github.io/v1/)（[`v1` 分支](https://github.com/BinceQu/RoboHarness/tree/v1)，[演示](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)）。
 
 ---
 
@@ -54,7 +32,7 @@
 <div align="center">
 <img src="docs/assets/paper/fig2-task-def.png" alt="Figure 2: Robot Coding Agent: Task = task + harness" width="76%">
 
-<sub><b>图 2.</b> <b>Robot Coding Agent（<code>Task = task + harness</code>）：每个机器人都是编程智能体的一个工程目录。</b>每个任务把物理机器人任务与可读、可修改的工作空间 harness 打包在一起，由通用编程智能体（如 Pi / Claude Code + RoboCoder）直接操作。</sub>
+<sub><b>图 2.</b> Robot Coding Agent（<code>Task = task + harness</code>）：每个机器人即一个由通用编程智能体直接操作的可编辑工作空间。</sub>
 </div>
 
 ### 核心设计原则
@@ -67,22 +45,11 @@
 
 ### 机器人 Harness 能力对比（表 1）
 
-*`✓` 支持；`✗` 不支持；`✓†` 有条件或附带限制支持（基于论文附录公开代码审计）。*
+<div align="center">
+<img src="docs/assets/paper/table1-comparison.png" alt="Table 1: 机器人 Harness 能力对比" width="100%">
 
-| 机器人 Harness 能力对比 | OpenRUA | RAX | HexaShell | Auriga | uni-robot-agent | PyRUA-Lean | ASPIRE | TinyAstral | RoboRSI | ReKep | CoPa | **Ours** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| ***设计层面（By design）：*** | | | | | | | | | | | | |
-| 支持任意编程智能体（Coding Agent） | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✗ | **✓** |
-| 支持任意机器人本体 | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | **✓** |
-| ***运行时（At run time），智能体可以：*** | | | | | | | | | | | | |
-| 从描述文档自主学习新机器人 | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✓† | ✗ | ✗ | ✗ | ✗ | **✓** |
-| 阅读、修改并创建自己的工具 | ✓† | ✗ | ✗ | ✗ | ✓† | ✗ | ✓† | ✗ | ✗ | ✗ | ✗ | **✓** |
-| 传感器流落盘卸载以节省上下文 | ✓ | ✓† | ✓ | ✗ | ✓† | ✓† | ✓† | ✗ | ✗ | ✗ | ✗ | **✓** |
-| 按需部署传感器追踪器 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓† | ✗ | ✗ | ✗ | ✗ | **✓** |
-| 构建兜底的关节级底层控制器 | ✓ | ✓† | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✓† | ✗ | ✗ | **✓** |
-| ***训练层面（In training），框架支持：*** | | | | | | | | | | | | |
-| Harness 与模型协同训练（Co-training） | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓† | ✗ | ✗ | **✓** |
-| 跨本体联合训练（Cross-embodiment） | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓† | ✗ | ✗ | ✗ | **✓** |
+<sub><b>表 1.</b> 机器人 Harness 能力对比（<code>✓</code> 支持；<code>✗</code> 不支持；<code>✓†</code> 附带条件支持）。</sub>
+</div>
 
 ### 核心实验结果：零样本表达力、跨本体缩放与协同训练（图 9）
 

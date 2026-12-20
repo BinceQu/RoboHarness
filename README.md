@@ -1,47 +1,25 @@
 <div align="center">
 
-<img src="docs/assets/roboharness-wordmark.png" alt="RoboHarness" width="500">
+<img src="docs/assets/roboharness-wordmark.png" alt="RoboHarness" width="460">
 
 ## Minimal Coding Harness, General Robot Agents
 
-**[Project Page](https://roboharness-lab.github.io/) · [Full Paper (arXiv)](https://arxiv.org/abs/2610.14018) · [Paper Summary](https://roboharness-lab.github.io/paper/) · [Model (HF)](https://huggingface.co/BinceQu/robocoder-27b) · [V1 Technical Report](https://roboharness-lab.github.io/v1/) · [Reproduce Benchmarks](#reproducing-paper-benchmarks) · [Documentation](docs/setup.md) · [中文](README.zh-CN.md)**
+[![Project Page](https://img.shields.io/badge/Project_Page-RoboHarness-263c78?style=for-the-badge&logo=googlechrome&logoColor=white)](https://roboharness-lab.github.io/) [![HF Paper](https://img.shields.io/badge/HF_Paper-2610.14018-ffb000?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/papers/2610.14018) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.14018)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-263c78?style=flat-square)](LICENSE) [![Benchmarks](https://img.shields.io/badge/Benchmarks-BEHAVIOR_·_RoboDojo_·_RoboCasa365-d56045?style=flat-square)](#reproducing-paper-benchmarks) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.14018) [![Model](https://img.shields.io/badge/HuggingFace-RoboCoder--27B-ffb000?style=flat-square)](https://huggingface.co/BinceQu/robocoder-27b)
+<img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness overview" width="100%">
 
-<img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness overview, RoboCoder-27B benchmark scores, IK rollouts, and ~200M-token data mixture" width="100%">
-
-<sub><b>Figure 1.</b> RoboHarness is a minimal robot harness design contract enabling diverse embodiments to be trained in one agent. <b>Left:</b> each robot is a workspace (<code>skills/</code>, <code>perception/</code>, <code>tools/</code>, <code>robot_config/</code>); trajectories from all embodiments train one model (<b>RoboCoder</b>), co-trained with its harness. <b>Top:</b> RoboCoder-27B scores under RoboHarness vs. reference systems on BEHAVIOR (<code>43.27</code>), RoboDojo (<code>31.64</code>), and RoboCasa365 (<code>46.0</code>). <b>Middle:</b> R1 Pro and ARX X5 rollouts where the agent writes and runs its own IK scripts. <b>Bottom:</b> the ~200M-token cross-embodiment data mixture.</sub>
+<sub><b>Figure 1.</b> RoboHarness unifies heterogeneous robots as editable coding workspaces (<code>Task = task + harness</code>) to co-train one general agent (RoboCoder).</sub>
 
 </div>
 
 ## News
 
-- **2026-12-18** · **Dexterous Hand Harnesses (`ShadowHand` & `SharpaWave`)** — Added two minimal coding harnesses for dexterous manipulation: [`harness/ShadowHand/`](harness/ShadowHand/) (88-key piano *Für Elise*, vertical calligraphy 「永」, table-edge EMV bank card slide-pinch) and [`harness/SharpaWave/`](harness/SharpaWave/) (single-hand threaded bottle unscrewing) ([▶ Watch full HD 3×2 demo MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
-
-  <p align="center">
-    <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="Watch full HD 3×2 dexterous manipulation demo (MP4)">
-      <img src="docs/assets/dex/flagship-dex-3x2.webp" alt="RoboHarness Dexterous Manipulation 3×2 Flagship Demos (click for full HD MP4)" width="92%">
-    </a>
-  </p>
-
-- **2026-11-29** · **Full paper release** — *[RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018)* ([web summary](https://roboharness-lab.github.io/paper/)). Repository reorganized into flat workspaces (`harness/R1_pro`, `harness/ARX_X5_Agent-dev`, `harness/Panda_HexaShell_port`), self-contained evaluators (`eval/behavior_r1pro`, `eval/robodojo_arx`, `eval/robocasa_hexashell`), open-weight model [`BinceQu/robocoder-27b`](https://huggingface.co/BinceQu/robocoder-27b), and unified simulator submodules under [`3rd_party/`](3rd_party/).
-- **2026-11-05** · [GPT-6 Astra zero-shot performance on 100 BEHAVIOR tasks](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q) with RoboHarness V2. All rollout trajectories, prompts and agent settings are [open-sourced on Hugging Face](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior).
-- **2026-10-25** · **RoboHarness V2 open-sourced** — [Workspaces as Robot Harness](https://roboharness-lab.github.io/v2/) ([`harness/`](harness/) · [▶ Watch V2 video (MP4)](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)).
-
-  <p align="center">
-    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4" title="Watch RoboHarness V2 demo video (MP4)">
-      <img src="docs/assets/news/v2-video-card.jpg" alt="RoboHarness V2: Workspaces as Robot Harness (click to watch video)" width="68%">
-    </a>
-  </p>
-
+- **2026-12-18** · Released minimal dexterous hand harnesses ([`ShadowHand`](harness/ShadowHand/) & [`SharpaWave`](harness/SharpaWave/)) with self-contained MuJoCo evaluator ([`eval/dex`](eval/dex/), [Demo](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
+- **2026-11-29** · Released full paper ([arXiv](https://arxiv.org/abs/2610.14018)), open-weight [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b), and flat benchmark workspaces ([`harness/`](harness/)).
+- **2026-11-05** · Released [GPT-6 Astra zero-shot BEHAVIOR results](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q across 100 tasks, [trajectories](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)).
+- **2026-10-25** · Open-sourced [RoboHarness V2](https://roboharness-lab.github.io/v2/): *Workspaces as Robot Harness* ([Demo](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)).
 - **2026-10-07** · Code open-sourced on GitHub.
-- **2026-09-29** · **V1 Technical Report** released — [A Simple Harness Outperforms VLA and World Action Models](https://roboharness-lab.github.io/v1/) (archived on the [`v1` branch](https://github.com/BinceQu/RoboHarness/tree/v1) · [▶ Watch V1 video (MP4)](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)).
-
-  <p align="center">
-    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4" title="Watch RoboHarness V1 demo video (MP4)">
-      <img src="docs/assets/news/v1-video-card.jpg" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models (click to watch video)" width="68%">
-    </a>
-  </p>
+- **2026-09-29** · Released [V1 Technical Report](https://roboharness-lab.github.io/v1/) ([`v1` branch](https://github.com/BinceQu/RoboHarness/tree/v1), [Demo](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)).
 
 ---
 
@@ -54,7 +32,7 @@ Current robot harnesses face two fundamental bottlenecks: (1) **human-defined op
 <div align="center">
 <img src="docs/assets/paper/fig2-task-def.png" alt="Figure 2: Robot Coding Agent: Task = task + harness" width="76%">
 
-<sub><b>Figure 2.</b> <b>Robot Coding Agent (<code>Task = task + harness</code>).</b> A robot is a coding project: each task pairs a physical robot task with a readable, editable workspace harness operated directly by a general coding agent (e.g., Pi / Claude Code + RoboCoder).</sub>
+<sub><b>Figure 2.</b> Robot Coding Agent (<code>Task = task + harness</code>): each robot is an editable workspace operated directly by a general coding agent.</sub>
 </div>
 
 ### Core Design Principles
@@ -67,22 +45,11 @@ Current robot harnesses face two fundamental bottlenecks: (1) **human-defined op
 
 ### Comparison with Robot Harnesses (Table 1)
 
-*`✓` supported; `✗` not supported; `✓†` supported with conditions or caveats (following released-code audit in the paper).*
+<div align="center">
+<img src="docs/assets/paper/table1-comparison.png" alt="Table 1: Comparison of robot harnesses" width="100%">
 
-| Harness for robot agent | OpenRUA | RAX | HexaShell | Auriga | uni-robot-agent | PyRUA-Lean | ASPIRE | TinyAstral | RoboRSI | ReKep | CoPa | **Ours** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| ***By design, the harness can:*** | | | | | | | | | | | | |
-| Support any coding agent | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✗ | **✓** |
-| Support any robot embodiment | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | **✓** |
-| ***At run time, the agent is able to:*** | | | | | | | | | | | | |
-| Learn a new robot from its description | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✓† | ✗ | ✗ | ✗ | ✗ | **✓** |
-| Read, edit and create its own tools | ✓† | ✗ | ✗ | ✗ | ✓† | ✗ | ✓† | ✗ | ✗ | ✗ | ✗ | **✓** |
-| Offload sensor streams to save context | ✓ | ✓† | ✓ | ✗ | ✓† | ✓† | ✓† | ✗ | ✗ | ✗ | ✗ | **✓** |
-| Deploy on-demand sensor trackers | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓† | ✗ | ✗ | ✗ | ✗ | **✓** |
-| Build fallback joint-level controllers | ✓ | ✓† | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✓† | ✗ | ✗ | **✓** |
-| ***In training, the framework can:*** | | | | | | | | | | | | |
-| Support harness–model co-training | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓† | ✗ | ✗ | **✓** |
-| Support cross-embodiment training | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓† | ✗ | ✗ | ✗ | **✓** |
+<sub><b>Table 1.</b> Comparison of robot harnesses (<code>✓</code> supported; <code>✗</code> not supported; <code>✓†</code> with caveats).</sub>
+</div>
 
 ### Key Results: Expressiveness, Multi-Embodiment Scaling & Co-Training (Figure 9)
 
