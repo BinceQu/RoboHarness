@@ -14,12 +14,32 @@
 
 ## 最新动态
 
-- **2026-12-18** · 发布极简灵巧手工作空间（[`ShadowHand`](harness/ShadowHand/) & [`SharpaWave`](harness/SharpaWave/)）与自包含 MuJoCo 评测器（[`eval/dex`](eval/dex/)，[演示](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)）。
+- **2026-12-18** · 发布极简灵巧手工作空间（[`ShadowHand`](harness/ShadowHand/) & [`SharpaWave`](harness/SharpaWave/)）与自包含 MuJoCo 评测器（[`eval/dex`](eval/dex/)，[▶ MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)）。
+
+  <p align="center">
+    <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="点击观看 3×2 灵巧手演示高清 MP4">
+      <img src="docs/assets/dex/flagship-dex-3x2.webp" alt="RoboHarness 灵巧手 3×2 演示（点击观看高清 MP4）" width="90%">
+    </a>
+  </p>
+
 - **2026-11-29** · 发布完整论文（[arXiv](https://arxiv.org/abs/2610.14018)）、开源权重 [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b) 及平级基准工作空间（[`harness/`](harness/)）。
 - **2026-11-05** · 发布 [GPT-6 Astra BEHAVIOR 零样本实测](https://roboharness-lab.github.io/astra/)（100 任务平均 Q `45.7%`，[轨迹数据](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)）。
-- **2026-10-25** · 开源 [RoboHarness V2](https://roboharness-lab.github.io/v2/)：*Workspaces as Robot Harness*（[演示](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)）。
+- **2026-10-25** · 开源 [RoboHarness V2](https://roboharness-lab.github.io/v2/)：*Workspaces as Robot Harness*（[▶ MP4](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)）。
+
+  <p align="center">
+    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4" title="点击观看 RoboHarness V2 演示视频 (MP4)">
+      <img src="docs/assets/news/v2-video-card.jpg" alt="RoboHarness V2: Workspaces as Robot Harness（点击观看视频）" width="68%">
+    </a>
+  </p>
+
 - **2026-10-07** · 代码开源至 GitHub。
-- **2026-09-29** · 发布 [V1 Technical Report](https://roboharness-lab.github.io/v1/)（[`v1` 分支](https://github.com/BinceQu/RoboHarness/tree/v1)，[演示](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)）。
+- **2026-09-29** · 发布 [V1 Technical Report](https://roboharness-lab.github.io/v1/)（[`v1` 分支](https://github.com/BinceQu/RoboHarness/tree/v1)，[▶ MP4](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)）。
+
+  <p align="center">
+    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4" title="点击观看 RoboHarness V1 演示视频 (MP4)">
+      <img src="docs/assets/news/v1-video-card.jpg" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models（点击观看视频）" width="68%">
+    </a>
+  </p>
 
 ---
 

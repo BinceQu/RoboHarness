@@ -14,12 +14,32 @@
 
 ## News
 
-- **2026-12-18** · Released minimal dexterous hand harnesses ([`ShadowHand`](harness/ShadowHand/) & [`SharpaWave`](harness/SharpaWave/)) with self-contained MuJoCo evaluator ([`eval/dex`](eval/dex/), [Demo](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
+- **2026-12-18** · Released minimal dexterous hand harnesses ([`ShadowHand`](harness/ShadowHand/) & [`SharpaWave`](harness/SharpaWave/)) with self-contained MuJoCo evaluator ([`eval/dex`](eval/dex/), [▶ MP4](https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4)).
+
+  <p align="center">
+    <a href="https://github.com/BinceQu/RoboHarness/raw/main/docs/assets/dex/flagship-dex-3x2.mp4" title="Watch full HD 3×2 dexterous manipulation demo (MP4)">
+      <img src="docs/assets/dex/flagship-dex-3x2.webp" alt="RoboHarness Dexterous Manipulation 3×2 Demo (click for full HD MP4)" width="90%">
+    </a>
+  </p>
+
 - **2026-11-29** · Released full paper ([arXiv](https://arxiv.org/abs/2610.14018)), open-weight [`RoboCoder-27B`](https://huggingface.co/BinceQu/robocoder-27b), and flat benchmark workspaces ([`harness/`](harness/)).
 - **2026-11-05** · Released [GPT-6 Astra zero-shot BEHAVIOR results](https://roboharness-lab.github.io/astra/) (`45.7%` mean Q across 100 tasks, [trajectories](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/tree/main/astra-v2-behavior)).
-- **2026-10-25** · Open-sourced [RoboHarness V2](https://roboharness-lab.github.io/v2/): *Workspaces as Robot Harness* ([Demo](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)).
+- **2026-10-25** · Open-sourced [RoboHarness V2](https://roboharness-lab.github.io/v2/): *Workspaces as Robot Harness* ([▶ MP4](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4)).
+
+  <p align="center">
+    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/6ef20797d4d7d03120a2d3c69bcba8d120451992/v2/site/video-roboharness-v2-film-superres.mp4" title="Watch RoboHarness V2 demo video (MP4)">
+      <img src="docs/assets/news/v2-video-card.jpg" alt="RoboHarness V2: Workspaces as Robot Harness (click to watch video)" width="68%">
+    </a>
+  </p>
+
 - **2026-10-07** · Code open-sourced on GitHub.
-- **2026-09-29** · Released [V1 Technical Report](https://roboharness-lab.github.io/v1/) ([`v1` branch](https://github.com/BinceQu/RoboHarness/tree/v1), [Demo](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)).
+- **2026-09-29** · Released [V1 Technical Report](https://roboharness-lab.github.io/v1/) ([`v1` branch](https://github.com/BinceQu/RoboHarness/tree/v1), [▶ MP4](https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4)).
+
+  <p align="center">
+    <a href="https://huggingface.co/datasets/BinceQu/RoboHarness-assets/resolve/7e73016ce196802ffa89673b04905c605cbbf951/v1/docs/assets/method/roboharness-method.mp4" title="Watch RoboHarness V1 demo video (MP4)">
+      <img src="docs/assets/news/v1-video-card.jpg" alt="RoboHarness V1: A Simple Harness Outperforms VLA and World Action Models (click to watch video)" width="68%">
+    </a>
+  </p>
 
 ---
 
