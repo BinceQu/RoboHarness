@@ -6,9 +6,9 @@
 
 [![Project Page](https://img.shields.io/badge/Project_Page-RoboHarness-263c78?style=for-the-badge&logo=googlechrome&logoColor=white)](https://roboharness-lab.github.io/) [![HF Paper](https://img.shields.io/badge/HF_Paper-2610.14018-ffb000?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/papers/2610.14018) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.14018)
 
-<img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness 总览" width="100%">
+<img src="docs/assets/paper/fig1-overview.png" alt="RoboHarness 总览" width="100%">
 
-<sub><b>图 1.</b> RoboHarness 将异构机器人统一为可编辑的编程工作空间（<code>Task = task + harness</code>），以联合训练通用机器人智能体（RoboCoder）。</sub>
+<sub>RoboHarness 将异构机器人统一为可编辑的编程工作空间（<code>Task = task + harness</code>），以联合训练通用机器人智能体（RoboCoder）。</sub>
 
 </div>
 
@@ -50,9 +50,9 @@
 **RoboHarness** 提出以**极简编程工作空间（Minimal Coding Harness）**替代固定 API，把 harness 移到任务侧：**`Task = task + harness`**。
 
 <div align="center">
-<img src="docs/assets/paper/fig2-task-def.png" alt="Figure 2: Robot Coding Agent: Task = task + harness" width="76%">
+<img src="docs/assets/paper/fig2-task-def.png" alt="Robot Coding Agent: Task = task + harness" width="76%">
 
-<sub><b>图 2.</b> Robot Coding Agent（<code>Task = task + harness</code>）：每个机器人即一个由通用编程智能体直接操作的可编辑工作空间。</sub>
+<sub>Robot Coding Agent（<code>Task = task + harness</code>）：每个机器人即一个由通用编程智能体直接操作的可编辑工作空间。</sub>
 </div>
 
 ### 核心设计原则
@@ -63,20 +63,20 @@
 4. **传感器数据流落盘按需读取：** RGB、深度、追踪关键点和本体状态统一归档在 `perception/` 并由 `latest.json` 索引，避免 ReAct 风格堆叠图像稀释上下文，也支持 agent 自写感知脚本。
 5. **后台异步执行与闭环伺服：** 耗时动作可在 shell 后台运行，agent 还能将感知脚本与控制脚本直接串联为闭环伺服程序，减少简单重复动作的大模型调用开销。
 
-### 机器人 Harness 能力对比（表 1）
+### 机器人 Harness 能力对比
 
 <div align="center">
-<img src="docs/assets/paper/table1-comparison.png" alt="Table 1: 机器人 Harness 能力对比" width="100%">
+<img src="docs/assets/paper/table1-comparison.png" alt="机器人 Harness 能力对比" width="100%">
 
-<sub><b>表 1.</b> 机器人 Harness 能力对比（<code>✓</code> 支持；<code>✗</code> 不支持；<code>✓†</code> 附带条件支持）。</sub>
+<sub>机器人 Harness 能力对比（<code>✓</code> 支持；<code>✗</code> 不支持；<code>✓†</code> 附带条件支持）。</sub>
 </div>
 
-### 核心实验结果：零样本表达力、跨本体缩放与协同训练（图 9）
+### 核心实验结果：零样本表达力、跨本体缩放与协同训练
 
 <div align="center">
-<img src="docs/assets/paper/fig9-train-ablation.png" alt="Figure 9: 基准对比、混合训练数据、多域缩放及跨工具集/跨本体迁移消融" width="100%">
+<img src="docs/assets/paper/fig9-train-ablation.png" alt="基准对比、混合训练数据、多域缩放及跨工具集/跨本体迁移消融" width="100%">
 
-<sub><b>图 9.</b> <b>(a)</b> <b>RoboCoder-27B</b> 在严格留出评测集上与参考系统的综合对比：BEHAVIOR（<code>43.27%</code>）、RoboDojo（<code>31.64%</code>）、RoboCasa365（<code>46.0%</code>）。<b>(b)</b> 约 200M token 的五域混合 SFT 数据分布。<b>(c–d)</b> 多本体/多工具集混合 SFT 在 RoboDojo（<code>0.151 → 0.226</code>）与 RoboCasa365（<code>0.20 → 0.34</code>）上均显著超越单域 SFT。<b>(e–f)</b> 仅在 ARX X5 Agent-dev 上训练即可在未见工具集（URA）上降低 <code>8.8%</code> 验证损失、在未见机器人本体（Panda）上降低 <code>8.9%</code> 验证损失。</sub>
+<sub><b>(a)</b> <b>RoboCoder-27B</b> 在严格留出评测集上与参考系统的综合对比：BEHAVIOR（<code>43.27%</code>）、RoboDojo（<code>31.64%</code>）、RoboCasa365（<code>46.0%</code>）。<b>(b)</b> 约 200M token 的五域混合 SFT 数据分布。<b>(c–d)</b> 多本体/多工具集混合 SFT 在 RoboDojo（<code>0.151 → 0.226</code>）与 RoboCasa365（<code>0.20 → 0.34</code>）上均显著超越单域 SFT。<b>(e–f)</b> 仅在 ARX X5 Agent-dev 上训练即可在未见工具集（URA）上降低 <code>8.8%</code> 验证损失、在未见机器人本体（Panda）上降低 <code>8.9%</code> 验证损失。</sub>
 </div>
 
 - **跨异构本体与第三方工具集的零样本表达力：** 将第三方 harness 移植进 RoboHarness 契约不掉点甚至反超——RoboDojo ARX X5 上 `uni-robot-agent` 原生 `31.39%` vs. RoboHarness 移植 `30.78%`；RoboCasa365 Panda 上 `HexaShell` 原生 `42%` vs. RoboHarness 同轮次对齐 `48%`（不截断轮次达 `62%`）；BEHAVIOR R1 Pro 上 GPT-6 Astra 100 任务零样本达 `45.7%`（Qwen3.8-Flash-Next 技能子集 `44.5%`）。

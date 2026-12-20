@@ -6,9 +6,9 @@
 
 [![Project Page](https://img.shields.io/badge/Project_Page-RoboHarness-263c78?style=for-the-badge&logo=googlechrome&logoColor=white)](https://roboharness-lab.github.io/) [![HF Paper](https://img.shields.io/badge/HF_Paper-2610.14018-ffb000?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/papers/2610.14018) [![arXiv](https://img.shields.io/badge/arXiv-2610.14018-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.14018)
 
-<img src="docs/assets/paper/fig1-overview.png" alt="Figure 1: RoboHarness overview" width="100%">
+<img src="docs/assets/paper/fig1-overview.png" alt="RoboHarness overview" width="100%">
 
-<sub><b>Figure 1.</b> RoboHarness unifies heterogeneous robots as editable coding workspaces (<code>Task = task + harness</code>) to co-train one general agent (RoboCoder).</sub>
+<sub>RoboHarness unifies heterogeneous robots as editable coding workspaces (<code>Task = task + harness</code>) to co-train one general agent (RoboCoder).</sub>
 
 </div>
 
@@ -50,9 +50,9 @@ Current robot harnesses face two fundamental bottlenecks: (1) **human-defined op
 **RoboHarness** replaces fixed agent-side APIs with a **minimal workspace design contract** that moves the harness onto the task side: **`Task = task + harness`**.
 
 <div align="center">
-<img src="docs/assets/paper/fig2-task-def.png" alt="Figure 2: Robot Coding Agent: Task = task + harness" width="76%">
+<img src="docs/assets/paper/fig2-task-def.png" alt="Robot Coding Agent: Task = task + harness" width="76%">
 
-<sub><b>Figure 2.</b> Robot Coding Agent (<code>Task = task + harness</code>): each robot is an editable workspace operated directly by a general coding agent.</sub>
+<sub>Robot Coding Agent (<code>Task = task + harness</code>): each robot is an editable workspace operated directly by a general coding agent.</sub>
 </div>
 
 ### Core Design Principles
@@ -63,20 +63,20 @@ Current robot harnesses face two fundamental bottlenecks: (1) **human-defined op
 4. **Sensor streams live on disk:** RGB, depth, tracked keypoints, and measured robot state are archived under `perception/` with a `latest.json` manifest so agents read only the views they need or write custom perceptor scripts without diluting context.
 5. **Background actions & closed-loop servo scripts:** long-running actions execute asynchronously in the shell, and agents can wire perceptors directly to controllers in closed-loop servo programs.
 
-### Comparison with Robot Harnesses (Table 1)
+### Comparison with Robot Harnesses
 
 <div align="center">
-<img src="docs/assets/paper/table1-comparison.png" alt="Table 1: Comparison of robot harnesses" width="100%">
+<img src="docs/assets/paper/table1-comparison.png" alt="Comparison of robot harnesses" width="100%">
 
-<sub><b>Table 1.</b> Comparison of robot harnesses (<code>✓</code> supported; <code>✗</code> not supported; <code>✓†</code> with caveats).</sub>
+<sub>Comparison of robot harnesses (<code>✓</code> supported; <code>✗</code> not supported; <code>✓†</code> with caveats).</sub>
 </div>
 
-### Key Results: Expressiveness, Multi-Embodiment Scaling & Co-Training (Figure 9)
+### Key Results: Expressiveness, Multi-Embodiment Scaling & Co-Training
 
 <div align="center">
-<img src="docs/assets/paper/fig9-train-ablation.png" alt="Figure 9: Benchmark comparisons, training mixture, multi-domain scaling, and cross-toolset/cross-embodiment transfer" width="100%">
+<img src="docs/assets/paper/fig9-train-ablation.png" alt="Benchmark comparisons, training mixture, multi-domain scaling, and cross-toolset/cross-embodiment transfer" width="100%">
 
-<sub><b>Figure 9.</b> <b>(a)</b> Final held-out benchmark comparison of <b>RoboCoder-27B</b> against reference VLA/WAM/agent systems on BEHAVIOR (<code>43.27%</code>), RoboDojo (<code>31.64%</code>), and RoboCasa365 (<code>46.0%</code>). <b>(b)</b> ~200M-token 5-domain cross-embodiment / cross-harness SFT mixture. <b>(c–d)</b> Multi-domain SFT consistently beats single-domain SFT on both RoboDojo (<code>0.151 → 0.226</code>) and RoboCasa365 (<code>0.20 → 0.34</code>). <b>(e–f)</b> Zero-shot transfer lowers validation loss by <code>8.8%</code> on an unseen toolset (URA) and <code>8.9%</code> on an unseen embodiment (Panda).</sub>
+<sub><b>(a)</b> Final held-out benchmark comparison of <b>RoboCoder-27B</b> against reference VLA/WAM/agent systems on BEHAVIOR (<code>43.27%</code>), RoboDojo (<code>31.64%</code>), and RoboCasa365 (<code>46.0%</code>). <b>(b)</b> ~200M-token 5-domain cross-embodiment / cross-harness SFT mixture. <b>(c–d)</b> Multi-domain SFT consistently beats single-domain SFT on both RoboDojo (<code>0.151 → 0.226</code>) and RoboCasa365 (<code>0.20 → 0.34</code>). <b>(e–f)</b> Zero-shot transfer lowers validation loss by <code>8.8%</code> on an unseen toolset (URA) and <code>8.9%</code> on an unseen embodiment (Panda).</sub>
 </div>
 
 - **Zero-shot expressiveness across heterogeneous embodiments & third-party toolsets:** porting third-party harnesses into the RoboHarness contract preserves or improves performance — `uni-robot-agent` on RoboDojo ARX X5 (`31.39%` native vs. `30.78%` in RoboHarness), `HexaShell` on RoboCasa365 Panda (`42%` native vs. `48%` turn-matched / `62%` uncapped in RoboHarness), and R1 Pro on BEHAVIOR (`45.7%` GPT-6 Astra across 100 tasks; `44.5%` Qwen3.8-Flash-Next subset).
